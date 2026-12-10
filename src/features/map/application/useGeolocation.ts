@@ -8,6 +8,7 @@ import {
 import { GEOLOCATION_TIMEOUT_MS } from "@/features/map/infrastructure";
 import { readCityDeepLink } from "@/features/location/infrastructure";
 import type { PosterAction } from "@/features/poster/application/posterReducer";
+import { isRestoringDesign } from "@/features/poster/infrastructure/savedDesign";
 
 /**
  * Initializes map start position from a city deep link, then browser
@@ -18,6 +19,10 @@ export function useGeolocation(dispatch: React.Dispatch<PosterAction>) {
   useEffect(() => {
     let cancelled = false;
     const defaultLocationLabel = "Madrid, Comunidad de Madrid, España";
+
+    // Coming back from a cancelled Stripe checkout: PosterProvider already
+    // restored the saved design — don't move it to the user's location.
+    if (isRestoringDesign()) return;
 
     const deepLink = readCityDeepLink();
     if (deepLink) {

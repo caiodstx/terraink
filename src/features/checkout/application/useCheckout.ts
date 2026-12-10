@@ -5,6 +5,7 @@ import { trackEvent } from "@/core/services";
 import { uploadDesign, uploadDesignPreview, createCheckoutSession } from "../infrastructure/checkoutApi";
 import { exportSecondCityPoster, type SecondCityTarget } from "../infrastructure/secondCityExporter";
 import type { CatalogVariant } from "../domain/types";
+import { saveDesign } from "@/features/poster/infrastructure/savedDesign";
 
 export function useCheckout() {
   const { exportPoster } = useExport();
@@ -16,6 +17,8 @@ export function useCheckout() {
     async (variant: CatalogVariant, secondCity?: SecondCityTarget | null) => {
       setIsProcessing(true);
       setError(null);
+      // So /pedido/cancelado can bring them back to this exact design.
+      saveDesign(state);
       try {
         const blob = await exportPoster("png", { quality: "purchase", download: false });
         if (!blob) {

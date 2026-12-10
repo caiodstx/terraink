@@ -7,4 +7,8 @@ export {
   requestCurrentPositionWithRetry,
   getGeolocationFailureMessage,
 } from "./geolocation";
-export { readCityDeepLink, type CityDeepLink } from "./cityDeepLink";
+export {
+  readCityDeepLink,
+  readThemeParam,
+  type CityDeepLink,
+} from "./cityDeepLink";

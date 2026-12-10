@@ -6,7 +6,11 @@ import {
   DEFAULT_COUNTRY,
 } from "@/core/config";
 import { GEOLOCATION_TIMEOUT_MS } from "@/features/map/infrastructure";
-import { readCityDeepLink } from "@/features/location/infrastructure";
+import {
+  readCityDeepLink,
+  readThemeParam,
+} from "@/features/location/infrastructure";
+import { themeNames } from "@/features/theme/infrastructure/themeRepository";
 import type { PosterAction } from "@/features/poster/application/posterReducer";
 
 /**
@@ -38,6 +42,11 @@ export function useGeolocation(dispatch: React.Dispatch<PosterAction>) {
         dispatch({ type: "SET_THEME", themeId: deepLink.theme });
       }
       return;
+    }
+
+    const themeParam = readThemeParam();
+    if (themeParam && themeNames.includes(themeParam)) {
+      dispatch({ type: "SET_THEME", themeId: themeParam });
     }
 
     const applyFallback = () => {

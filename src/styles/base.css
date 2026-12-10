@@ -1,17 +1,27 @@
 @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap");
 
 :root {
-  --ink: #e6edf4;
-  --panel: rgba(10, 20, 31, 0.92);
-  --line: rgba(146, 176, 200, 0.24);
-  --border: rgba(151, 183, 207, 0.34);
-  --strong-line: rgba(166, 199, 223, 0.45);
-  --positive: #6bd8a0;
-  --negative: #ff8372;
-  --focus-ring: rgba(112, 184, 222, 0.82);
-  --item-bg: rgba(20, 38, 52, 0.94);
-  --sheet-bg: rgba(11, 20, 30, 0.98);
-  --overlay-bg: rgba(9, 16, 24, 0.97);
+  --ink: #15120f;
+  --panel: rgba(239, 234, 230, 0.92);
+  --line: rgba(93, 82, 71, 0.24);
+  --border: rgba(88, 76, 64, 0.34);
+  --strong-line: rgba(72, 60, 49, 0.45);
+  --positive: #27945c;
+  --negative: #991200;
+  --focus-ring: rgba(125, 93, 28, 0.85);
+  --item-bg: rgba(226, 219, 212, 0.94);
+  --sheet-bg: rgba(238, 234, 231, 0.98);
+  --overlay-bg: rgba(242, 238, 235, 0.97);
+
+  /* Motion system (shared with the landing) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;
+  --dur-hover: 180ms;
+  --dur-base: 260ms;
+  --dur-layout: 320ms;
+  --brass: #ab8a21;
+  --brass-light: #7d5d1c;
 }
 
 *,
@@ -25,26 +35,12 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: "Instrument Sans", sans-serif;
-  background-color: #080f18;
+  background-color: #f2efec;
+  /* Warm espresso, same family as the landing's dark closing band
+     (#2B231D) — replaces the cold blueprint grid + neon blobs. */
   background:
-    radial-gradient(
-      circle at 84% 14%,
-      rgba(255, 132, 79, 0.2),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 12% 86%,
-      rgba(64, 154, 192, 0.22),
-      transparent 38%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(164, 195, 219, 0.05) 0,
-      rgba(164, 195, 219, 0.05) 1px,
-      transparent 1px,
-      transparent 24px
-    ),
-    linear-gradient(160deg, #09121c, #0d1a27 45%, #0a1824 100%);
+    radial-gradient(120% 80% at 50% 0%, rgba(148, 111, 56, 0.1), transparent 60%),
+    linear-gradient(180deg, #ebe6e2, #f1edea);
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
@@ -54,5 +50,5 @@ body {
 #root {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: #080f18;
+  background-color: #f2efec;
 }

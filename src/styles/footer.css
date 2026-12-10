@@ -10,13 +10,13 @@
 .source-note {
   margin: 0;
   font-size: 0.8rem;
-  font-family: "Spline Sans Mono", monospace;
+  font-family: "Instrument Sans", sans-serif;
   opacity: 0.74;
-  color: #9bb3c5;
+  color: #584f46;
 }
 
 .source-link {
-  color: #cbe8ff;
+  color: #251a0f;
   text-decoration: underline;
   text-underline-offset: 2px;
   background: none;
@@ -28,17 +28,17 @@
 
 .source-link:hover,
 .source-link:focus-visible {
-  color: #ecf8ff;
+  color: #0d0a06;
 }
 
 .made-note {
   margin: 0;
   text-align: center;
   font-size: 0.82rem;
-  color: #b8cedd;
+  color: #3c352d;
 }
 
 .heart {
   margin: 0 2px;
-  color: #ffb38f;
+  color: #993100;
 }

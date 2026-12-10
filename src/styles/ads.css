@@ -6,11 +6,11 @@
 
 .panel-ad-label {
   margin: 0 0 6px;
-  font-family: "Spline Sans Mono", monospace;
+  font-family: "Instrument Sans", sans-serif;
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: rgba(150, 185, 210, 0.5);
+  color: rgba(88, 75, 62, 0.5);
   text-align: center;
 }
 
@@ -52,11 +52,11 @@
 
 .ad-unit-slot.sidebar-ad-slot {
   padding: 12px;
-  background: rgba(10, 20, 31, 0.72);
+  background: rgba(239, 234, 230, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(146, 176, 200, 0.2);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(93, 82, 71, 0.2);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.176);
   border-radius: inherit;
 }
 

@@ -1,5 +1,4 @@
 ﻿import {
-  APP_VERSION,
   CONTACT_EMAIL,
   LEGAL_NOTICE_URL,
   PRIVACY_URL,
@@ -17,7 +16,6 @@ function handleCookieSettings() {
 }
 
 export default function FooterNote() {
-  const appVersion = APP_VERSION;
   const contactEmail = String(CONTACT_EMAIL ?? "").trim();
   // These vars hold the raw markdown URLs; the links open the in-app modal.
   const legalDocLinks: { label: string; doc: "imprint" | "privacy" | "terms" | "withdrawal" }[] = [
@@ -77,7 +75,7 @@ export default function FooterNote() {
 
       <div className="desktop-footer-middle">
         <p className="made-note">
-          Mapagrama v{appVersion} | © 2026
+          © 2026 Mapagrama
         </p>
       </div>
 

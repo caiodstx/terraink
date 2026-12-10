@@ -1,0 +1,935 @@
+/* ══════════════════════════════════════════════════════════════
+   /crear in the light editorial identity (same as the landing and the
+   order emails): stone paper around the poster, white panels with
+   hairline borders, ink buttons with small radii, brass only as accent.
+
+   The older sheets were converted from the dark chrome mechanically
+   (scratchpad/light_editor.py: lightness inverted for neutrals); this
+   file sets the exact tokens and redraws the pieces that need more than
+   a colour swap. Loaded last.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --ed-canvas: #f3efe7;
+  --ed-surface: #fbf9f5;
+  --ed-card: #ffffff;
+  --ed-hair: #e4ddd2;
+  --ed-hair-strong: #d6cdbf;
+  --ed-ink: #1c1917;
+  --ed-ink-2: #57534e;
+  --ed-muted: #8c857b;
+  --ed-brass: #9a7438;
+  --ed-brass-soft: #f3ead8;
+  --ed-radius: 4px;
+  --ed-shadow-poster: 0 1px 2px rgba(28, 25, 23, 0.08), 0 14px 36px rgba(28, 25, 23, 0.16);
+
+  --ink: var(--ed-ink);
+  --panel: var(--ed-surface);
+  --line: var(--ed-hair);
+  --border: var(--ed-hair);
+  --strong-line: var(--ed-hair-strong);
+  --item-bg: var(--ed-card);
+  --sheet-bg: var(--ed-surface);
+  --overlay-bg: var(--ed-surface);
+  --focus-ring: rgba(154, 116, 56, 0.55);
+  --brass: var(--ed-brass);
+  --brass-light: var(--ed-brass);
+  --positive: #2f7a4f;
+  --negative: #b4412f;
+  color-scheme: light;
+}
+
+html,
+body,
+#root,
+.app-shell {
+  background: var(--ed-canvas);
+  color: var(--ed-ink);
+}
+
+/* Quiet scrollbars everywhere in the editor (no white native bars). */
+.app-shell *,
+.picker-modal * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ed-hair-strong) transparent;
+}
+
+.app-shell *::-webkit-scrollbar,
+.picker-modal *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.app-shell *::-webkit-scrollbar-thumb,
+.picker-modal *::-webkit-scrollbar-thumb {
+  background: var(--ed-hair-strong);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.app-shell *::-webkit-scrollbar-track,
+.picker-modal *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-shell *::-webkit-scrollbar-button,
+.picker-modal *::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* ── Header, rail, panel ── */
+
+.general-header {
+  background: var(--ed-surface);
+  border-bottom: 1px solid var(--ed-hair);
+  box-shadow: none;
+}
+
+.desktop-brand-title {
+  color: var(--ed-ink);
+}
+
+.desktop-brand-kicker {
+  color: var(--ed-muted);
+}
+
+@media (min-width: 981px) {
+  .desktop-nav-bar,
+  .desktop-nav {
+    background: var(--ed-surface);
+    border-right: 1px solid var(--ed-hair);
+  }
+
+  .desktop-nav-tab {
+    color: var(--ed-ink-2);
+  }
+
+  .desktop-nav-tab.is-active {
+    background: var(--ed-brass-soft);
+    color: var(--ed-ink);
+  }
+
+  .desktop-settings-slide,
+  .desktop-left-panel .settings-panel {
+    background: var(--ed-surface);
+    border-right: 1px solid var(--ed-hair);
+    box-shadow: none;
+  }
+}
+
+/* ── Stage: the poster floats on stone paper ── */
+
+.preview-panel,
+.poster-viewport {
+  background: var(--ed-canvas);
+}
+
+.poster-viewport::before {
+  display: none !important;
+}
+
+/* The blurred copy of the map around the poster only helps while the
+   map is being moved; at rest it just muddied the background. */
+.poster-ghost-layer {
+  opacity: 0 !important;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.poster-viewport.is-editing .poster-ghost-layer {
+  opacity: 0.22 !important;
+}
+
+.poster-frame {
+  box-shadow: var(--ed-shadow-poster);
+}
+
+.desktop-layout-label {
+  color: var(--ed-muted);
+}
+
+/* ── Controls: white chips with hairline borders ── */
+
+.map-control-btn,
+.map-primary-control,
+.map-primary-controls button,
+.desktop-location-row-wrap button,
+.mobile-location-row-wrap button {
+  background: var(--ed-card);
+  color: var(--ed-ink);
+  border: 1px solid var(--ed-hair);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+}
+
+.map-control-btn.is-active {
+  background: var(--ed-ink);
+  color: var(--ed-surface);
+  border-color: var(--ed-ink);
+}
+
+/* ── Main action: ink button with the price, download as a quiet link ── */
+
+button.buy-fab-trigger-desktop,
+button.mobile-buy-fab-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--ed-ink);
+  color: var(--ed-surface);
+  border: 1px solid var(--ed-ink);
+  border-radius: var(--ed-radius);
+  box-shadow: 0 6px 18px rgba(28, 25, 23, 0.18);
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) var(--ease-out);
+}
+
+button.buy-fab-trigger-desktop svg,
+button.mobile-buy-fab-trigger svg {
+  display: none;
+}
+
+.buy-fab-price {
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+.buy-fab-arrow {
+  display: inline-block;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.buy-fab-trigger-desktop:hover {
+    background: #2b2622;
+  }
+
+  button.buy-fab-trigger-desktop:hover .buy-fab-arrow {
+    transform: translateX(3px);
+  }
+}
+
+button.buy-fab-trigger-desktop:active,
+button.mobile-buy-fab-trigger:active {
+  transform: scale(0.97);
+}
+
+button.buy-fab-trigger-desktop {
+  min-width: 0;
+  width: auto;
+  height: 48px;
+  padding: 0 22px;
+  font-size: 0.95rem;
+}
+
+button.export-fab-trigger-desktop {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--ed-ink-2);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ed-hair-strong);
+  padding: 6px 4px;
+  height: auto;
+  min-height: 0;
+}
+
+button.export-fab-trigger-desktop svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.export-fab-trigger-desktop:hover {
+    background: transparent;
+    color: var(--ed-ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ── Footer ── */
+
+.app-footer {
+  background: var(--ed-surface);
+  border-top: 1px solid var(--ed-hair);
+  color: var(--ed-muted);
+}
+
+.app-footer .source-link,
+.app-footer .made-note {
+  color: var(--ed-ink-2);
+}
+
+/* ── Theme list: two columns of compact cards ── */
+
+.theme-card-list:has(.theme-card--compact) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.theme-card.theme-card--compact {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  padding: 8px 10px 8px 8px;
+  background: var(--ed-card);
+  border: 1px solid var(--ed-hair);
+  border-radius: var(--ed-radius);
+  box-shadow: none;
+  text-align: left;
+  transition: border-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.theme-card.theme-card--compact.is-selected {
+  border-color: var(--ed-ink);
+  box-shadow: inset 0 0 0 0.5px var(--ed-ink);
+  background: var(--ed-card);
+}
+
+.theme-card.theme-card--compact:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-card.theme-card--compact:hover {
+    border-color: var(--ed-hair-strong);
+  }
+
+  .theme-card.theme-card--compact.is-selected:hover {
+    border-color: var(--ed-ink);
+  }
+}
+
+.theme-card-mini {
+  position: relative;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.12);
+}
+
+.theme-card-mini-water {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: -10px;
+  height: 18px;
+  border-radius: 0 0 50% 40%;
+}
+
+.theme-card-mini-road {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 25px;
+  height: 1.5px;
+  transform: rotate(-24deg);
+}
+
+.theme-card-mini-road--major {
+  top: 21px;
+  height: 2.5px;
+  transform: rotate(18deg);
+}
+
+.theme-card.theme-card--compact .theme-card-name {
+  position: static;
+  padding: 0;
+  color: var(--ed-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Buy modal
+   ═══════════════════════════════════════════════════════════════ */
+
+.picker-modal-backdrop {
+  background: rgba(28, 25, 23, 0.38);
+  backdrop-filter: blur(2px);
+}
+
+.picker-modal {
+  background: var(--ed-surface);
+  color: var(--ed-ink);
+  border: 1px solid var(--ed-hair);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.22);
+}
+
+.picker-modal-header {
+  border-bottom: 1px solid var(--ed-hair);
+}
+
+.picker-modal-header h3 {
+  color: var(--ed-ink);
+}
+
+button.picker-modal-close {
+  background: transparent;
+  border: 1px solid var(--ed-hair);
+  color: var(--ed-ink-2);
+  border-radius: var(--ed-radius);
+}
+
+.buy-modal-preview-col .poster-frame-preview,
+.buy-modal-preview-col > div:first-child {
+  background: var(--ed-canvas);
+  border-radius: var(--ed-radius);
+}
+
+/* View toggle: one quiet segmented control, no white slab */
+.buy-modal-view-toggle {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 0;
+  padding: 3px;
+  background: var(--ed-canvas);
+  border: 1px solid var(--ed-hair);
+  border-radius: var(--ed-radius);
+  width: auto;
+  justify-self: center;
+  align-self: center;
+}
+
+.picker-modal .buy-modal-view-toggle button {
+  min-height: 0;
+  height: 32px;
+  padding: 0 14px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: var(--ed-ink-2);
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.picker-modal .buy-modal-view-toggle button.is-selected {
+  background: var(--ed-card);
+  color: var(--ed-ink);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.1);
+}
+
+.buy-modal-print-info {
+  color: var(--ed-muted);
+  text-align: center;
+}
+
+.buy-modal-step-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ed-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.picker-modal .buy-modal-step-num {
+  display: inline;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--ed-muted);
+  font-weight: 500;
+  font-size: inherit;
+}
+
+.buy-modal-step-note {
+  color: var(--ed-muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+/* Option cards (size, presentation, frame) */
+.picker-modal .buy-modal-size-card,
+.picker-modal .buy-modal-presentation-card,
+.picker-modal .buy-modal-frame-card {
+  position: relative;
+  background: var(--ed-card);
+  border: 1px solid var(--ed-hair);
+  border-radius: var(--ed-radius);
+  color: var(--ed-ink);
+  box-shadow: none;
+  text-transform: none;
+}
+
+.picker-modal .buy-modal-size-card.is-selected,
+.picker-modal .buy-modal-presentation-card.is-selected,
+.picker-modal .buy-modal-frame-card.is-selected {
+  border-color: var(--ed-ink);
+  box-shadow: inset 0 0 0 0.5px var(--ed-ink);
+  background: var(--ed-card);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .picker-modal .buy-modal-size-card:not(.is-selected):hover,
+  .picker-modal .buy-modal-presentation-card:not(.is-selected):hover,
+  .picker-modal .buy-modal-frame-card:not(.is-selected):hover {
+    border-color: var(--ed-hair-strong);
+    background: var(--ed-card);
+  }
+}
+
+.picker-modal .buy-modal-size-label,
+.picker-modal .buy-modal-presentation-card strong {
+  color: var(--ed-ink);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.picker-modal .buy-modal-size-sublabel,
+.picker-modal .buy-modal-presentation-card > span:not(.buy-modal-card-price) {
+  color: var(--ed-ink-2);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.picker-modal .buy-modal-card-price {
+  color: var(--ed-ink);
+  font-weight: 600;
+}
+
+.buy-modal-recommended {
+  margin-left: 4px;
+  color: var(--ed-brass);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.picker-modal .buy-modal-frame-card {
+  padding: 6px 6px 8px;
+}
+
+.picker-modal .buy-modal-frame-card-name {
+  color: var(--ed-ink);
+  font-weight: 500;
+}
+
+/* Second city: a clean row with a drawn checkbox */
+.buy-modal-second-city-toggle {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--ed-canvas);
+  border: 1px solid var(--ed-hair);
+  border-radius: var(--ed-radius);
+  color: var(--ed-ink);
+  cursor: pointer;
+}
+
+.buy-modal-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.buy-modal-checkbox-box {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.5px solid var(--ed-ink-2);
+  border-radius: 3px;
+  background: var(--ed-card);
+  transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+}
+
+.buy-modal-checkbox:checked + .buy-modal-checkbox-box {
+  background: var(--ed-ink)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fbf9f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+  border-color: var(--ed-ink);
+}
+
+.buy-modal-checkbox:focus-visible + .buy-modal-checkbox-box {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.buy-modal-second-city-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.buy-modal-second-city-text small {
+  color: var(--ed-ink-2);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.buy-modal-second-city-input {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-hair);
+  color: var(--ed-ink);
+  border-radius: var(--ed-radius);
+}
+
+/* Sticky footer: total left, price right, ink button, one trust line */
+.picker-modal-custom-footer {
+  background: var(--ed-surface);
+  border-top: 1px solid var(--ed-hair);
+}
+
+.buy-modal-summary-label strong {
+  color: var(--ed-ink);
+}
+
+.buy-modal-summary-label span {
+  color: var(--ed-muted);
+}
+
+.buy-modal-summary-price {
+  color: var(--ed-ink);
+  font-weight: 600;
+}
+
+.picker-modal button.buy-modal-cta {
+  background: var(--ed-ink);
+  color: var(--ed-surface);
+  border: 1px solid var(--ed-ink);
+  border-radius: var(--ed-radius);
+  box-shadow: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .picker-modal button.buy-modal-cta:not(:disabled):hover {
+    background: #2b2622;
+  }
+}
+
+.picker-modal button.buy-modal-cta:disabled {
+  background: var(--ed-hair-strong);
+  border-color: var(--ed-hair-strong);
+  color: var(--ed-surface);
+}
+
+p.buy-modal-trust {
+  margin: 10px 0 0;
+  color: var(--ed-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Mobile
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  /* Room for the two fixed bars (buy + tabs) so nothing hides behind them */
+  .app-shell {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* One opaque band behind the buy bar and the tabs: the page scrolls
+     underneath it cleanly instead of showing half-cut footer text. */
+  .app-shell::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(132px + env(safe-area-inset-bottom, 0px));
+    background: var(--ed-surface);
+    border-top: 1px solid var(--ed-hair);
+    z-index: 55;
+    pointer-events: none;
+  }
+
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-nav-wrapper {
+    z-index: 61;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+    background: transparent;
+    border-top: 1px solid var(--ed-hair);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobile-nav {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .mobile-nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: hidden;
+    width: 100%;
+    gap: 0;
+    padding: 4px 4px;
+  }
+
+  .mobile-nav .mobile-nav-tab {
+    min-width: 0;
+    width: auto;
+    height: 54px;
+    padding: 6px 2px;
+    background: transparent;
+    border: none;
+    border-radius: var(--ed-radius);
+    color: var(--ed-muted);
+    box-shadow: none;
+  }
+
+  .mobile-nav .mobile-nav-tab.is-active {
+    background: transparent;
+    color: var(--ed-ink);
+  }
+
+  .mobile-nav .mobile-nav-tab.is-active .mobile-nav-icon {
+    color: var(--ed-brass);
+  }
+
+  .mobile-nav .mobile-nav-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .mobile-nav-more-menu {
+    position: absolute;
+    right: 8px;
+    bottom: calc(100% + 8px);
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+    padding: 6px;
+    background: var(--ed-card);
+    border: 1px solid var(--ed-hair);
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(28, 25, 23, 0.16);
+    animation: mg-more-in var(--dur-base) var(--ease-out);
+    transform-origin: bottom right;
+  }
+
+  .mobile-nav-more-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 12px;
+    background: transparent;
+    border: none;
+    border-radius: var(--ed-radius);
+    color: var(--ed-ink);
+    font: 500 0.9rem "Instrument Sans", sans-serif;
+    text-align: left;
+  }
+
+  .mobile-nav-more-item.is-active {
+    background: var(--ed-brass-soft);
+  }
+
+  .mobile-nav-more-item:active {
+    transform: scale(0.97);
+  }
+
+  @keyframes mg-more-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(4px);
+    }
+  }
+
+  /* Buy bar: full width, just above the tabs, always readable */
+  button.mobile-buy-fab-trigger {
+    position: fixed;
+    left: 70px;
+    right: 12px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: 50px;
+    padding: 0 18px;
+    font-size: 0.98rem;
+    z-index: 60;
+  }
+
+  /* Free preview: small secondary square next to the buy bar */
+  button.mobile-export-fab-trigger {
+    position: fixed;
+    left: 12px;
+    right: auto;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ed-card);
+    color: var(--ed-ink);
+    border: 1px solid var(--ed-hair);
+    border-radius: var(--ed-radius);
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.1);
+    z-index: 60;
+  }
+
+  .app-footer {
+    margin: 0;
+    border-radius: 0;
+    background: var(--ed-surface);
+  }
+
+  /* Settings sheet: white, never covers the whole poster */
+  /* The sheet keeps its own height (38vh, expandable by dragging); the
+     poster stays visible above it. */
+  .mobile-drawer-sheet {
+    border-radius: 14px 14px 0 0;
+    background: var(--ed-surface);
+    border-top: 1px solid var(--ed-hair);
+    box-shadow: 0 -10px 30px rgba(28, 25, 23, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-more-menu {
+    animation: none;
+  }
+
+  .buy-fab-arrow,
+  .poster-ghost-layer {
+    transition: none;
+  }
+}
+
+/* Mobile list: the old carousel sizing (fixed 280px cards, dimmed with a
+   filter) does not apply to the compact two-column cards. */
+.card-scroll-list .theme-card.theme-card--compact {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  filter: none;
+}
+
+.card-scroll-list:has(.theme-card--compact) {
+  overflow: visible;
+  height: auto;
+}
+
+.buy-modal-print-info {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.78rem;
+}
+
+/* Buy modal on phones: the preview becomes a compact band pinned to the
+   top of the scroll area, so the chosen frame stays in view while the
+   options scroll underneath. */
+@media (max-width: 600px) {
+  .buy-modal-preview-col {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 8px;
+    margin: 0 0 4px;
+    padding: 0 0 12px;
+    background: var(--ed-surface);
+    border-bottom: 1px solid var(--ed-hair);
+  }
+
+  .buy-modal-preview-col > :first-child {
+    grid-row: 1 / span 2;
+  }
+
+  .buy-modal-preview-col .poster-preview-stage {
+    min-height: 0;
+    height: 150px;
+    padding: 10px;
+  }
+
+  .buy-modal-preview-col .poster-preview-frame img {
+    max-width: 100%;
+    max-height: 120px;
+  }
+
+  .buy-modal-preview-col .poster-preview-stage.is-wall .poster-preview-frame img {
+    width: auto;
+    max-height: 64px;
+  }
+
+  .buy-modal-view-toggle {
+    justify-self: start;
+    align-self: end;
+  }
+
+  .picker-modal .buy-modal-view-toggle button {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  .buy-modal-print-info {
+    align-self: start;
+    text-align: left;
+    margin: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  button.mobile-buy-fab-trigger {
+    font-size: 0.9rem;
+    padding: 0 12px;
+  }
+
+  button.mobile-buy-fab-trigger .buy-fab-arrow {
+    display: none;
+  }
+}

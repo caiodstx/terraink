@@ -1,5 +1,5 @@
 import type { FrameColor } from "../domain/types";
-import { FRAME_SELECTOR_URL, FRAME_COLOR_LABEL, FRAME_COLOR_TAGLINE } from "../domain/frameAssets";
+import { FRAME_SELECTOR_URL, FRAME_COLOR_LABEL } from "../domain/frameAssets";
 
 // Kept for external callers that only need the flat swatch color (none
 // currently do, but cheap to keep) — the card itself now shows a real
@@ -40,13 +40,7 @@ export default function FrameColorCard({
           backgroundImage: `url(${FRAME_SELECTOR_URL[frameColor]})`,
         }}
       />
-      {isSelected ? (
-        <span className="buy-modal-frame-card-check" aria-hidden="true">
-          ✓
-        </span>
-      ) : null}
       <p className="buy-modal-frame-card-name">{FRAME_COLOR_LABEL[frameColor]}</p>
-      <p className="buy-modal-frame-card-tagline">{FRAME_COLOR_TAGLINE[frameColor]}</p>
     </button>
   );
 }

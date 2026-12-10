@@ -21,6 +21,7 @@ export { GoZoomOut as MinusIcon } from "react-icons/go";
 export { FiLock as LockIcon } from "react-icons/fi";
 export { FiUnlock as UnlockIcon } from "react-icons/fi";
 export { FiSettings as SettingsIcon } from "react-icons/fi";
+export { FiMoreHorizontal as MoreIcon } from "react-icons/fi";
 export { FaGear as GearIcon } from "react-icons/fa6";
 export { MdOutlineFilterCenterFocus as RecenterIcon } from "react-icons/md";
 export { FiRotateCw as RotateIcon } from "react-icons/fi";

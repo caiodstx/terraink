@@ -493,6 +493,32 @@
           "minor_low": "#CCCCDA"
         }
       }
+    },
+    "sunset": {
+      "name": "Sunset",
+      "description": "Warm oranges and pinks on soft peach - dreamy golden hour aesthetic",
+      "ui": {
+        "bg": "#FDF5F0",
+        "text": "#C45C3E"
+      },
+      "map": {
+        "land": "#FDF5F0",
+        "landcover": "#F9EDE6",
+        "water": "#EDD0C4",
+        "waterway": "#EDD0C4",
+        "parks": "#F8E8E2",
+        "buildings": "#EAA898",
+        "aeroway": "#F8E8E2",
+        "rail": "#b84830",
+        "roads": {
+          "major": "#B84830",
+          "path": "#F0C8B8",
+          "outline": "#F5D4C4",
+          "minor_high": "#D87058",
+          "minor_mid": "#ECA898",
+          "minor_low": "#EEB8A8"
+        }
+      }
     }
   }
 }

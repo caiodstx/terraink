@@ -1,0 +1,151 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { trackEvent } from "@/core/services";
+import { STYLES } from "@/data/styles";
+import { FRAME_TEXTURE_URL } from "@/features/checkout/domain/frameAssets";
+import type { FrameColor } from "@/features/checkout/domain/types";
+import SegmentedControl from "./SegmentedControl";
+
+// Background + main-road colour of each featured theme (from
+// src/data/themes.json), drawn as a two-tone swatch.
+export const STYLE_SWATCH: Record<string, [string, string]> = {
+  midnight_blue: ["#0A1628", "#C99C37"],
+  terracotta: ["#F5EDE4", "#A0522D"],
+  carrara: ["#F4F1EA", "#3A3631"],
+  noir: ["#000000", "#E8E8E8"],
+  forest: ["#F0F4F0", "#3A5E4D"],
+  ocean: ["#F0F8FA", "#14536A"],
+  sunset: ["#FDF5F0", "#B84830"],
+  blueprint: ["#1A3A5C", "#D8EEFA"],
+};
+
+type FrameChoice = "none" | FrameColor;
+
+const FRAME_OPTIONS: { value: FrameChoice; label: string }[] = [
+  { value: "none", label: "Sin marco" },
+  { value: "natural-wood", label: "Madera" },
+  { value: "black", label: "Negro" },
+  { value: "gold", label: "Dorado" },
+];
+
+const FRAME_CAPTION: Record<FrameChoice, string> = {
+  none: "lámina sin marco",
+  "natural-wood": "marco de madera natural",
+  black: "marco negro",
+  gold: "marco dorado",
+};
+
+export const DEFAULT_HERO_THEME = "midnight_blue";
+
+const imageFor = (themeId: string) => `/assets/examples/gijon-${themeId}.webp`;
+
+function preload(themeId: string) {
+  const img = new Image();
+  img.src = imageFor(themeId);
+}
+
+// The same Gijón map rendered in each of the 8 featured styles, so the
+// visitor can try the product before opening the editor. The CTA carries
+// the chosen style into /crear (?theme=…, see readThemeParam).
+export default function HeroPreview() {
+  const [themeId, setThemeId] = useState(DEFAULT_HERO_THEME);
+  const [previousThemeId, setPreviousThemeId] = useState<string | null>(null);
+  const [loadedThemeId, setLoadedThemeId] = useState(DEFAULT_HERO_THEME);
+  const [frame, setFrame] = useState<FrameChoice>("natural-wood");
+
+  const style = STYLES.find((s) => s.themeId === themeId) ?? STYLES[0];
+
+  function selectTheme(next: string) {
+    if (next === themeId) return;
+    setPreviousThemeId(loadedThemeId);
+    setThemeId(next);
+    trackEvent("landing_hero_style", { theme: next });
+  }
+
+  const isFramed = frame !== "none";
+
+  return (
+    <div className="lp-hero-preview">
+      <div className="lp-hero-stage">
+        <div
+          className={`lp-hero-frame${isFramed ? " is-framed" : ""}`}
+          style={
+            isFramed
+              ? ({ "--frame-texture": `url(${FRAME_TEXTURE_URL[frame]})` } as React.CSSProperties)
+              : undefined
+          }
+        >
+          <div className="lp-hero-poster">
+            {previousThemeId && previousThemeId !== themeId ? (
+              <img
+                key={`prev-${previousThemeId}`}
+                className="lp-hero-img is-under"
+                src={imageFor(previousThemeId)}
+                alt=""
+                aria-hidden="true"
+              />
+            ) : null}
+            <img
+              key={themeId}
+              className={`lp-hero-img${loadedThemeId === themeId ? " is-loaded" : ""}`}
+              src={imageFor(themeId)}
+              width={900}
+              height={1200}
+              // React 18 doesn't know fetchPriority; pass the raw attribute.
+              {...{ fetchpriority: "high" }}
+              alt={`Póster de mapa de Gijón en estilo ${style.name}`}
+              onLoad={() => {
+                setLoadedThemeId(themeId);
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="lp-hero-controls">
+        <p className="lp-hero-caption" aria-live="polite">
+          Gijón · {style.name} · {FRAME_CAPTION[frame]}
+        </p>
+
+        <div className="lp-swatches" role="group" aria-label="Estilo del mapa">
+          {STYLES.map(({ themeId: id, name }) => {
+            const [bg, accent] = STYLE_SWATCH[id] ?? ["#ccc", "#333"];
+            return (
+              <button
+                key={id}
+                type="button"
+                className="lp-swatch"
+                aria-pressed={id === themeId}
+                aria-label={name}
+                title={name}
+                onPointerEnter={() => preload(id)}
+                onFocus={() => preload(id)}
+                onClick={() => selectTheme(id)}
+                style={{ "--sw-bg": bg, "--sw-accent": accent } as React.CSSProperties}
+              />
+            );
+          })}
+        </div>
+
+        <SegmentedControl
+          label="Marco"
+          options={FRAME_OPTIONS}
+          value={frame}
+          onChange={(next) => {
+            setFrame(next);
+            trackEvent("landing_hero_frame", { frame: next });
+          }}
+          className="lp-segmented--small"
+        />
+
+        <Link
+          to={`/crear?theme=${themeId}`}
+          className="lp-link"
+          onClick={() => trackEvent("landing_hero_style_cta", { theme: themeId })}
+        >
+          Empezar con {style.name} →
+        </Link>
+      </div>
+    </div>
+  );
+}

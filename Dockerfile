@@ -7,7 +7,9 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
 COPY . .
-RUN bun run build
+# The NAS folder ACLs can leave files 0660; nginx runs as another user,
+# so make the built site world-readable regardless of the source perms.
+RUN bun run build && chmod -R a+rX dist
 
 FROM nginx:1.29-alpine AS runtime
 RUN apk upgrade --no-cache

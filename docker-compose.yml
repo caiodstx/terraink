@@ -7,4 +7,10 @@ services:
     container_name: terraink
     ports:
       - "${APP_PORT:-7200}:80"
+    environment:
+      # Self-hosted Umami (deploy/analytics/). Leave empty to disable: nginx
+      # then injects nothing. Example:
+      #   UMAMI_SCRIPT_URL=https://stats.mapagrama.com/script.js
+      UMAMI_WEBSITE_ID: "${UMAMI_WEBSITE_ID:-}"
+      UMAMI_SCRIPT_URL: "${UMAMI_SCRIPT_URL:-}"
     restart: unless-stopped

@@ -43,7 +43,7 @@ export { triggerDownloadBlob } from "@/features/export/infrastructure/fileDownlo
 
 /* ── Analytics ── */
 
-export { trackEvent, setUserProperty } from "@/core/analytics/zarazAnalytics";
+export { trackEvent, setUserProperty, installAnalytics } from "@/core/analytics";
 
 /* ── Legal docs ── */
 

@@ -1,2 +1,2 @@
-/** UI-facing analytics gateway — re-exports the core Zaraz service. */
-export { trackEvent } from "@/core/analytics/zarazAnalytics";
+/** UI-facing analytics gateway — re-exports the core fan-out (Umami + Zaraz). */
+export { trackEvent } from "@/core/analytics";

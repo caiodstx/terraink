@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { isNativePlatform, onPlatformAdapterChange } from "@/core/platform";
+import { installAnalytics } from "@/core/analytics";
 import App from "./App";
 import "./styles/index.css";
 
@@ -18,6 +19,7 @@ const syncDisplayMode = () => {
     : "browser";
 };
 
+installAnalytics();
 syncDisplayMode();
 onPlatformAdapterChange(syncDisplayMode);
 const displayModeQuery = window.matchMedia("(display-mode: standalone)");

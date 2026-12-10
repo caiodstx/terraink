@@ -20,46 +20,31 @@ llega, dónde se queda y cuántos compran?* Eso lo responde Umami. Cuando
 migres a la VPS, OpenTelemetry en la API (Hono) es el siguiente paso
 natural.
 
-## 1. Levantar Umami
+## 1-3. Cómo está montado en el NAS (2026-12-10)
 
-```sh
-cd deploy/analytics
-cp .env.example .env          # y rellena los dos secretos (openssl rand -hex 32)
-docker compose up -d
-docker compose logs -f umami  # espera a "ready"
-```
+- Stack `mapagrama-analytics` en `/zettos/pool/1/homelab/stacks/`: el
+  `docker-compose.yml` de este directorio adaptado (Umami **3.5.1** fijado,
+  PostgreSQL en `./db`, copia diaria con `pg_dump` en `./backups`). Umami se
+  une además a la red `mapagrama_default` de la web.
+- **Mismo dominio, sin hostname nuevo en Cloudflare:** el nginx de entrada
+  (`mapagrama-api/nginx/locations.conf`) publica solo
+  `https://mapagrama.com/u/script.js` y `/u/api/send` hacia
+  `mapagrama-umami:3000`. El panel no se publica: se abre en la red local o
+  por Tailscale en `http://192.168.1.10:7300`. Como el tracker sale del
+  propio dominio, los bloqueadores lo filtran menos.
+- La contraseña de `admin` ya no es la de por defecto: está en `admin.txt`
+  del stack (permisos 600). Pásala a tu gestor de contraseñas.
+- En el `compose.yaml` de la web, el servicio `frontend` lleva:
 
-Umami queda solo en `127.0.0.1:7300` del NAS. No abras puertos en el router.
+  ```yaml
+  - UMAMI_WEBSITE_ID=<id de la web en Umami>
+  - UMAMI_SCRIPT_URL=/u/script.js
+  ```
 
-## 2. Publicarlo con el túnel de Cloudflare
-
-En Zero Trust → Networks → Tunnels → tu túnel → *Public Hostname*:
-
-- Subdominio `stats`, dominio `mapagrama.com`
-- Servicio `http://localhost:7300`
-
-Entra en `https://stats.mapagrama.com`. El usuario inicial es `admin` y la
-contraseña `umami`. **Cámbiala lo primero.** Si quieres, protege el
-dashboard con Cloudflare Access (*Applications → Self-hosted*, ruta
-`stats.mapagrama.com`, *excluyendo* `/script.js` y `/api/send`, que tienen
-que seguir siendo públicos para que lleguen los datos).
-
-## 3. Conectarlo a la web
-
-1. En Umami: *Settings → Websites → Add website* → `mapagrama.com`. Copia el
-   **Website ID**.
-2. En el `.env` del `docker-compose.yml` principal de la web:
-
-   ```env
-   UMAMI_WEBSITE_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-   UMAMI_SCRIPT_URL=https://stats.mapagrama.com/script.js
-   ```
-3. `docker compose up -d` en la web. No hace falta reconstruir la imagen:
-   nginx inserta la etiqueta de Umami en todo el HTML que sirve (landing,
-   `/crear`, páginas de ciudad, regalo y estilo) al arrancar. Sin esas
-   variables no inserta nada.
-
-Comprobación: abre la web, mira *Realtime* en Umami.
+  Para apagar la analítica basta con quitar esas dos líneas y
+  `docker compose up -d frontend` (no hace falta reconstruir la imagen).
+- `CLIENT_IP_HEADER=cf-connecting-ip`: Umami usa la IP real que pasa
+  cloudflared solo para el hash diario anónimo y el país.
 
 ## 4. Qué se mide
 
@@ -146,13 +131,10 @@ En Cloudflare (*Caching → Cache Rules*):
 
 ## 7. Copias de seguridad
 
-Los datos de Umami son pocos pero no se pueden regenerar. Programa una
-tarea diaria en el NAS:
-
-```sh
-docker exec mapagrama-umami-db pg_dump -U umami umami | gzip > /ruta/backups/umami-$(date +%F).sql.gz
-find /ruta/backups -name 'umami-*.sql.gz' -mtime +30 -delete
-```
+Los datos de Umami son pocos pero no se pueden regenerar. El servicio
+`umami-backup` del stack hace un `pg_dump` al día en `./backups`
+(`umami-AAAA-MM-DD.sql.gz`, unos KB cada uno). No se borran solas: limpia
+de vez en cuando si quieres.
 
 ## 8. Privacidad y textos legales
 
@@ -161,7 +143,9 @@ navegador, con una sal que rota cada día. Por eso no hace falta banner de
 consentimiento. Aun así, **la política de privacidad debe nombrarlo**:
 "Usamos Umami, una herramienta de analítica open source alojada en
 nuestros propios servidores, que no utiliza cookies ni almacena datos
-personales". Revisa el texto legal antes de activarlo.
+personales". Hecho: la política de privacidad lo nombra desde el
+2026-12-10 (`legal/privacy.md` en R2; la versión anterior está en
+`legal/archive/`).
 
 ## Cuando migres a la VPS
 

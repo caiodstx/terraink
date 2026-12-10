@@ -72,6 +72,23 @@ export default function PreviewPanel() {
   } = useMapSync(state, dispatch, mapRef);
 
   const frameRef = useRef<HTMLDivElement | null>(null);
+
+  // Brief opacity fade on the poster when the style changes (see
+  // .poster-frame.is-restyling in editor-polish.css). Skips the first
+  // render and is driven by classList so it never re-renders the map.
+  const themeId = state.form.theme;
+  const previousThemeIdRef = useRef(themeId);
+  useEffect(() => {
+    if (previousThemeIdRef.current === themeId) return;
+    previousThemeIdRef.current = themeId;
+    const frame = frameRef.current;
+    if (!frame) return;
+    frame.classList.remove("is-restyling");
+    void frame.offsetWidth; // restart the animation on rapid switches
+    frame.classList.add("is-restyling");
+    const timer = window.setTimeout(() => frame.classList.remove("is-restyling"), 400);
+    return () => window.clearTimeout(timer);
+  }, [themeId]);
   const ghostCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [mapBearing, setMapBearing] = useState(0);

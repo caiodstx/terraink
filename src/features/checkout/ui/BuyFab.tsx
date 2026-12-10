@@ -17,7 +17,7 @@ export default function BuyFab({ isMobile, onClick }: BuyFabProps) {
       onClick={onClick}
     >
       <CartIcon />
-      {!isMobile && <span>Comprar</span>}
+      {!isMobile && <span>Comprar póster</span>}
     </button>
   );
 }

@@ -40,7 +40,11 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
     <button
       type="button"
       className={triggerClass}
-      aria-label="Vista previa gratuita (baja resolución, con marca de agua)"
+      aria-label={
+        isExporting
+          ? "Generando vista previa…"
+          : "Descargar vista previa gratuita (baja resolución, con marca de agua)"
+      }
       title="Vista previa gratuita (baja resolución, con marca de agua)"
       onClick={() => void exportPreview()}
       disabled={isExporting}
@@ -52,7 +56,11 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
       ) : (
         <DownloadIcon />
       )}
-      {!isMobile && <span>Vista previa</span>}
+      {!isMobile && (
+        <span aria-live="polite">
+          {isExporting ? "Generando vista previa…" : "Descargar vista previa"}
+        </span>
+      )}
     </button>
   );
 }

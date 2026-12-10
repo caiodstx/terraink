@@ -1,0 +1,348 @@
+/* ══════════════════════════════════════════════════════════════
+   /crear polish (meta 05): warm editor chrome, clearer hierarchy and
+   the shared motion system (same tokens as the landing, base.css).
+
+   Loaded last so it can refine the older rules without rewriting
+   them. Motion rules: transform/opacity only, press = scale .97 in
+   120 ms, hover effects only on real pointers, everything off under
+   prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Brand: same letter-spaced wordmark as the landing ── */
+
+.desktop-brand-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.desktop-brand-kicker {
+  letter-spacing: 0.12em;
+}
+
+.general-header .desktop-brand-title {
+  font-size: 1.05rem;
+  letter-spacing: 0.24em;
+}
+
+/* ── Left rail: readable labels, brass active state ── */
+
+@media (min-width: 981px) {
+  .desktop-nav-tab {
+    font-size: 0.6rem;
+    letter-spacing: 0.01em;
+  }
+
+  .desktop-nav-label {
+    font-size: 0.6rem;
+    text-transform: none;
+  }
+
+  .desktop-nav-tab.is-active {
+    background: rgba(230, 201, 143, 0.12);
+    color: var(--brass-light);
+  }
+}
+
+/* ── Theme cards: clean colour strip + name underneath ──
+   (was: swatches under a heavy black gradient with the name on top,
+   which turned every palette into the same muddy brown) */
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px;
+  background: rgba(255, 246, 232, 0.035);
+}
+
+.theme-card-palette,
+.theme-card-palette--full {
+  min-height: 0;
+  height: 56px;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 232, 0.08);
+}
+
+.theme-card-swatch {
+  min-height: 0;
+  border-right: none;
+}
+
+.theme-card-name-shadow {
+  display: none;
+}
+
+.theme-card-name {
+  position: static;
+  padding: 8px 4px 2px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #f3ece3;
+}
+
+.theme-card.is-selected,
+.theme-card:hover,
+.theme-card:focus-within {
+  border-color: var(--brass-light);
+  box-shadow: 0 0 0 1px var(--brass-light);
+  background: rgba(230, 201, 143, 0.06);
+}
+
+.theme-slider .theme-card .theme-card-palette {
+  height: 44px;
+}
+
+.theme-summary-label,
+.theme-summary-label-name {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.05rem;
+}
+
+/* ── Action buttons: one primary (buy), one quiet secondary ── */
+
+.buy-fab-trigger-desktop,
+.mobile-buy-fab-trigger {
+  background: var(--brass-light);
+  border-color: transparent;
+  color: #231e1a;
+}
+
+.buy-fab-trigger-desktop {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 0.88rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.buy-fab-trigger-desktop:hover {
+  background: #eed6a4;
+}
+
+.export-fab-trigger-desktop {
+  background: rgba(35, 30, 26, 0.88);
+  border-color: rgba(239, 230, 216, 0.22);
+  color: #efe6d8;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.8rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.export-fab-trigger-desktop:hover {
+  background: rgba(45, 38, 33, 0.95);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.export-fab-trigger-desktop:disabled {
+  opacity: 0.85;
+  cursor: progress;
+}
+
+.mobile-export-fab-trigger {
+  background: rgba(35, 30, 26, 0.9);
+  border-color: rgba(239, 230, 216, 0.22);
+  color: #efe6d8;
+}
+
+/* ── Buy modal ── */
+
+.buy-modal-cta {
+  background: var(--brass-light);
+  border-color: transparent;
+  color: #231e1a;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.buy-modal-size-card,
+.buy-modal-presentation-card {
+  position: relative;
+}
+
+.buy-modal-size-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.buy-modal-size-card {
+  align-items: flex-start;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.buy-modal-size-label {
+  font-size: 0.95rem;
+}
+
+.buy-modal-size-sublabel {
+  font-size: 0.74rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(239, 230, 216, 0.62);
+}
+
+.buy-modal-size-card.is-selected,
+.buy-modal-presentation-card.is-selected,
+.buy-modal-frame-card.is-selected {
+  border-color: var(--brass-light);
+  background: rgba(230, 201, 143, 0.08);
+}
+
+.buy-modal-size-card .buy-modal-card-price,
+.buy-modal-presentation-card .buy-modal-card-price {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brass-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.buy-modal-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.74rem;
+  color: rgba(239, 230, 216, 0.66);
+}
+
+.buy-modal-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.buy-modal-trust li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--brass-light);
+  opacity: 0.8;
+}
+
+.buy-modal-secure-note {
+  display: none;
+}
+
+/* ── Poster restyle: brief fade when the theme changes, so a style
+   switch reads as a deliberate change rather than a flicker ── */
+
+.poster-frame.is-restyling {
+  animation: poster-restyle var(--dur-layout) var(--ease-out);
+}
+
+@keyframes poster-restyle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Motion system ── */
+
+/* Override the old global hover nudge (translateY(-1px) + brightness on
+   every button, including on touch where :hover sticks after a tap). */
+button:not(:disabled):hover {
+  transform: none;
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* Press feedback. `scale` (not `transform`) so it composes with any
+   transform a button already has. */
+/* Scoped to the editor and its modals: the landing has its own
+   transform-based press rules and the two must not stack. */
+.app-shell button:not(:disabled):active,
+.picker-modal button:not(:disabled):active {
+  scale: 0.97;
+}
+
+.app-shell .theme-card:not(:disabled):active,
+.app-shell .palette-color-item:not(:disabled):active,
+.picker-option-list button:not(:disabled):active {
+  scale: 0.98;
+}
+
+.app-shell button,
+.picker-modal button {
+  transition:
+    scale var(--dur-press) var(--ease-out),
+    opacity var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+
+.app-shell .mobile-export-fab-trigger {
+  transition:
+    scale var(--dur-press) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+/* Modal entrance: rise + fade instead of popping in. */
+.picker-modal {
+  animation: editor-modal-in var(--dur-layout) var(--ease-move);
+}
+
+.picker-modal-backdrop {
+  animation: editor-fade-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes editor-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes editor-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .picker-modal,
+  .picker-modal *,
+  .picker-modal-backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .app-shell button:not(:disabled):active,
+  .picker-modal button:not(:disabled):active {
+    scale: none;
+  }
+}

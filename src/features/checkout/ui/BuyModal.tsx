@@ -10,27 +10,35 @@ import { useCheckout } from "../application/useCheckout";
 import { useDesignThumbnail } from "../application/useDesignThumbnail";
 import { resolveVariantId } from "../domain/variantResolver";
 import FrameColorCard from "./FrameColorCard";
-import CanvasWaitlistCard from "./CanvasWaitlistCard";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
 import type { FrameColor, PosterKind } from "../domain/types";
 
 const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "gold"];
 const SECOND_CITY_DISCOUNT = 0.2;
 
-// layoutId is null for the not-yet-sellable 70x100 — shown as a disabled
-// card (same fake-door spirit as the canvas waitlist) rather than hidden,
-// since the mockup this was built from expects the shopper to see it and
-// understand it's coming, not wonder why the biggest size is missing.
-const SIZE_OPTIONS: { layoutId: string | null; label: string; sublabel: string | null }[] = [
-  { layoutId: "poster_30x40", label: "30×40 cm", sublabel: "Recomendado" },
-  { layoutId: "poster_50x70", label: "50×70 cm", sublabel: null },
-  { layoutId: null, label: "70×100 cm", sublabel: "Próximamente" },
+// Only what can actually be bought. The disabled "70×100 · Próximamente"
+// card and the canvas waitlist were removed: at the moment of paying,
+// options that can't be chosen are noise (both audits flagged them).
+const SIZE_OPTIONS: { layoutId: string; label: string; sublabel: string }[] = [
+  { layoutId: "poster_30x40", label: "30×40 cm", sublabel: "Escritorio, estantería o pasillo" },
+  { layoutId: "poster_50x70", label: "50×70 cm", sublabel: "Salón o encima del cabecero" },
 ];
 
-const priceFormatter = new Intl.NumberFormat("es-ES", {
+const wholeEuroFormatter = new Intl.NumberFormat("es-ES", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0,
+});
+const centsFormatter = new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: "EUR",
 });
+// "59 €" rather than "59,00 €"; keeps decimals only when there are some
+// (e.g. the -20% second city, 47,20 €).
+const priceFormatter = {
+  format: (euros: number) =>
+    (Number.isInteger(euros) ? wholeEuroFormatter : centsFormatter).format(euros),
+};
 
 interface BuyModalProps {
   open: boolean;
@@ -99,6 +107,11 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   const totalPriceCents =
     (selectedVariant?.priceCents ?? 0) + (hasSecondCity ? secondCityPriceCents ?? 0 : 0);
 
+  const priceForCents = (variantId: string | null): number | null =>
+    variants.find((v) => v.id === variantId)?.priceCents ?? null;
+  const formatCents = (cents: number | null) =>
+    cents === null ? null : priceFormatter.format(cents / 100);
+
   const canBuy = Boolean(selectedVariant) && !isProcessing && (!secondCityEnabled || Boolean(secondCity));
 
   function handleSelectSecondCity(result: SearchResult) {
@@ -149,12 +162,16 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
         }
       >
         {isProcessing
-          ? "Preparando el pedido…"
+          ? "Preparando el pago…"
           : selectedVariant
-            ? `Añadir al carrito — ${priceFormatter.format(totalPriceCents / 100)}`
-            : "Comprar"}
+            ? `Finalizar compra · ${priceFormatter.format(totalPriceCents / 100)}`
+            : "Finalizar compra"}
       </button>
-      <p className="buy-modal-secure-note">Pago seguro con Stripe</p>
+      <ul className="buy-modal-trust">
+        <li>Pago seguro con Stripe</li>
+        <li>Envío incluido</li>
+        <li>Impreso bajo pedido en España o la UE</li>
+      </ul>
     </div>
   );
 
@@ -199,20 +216,27 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               <span className="buy-modal-step-num">1</span> Tamaño
             </h4>
             <div className="buy-modal-size-grid">
-              {SIZE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.label}
-                  type="button"
-                  disabled={!opt.layoutId}
-                  className={`buy-modal-size-card${opt.layoutId === state.form.layout ? " is-selected" : ""}`}
-                  onClick={() => opt.layoutId && handleLayoutChange(opt.layoutId)}
-                >
-                  <span className="buy-modal-size-label">{opt.label}</span>
-                  {opt.sublabel ? (
+              {SIZE_OPTIONS.map((opt) => {
+                const price = formatCents(
+                  priceForCents(
+                    resolveVariantId(opt.layoutId, kind, kind === "framed" ? frameColor : null),
+                  ),
+                );
+                const isSelected = opt.layoutId === state.form.layout;
+                return (
+                  <button
+                    key={opt.layoutId}
+                    type="button"
+                    className={`buy-modal-size-card${isSelected ? " is-selected" : ""}`}
+                    aria-pressed={isSelected}
+                    onClick={() => handleLayoutChange(opt.layoutId)}
+                  >
+                    <span className="buy-modal-size-label">{opt.label}</span>
                     <span className="buy-modal-size-sublabel">{opt.sublabel}</span>
-                  ) : null}
-                </button>
-              ))}
+                    {price ? <span className="buy-modal-card-price">{price}</span> : null}
+                  </button>
+                );
+              })}
             </div>
           </section>
 
@@ -227,8 +251,13 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                 onClick={() => setKind("poster")}
                 aria-pressed={kind === "poster"}
               >
-                <strong>Solo póster</strong>
-                <span>Sin marco</span>
+                <strong>Solo lámina</strong>
+                <span>Lista para tu marco</span>
+                {formatCents(priceForCents(resolveVariantId(state.form.layout, "poster", null))) ? (
+                  <span className="buy-modal-card-price">
+                    {formatCents(priceForCents(resolveVariantId(state.form.layout, "poster", null)))}
+                  </span>
+                ) : null}
               </button>
               <button
                 type="button"
@@ -238,7 +267,12 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               >
                 <span className="buy-modal-badge">Recomendado</span>
                 <strong>Enmarcado</strong>
-                <span>Listo para colgar</span>
+                <span>Llega montado, listo para colgar</span>
+                {formatCents(priceForCents(framedUpgradeVariantId)) ? (
+                  <span className="buy-modal-card-price">
+                    {formatCents(priceForCents(framedUpgradeVariantId))}
+                  </span>
+                ) : null}
               </button>
             </div>
           </section>
@@ -247,7 +281,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
             <section className="buy-modal-step">
               <h4 className="buy-modal-step-title">
                 <span className="buy-modal-step-num">3</span> Marco
-                <span className="buy-modal-step-badge">Premium</span>
+                <span className="buy-modal-step-badge">Mismo precio</span>
               </h4>
               <div className="buy-modal-frame-grid">
                 {FRAME_COLORS.map((color) => (
@@ -273,8 +307,6 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               <strong>+{priceFormatter.format(framedUpgradeDeltaCents / 100)}</strong>
             </button>
           ) : null}
-
-          <CanvasWaitlistCard />
 
           <label className="buy-modal-second-city-toggle">
             <input type="checkbox" checked={secondCityEnabled} onChange={handleToggleSecondCity} />

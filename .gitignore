@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build output
+dist/
+dist-ssr/
+
+# Original high-res source images (multi-MB) — web-sized derivatives live
+# in public/assets/examples/, regeneratable via DevExportBridge if needed.
+assets-src/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+
+# Test and coverage output
+coverage/
+*.lcov
+
+# Caches
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/commit-instructions.md
+
+# Local updates announcement file for development
+updates.json
+
+# ignore agent setting files
+.claude/
+
+# Hallmark design skill (dev tooling, not part of the shipped app)
+.agents/
+.hallmark/
+AGENTS.md
+skills-lock.json

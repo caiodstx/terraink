@@ -1,0 +1,31 @@
+{
+  "defaultLayoutId": "poster_30x40",
+  "categories": [
+    {
+      "id": "print",
+      "name": "Tamaño",
+      "layouts": [
+        {
+          "id": "poster_30x40",
+          "name": "30x40cm",
+          "description": "Póster 30x40cm.",
+          "width": 30,
+          "height": 40,
+          "unit": "cm",
+          "posterWidthCm": 30,
+          "posterHeightCm": 40
+        },
+        {
+          "id": "poster_50x70",
+          "name": "50x70cm",
+          "description": "Póster 50x70cm.",
+          "width": 50,
+          "height": 70,
+          "unit": "cm",
+          "posterWidthCm": 50,
+          "posterHeightCm": 70
+        }
+      ]
+    }
+  ]
+}

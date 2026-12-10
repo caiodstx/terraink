@@ -42,6 +42,11 @@ export interface OrderReferenceResult {
   found: boolean;
   reference?: string;
   status?: string;
+  /** Digital-only order (no shipping). */
+  digital?: boolean;
+  digitalAddon?: boolean;
+  /** Set once the file is ready, for digital-only orders. */
+  downloadUrl?: string | null;
 }
 
 export async function fetchOrderReference(sessionId: string): Promise<OrderReferenceResult> {
@@ -65,13 +70,26 @@ export interface CheckoutItemInput {
   variantId: string;
 }
 
+export interface DigitalOptions {
+  /** "+ archivo digital" on a printed order. */
+  digitalAddon?: boolean;
+  /** Express consent required whenever a digital file is in the order. */
+  digitalConsent?: boolean;
+}
+
 export async function createCheckoutSession(
   primary: CheckoutItemInput,
   secondItem?: CheckoutItemInput,
+  digital: DigitalOptions = {},
 ): Promise<CheckoutSessionResult> {
   const res = await fetchAdapter.post(
     `${API_BASE_URL}/checkout`,
-    JSON.stringify({ ...primary, ...(secondItem ? { secondItem } : {}) }),
+    JSON.stringify({
+      ...primary,
+      ...(secondItem ? { secondItem } : {}),
+      ...(digital.digitalAddon ? { digitalAddon: true } : {}),
+      ...(digital.digitalConsent ? { digitalConsent: true } : {}),
+    }),
     { headers: { "Content-Type": "application/json" } },
   );
   if (!res.ok) {

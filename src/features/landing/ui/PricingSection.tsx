@@ -12,6 +12,10 @@ const PRICES: Record<Finish, { "30x40": string; "50x70": string }> = {
   framed: { "30x40": "59 €", "50x70": "89 €" },
 };
 
+// The digital file is a hook for people who'd rather print it themselves,
+// deliberately kept to one quiet line under the printed prices.
+const DIGITAL_FROM = "12 €";
+
 const SIZES = [
   { id: "30x40" as const, label: "30 × 40 cm", hint: "Escritorio, estantería o pasillo" },
   { id: "50x70" as const, label: "50 × 70 cm", hint: "Para el salón o encima del cabecero" },
@@ -110,6 +114,15 @@ export default function PricingSection() {
               {finish === "framed"
                 ? "Marco de madera natural, negro o dorado, al mismo precio. Llega montado."
                 : "Papel mate de 200 g/m², listo para enmarcar en un marco estándar."}
+            </p>
+            <p className="lp-note lp-note--digital">
+              ¿Prefieres imprimirlo tú? Llévate el archivo en alta resolución desde {DIGITAL_FROM}.{" "}
+              <Link
+                to="/crear"
+                onClick={() => trackEvent("landing_pricing_digital", { finish })}
+              >
+                Diseñar el mío
+              </Link>
             </p>
           </div>
         </div>

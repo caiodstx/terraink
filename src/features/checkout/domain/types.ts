@@ -1,4 +1,5 @@
-export type PosterKind = "poster" | "framed";
+/** "digital" is the 300 dpi file on its own: no print, no shipping. */
+export type PosterKind = "poster" | "framed" | "digital";
 export type FrameColor = "natural-wood" | "black" | "gold";
 
 export interface CatalogVariant {
@@ -7,8 +8,12 @@ export interface CatalogVariant {
   priceCents: number;
   currency: string;
   frameColor?: FrameColor;
+  /** Older APIs don't send it: treat a missing kind as "print". */
+  kind?: "print" | "digital";
 }
 
 export interface CatalogResponse {
   variants: CatalogVariant[];
+  /** Price of "+ archivo digital" on a printed order. */
+  digitalAddonCents?: number;
 }

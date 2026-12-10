@@ -4,6 +4,7 @@ import type { CatalogVariant } from "../domain/types";
 
 export function useCatalog(enabled: boolean) {
   const [variants, setVariants] = useState<CatalogVariant[]>([]);
+  const [digitalAddonCents, setDigitalAddonCents] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -15,7 +16,9 @@ export function useCatalog(enabled: boolean) {
     setError(null);
     fetchCatalog()
       .then((data) => {
-        if (!cancelled) setVariants(data.variants);
+        if (cancelled) return;
+        setVariants(data.variants);
+        setDigitalAddonCents(data.digitalAddonCents ?? null);
       })
       .catch((err: unknown) => {
         if (!cancelled) {
@@ -33,5 +36,5 @@ export function useCatalog(enabled: boolean) {
     };
   }, [enabled, variants.length]);
 
-  return { variants, isLoading, error };
+  return { variants, digitalAddonCents, isLoading, error };
 }

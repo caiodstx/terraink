@@ -1,3 +1,4 @@
+import { isRestoringDesign } from "@/features/poster/infrastructure/savedDesign";
 import { useEffect, useState } from "react";
 import {
   DEFAULT_CITY,
@@ -42,7 +43,7 @@ export default function StartupLocationModal({
   // (?lat=&lon=&city=&country=) — useGeolocation already applies that
   // location, so asking again here would just override it back to Madrid
   // the moment the user confirms an empty input.
-  const [isOpen, setIsOpen] = useState(() => !readCityDeepLink());
+  const [isOpen, setIsOpen] = useState(() => !readCityDeepLink() && !isRestoringDesign());
   const [isClosing, setIsClosing] = useState(false);
   const [locationInput, setLocationInput] = useState("");
   const [isInputFocused, setIsInputFocused] = useState(false);

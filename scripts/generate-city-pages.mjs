@@ -34,13 +34,168 @@ const WHY_CARDS = [
   },
   {
     title: "Producción en España",
-    body: "Se imprime y envía desde España. Sin aduanas, sin semanas de espera desde fuera de la UE.",
+    body: "Se imprime bajo pedido y se envía desde España, con número de seguimiento por correo.",
   },
   {
-    title: "Precio justo",
-    body: "Desde 29€ — por debajo de lo habitual en pósters de mapas personalizados, que suelen arrancar en 45-50€.",
+    title: "Precio cerrado",
+    body: "Desde 29 € la lámina y 59 € enmarcado, con el envío a España incluido. Lo que ves es lo que pagas.",
   },
 ];
+
+// "Cómo funciona" — same three steps on every generated page. Kept to what
+// the editor actually does today (pan/zoom/search, themes + custom colours,
+// two free-text lines, markers).
+const HOW_STEPS = [
+  {
+    title: "Elige el lugar",
+    body: "Busca una ciudad o una dirección concreta, acerca y encuadra el mapa como quieras. Puedes marcar un punto exacto.",
+  },
+  {
+    title: "Dale tu estilo",
+    body: "Elige uno de los estilos de color o crea el tuyo, y escribe el texto del póster: un nombre, una fecha, lo que quieras.",
+  },
+  {
+    title: "Lo imprimimos y te lo enviamos",
+    body: "Elige tamaño y, si quieres, marco. Lo imprimimos bajo pedido y te mandamos el seguimiento por correo.",
+  },
+];
+
+// Answers shared by every page. Only verifiable facts: catalog
+// (mapagrama-api/src/catalog.ts), paper/DPI, checkout ships to ES only,
+// legal/returns text in /envios-y-devoluciones/.
+const COMMON_FAQS = [
+  {
+    q: "¿Qué tamaños y acabados hay?",
+    a: "Dos tamaños: 30×40 cm y 50×70 cm. Puedes pedir solo la lámina (29 € o 44 €) o enmarcada en madera natural, negro o dorado (59 € o 89 €). Los tres marcos cuestan lo mismo.",
+  },
+  {
+    q: "¿En qué papel se imprime?",
+    a: "En papel mate de 200 g/m², a partir de un archivo de alta resolución (300 ppp) generado con datos de OpenStreetMap.",
+  },
+  {
+    q: "¿Cuánto cuesta el envío y cuándo llega?",
+    a: "El envío a España va incluido en el precio. Lo imprimimos bajo pedido y, en cuanto sale de imprenta, te mandamos por correo el número de seguimiento y la fecha estimada de entrega.",
+  },
+  {
+    q: "¿Puedo devolverlo?",
+    a: "Al ser un producto personalizado hecho bajo pedido no admite el desistimiento de 14 días. Si llega dañado o con un fallo de impresión, escríbenos con una foto y lo reponemos o te devolvemos el dinero.",
+  },
+];
+
+const escapeHtml = (value) =>
+  String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// JSON-LD is built with JSON.stringify (not hand-written template JSON) so
+// quotes in titles/descriptions can never break the block. "</" is escaped
+// so a value can't close the <script> element early.
+const jsonLd = (data) =>
+  `<script type="application/ld+json">${JSON.stringify(data).replace(/<\//g, "<\\/")}</script>`;
+
+// Product + AggregateOffer: 2 lámina variants + 6 framed (2 sizes × 3
+// frames) = 8 offers, 29–89 €. No aggregateRating/review on purpose: only
+// add one once there are real, collected reviews (meta 01's /opinion).
+function productJsonLd({ name, description, url, image }) {
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    url,
+    image,
+    brand: { "@type": "Brand", name: "Mapagrama" },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "EUR",
+      lowPrice: "29.00",
+      highPrice: "89.00",
+      offerCount: 8,
+      availability: "https://schema.org/InStock",
+      url,
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "ES" },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "ES",
+        returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+        merchantReturnLink: `${SITE_URL}/envios-y-devoluciones/`,
+      },
+    },
+  });
+}
+
+function faqJsonLd(faqs) {
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  });
+}
+
+function stepsSection() {
+  return `<section class="seo-steps">
+        <h2>Cómo funciona</h2>
+        <ol class="seo-steps-list">
+          ${HOW_STEPS.map(
+            (step) => `<li>
+            <strong>${step.title}</strong>
+            <p>${step.body}</p>
+          </li>`,
+          ).join("\n          ")}
+        </ol>
+      </section>`;
+}
+
+function faqSection(faqs) {
+  return `<section class="seo-faq">
+        <h2>Preguntas frecuentes</h2>
+        ${faqs
+          .map(
+            ({ q, a }) => `<details>
+          <summary>${escapeHtml(q)}</summary>
+          <p>${escapeHtml(a)}</p>
+        </details>`,
+          )
+          .join("\n        ")}
+      </section>`;
+}
+
+function relatedSection(title, links) {
+  return `<section class="seo-related">
+        <h2>${title}</h2>
+        <ul>
+          ${links.map((l) => `<li><a href="${l.href}">${escapeHtml(l.label)}</a></li>`).join("\n          ")}
+        </ul>
+      </section>`;
+}
+
+// Great-circle distance, only used to pick each city's nearest neighbours
+// for internal linking ("Cerca de X") — gives every city page a distinct,
+// genuinely useful set of links instead of the same 69-link list alone.
+function distanceKm(a, b) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLon = toRad(b.lon - a.lon);
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+function nearestCities(city, count = 6) {
+  return CITIES.filter((c) => c.slug !== city.slug)
+    .map((c) => ({ c, d: distanceKm(city, c) }))
+    .sort((x, y) => x.d - y.d)
+    .slice(0, count)
+    .map(({ c }) => c);
+}
+
+const PRICE_NOTE = `<p class="seo-pricing-note">Envío a España incluido · Marco en madera natural, negro o dorado, mismo precio</p>`;
 
 function pageHtml(city) {
   const title = `Póster de mapa de ${city.name} personalizado | Mapagrama`;
@@ -69,6 +224,14 @@ function pageHtml(city) {
     : "";
 
   const otherCities = CITIES.filter((c) => c.slug !== city.slug);
+  const nearby = nearestCities(city);
+  const faqs = [
+    {
+      q: `¿Puedo centrar el mapa en mi barrio de ${city.name}?`,
+      a: `Sí. El editor se abre ya centrado en ${city.name}; desde ahí puedes acercar, mover el mapa o buscar una dirección concreta para que salga tu calle, y marcarla con un punto.`,
+    },
+    ...COMMON_FAQS,
+  ];
 
   return `<!doctype html>
 <html lang="es">
@@ -86,10 +249,10 @@ function pageHtml(city) {
     <link rel="stylesheet" href="/assets/seo-landing.css" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
     />
 
-    <meta name="theme-color" content="#0a1824" />
+    <meta name="theme-color" content="#fbf8f3" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mapagrama" />
@@ -129,6 +292,8 @@ function pageHtml(city) {
         ]
       }
     </script>
+    ${productJsonLd({ name: `Póster de mapa de ${city.name} personalizado`, description, url: canonical, image: ogImage })}
+    ${faqJsonLd(faqs)}
   </head>
   <body>
     <div class="seo-page">
@@ -141,6 +306,7 @@ function pageHtml(city) {
       </header>
 
       <section class="seo-hero">
+        <p class="seo-kicker">${city.region}</p>
         <h1>Póster de mapa de ${city.name}</h1>
         <p>
           Convierte ${city.name}, ${city.region}, en un póster de mapa
@@ -149,6 +315,7 @@ function pageHtml(city) {
           España.
         </p>
         <a href="${editorUrl}" class="seo-hero-cta">Diseñar mi póster de ${city.name}</a>
+        <p class="seo-hero-note">Desde 29 € · Envío a España incluido · Ves el póster antes de pagar</p>
       </section>
 
       ${
@@ -176,8 +343,23 @@ function pageHtml(city) {
             (row) => `<li><span>${row.label}</span><span>${row.price}</span></li>`,
           ).join("\n          ")}
         </ul>
+        ${PRICE_NOTE}
         <a href="${editorUrl}" class="seo-hero-cta">Empieza a diseñar</a>
       </section>
+
+      ${stepsSection()}
+
+      ${faqSection(faqs)}
+
+      ${relatedSection(
+        `Cerca de ${city.name}`,
+        nearby.map((c) => ({ href: `/mapa/${c.slug}/`, label: `Mapa de ${c.name}` })),
+      )}
+
+      ${relatedSection(
+        "Ideas de regalo",
+        GIFT_INTENTS.map((g) => ({ href: `/${g.slug}/`, label: g.teaser })),
+      )}
 
       <nav class="seo-cities-nav">
         <h2>Otras ciudades</h2>
@@ -201,6 +383,16 @@ function giftPageHtml(gift) {
   const canonical = `${SITE_URL}/${gift.slug}/`;
   const ogImage = `${SITE_URL}/assets/examples/mockups/${gift.mockupSlug}.jpg`;
   const otherGifts = GIFT_INTENTS.filter((g) => g.slug !== gift.slug);
+  const faqs = [
+    {
+      q: "¿Llega a tiempo para regalarlo?",
+      a: "Lo imprimimos bajo pedido, así que conviene pedirlo con margen. En cuanto sale de imprenta te mandamos por correo el número de seguimiento y la fecha estimada de entrega.",
+    },
+    ...COMMON_FAQS,
+  ];
+  const popularCities = ["madrid", "barcelona", "valencia", "sevilla", "bilbao", "malaga", "zaragoza", "gijon"]
+    .map((slug) => CITIES.find((c) => c.slug === slug))
+    .filter(Boolean);
 
   return `<!doctype html>
 <html lang="es">
@@ -218,10 +410,10 @@ function giftPageHtml(gift) {
     <link rel="stylesheet" href="/assets/seo-landing.css" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
     />
 
-    <meta name="theme-color" content="#0a1824" />
+    <meta name="theme-color" content="#fbf8f3" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mapagrama" />
@@ -261,6 +453,8 @@ function giftPageHtml(gift) {
         ]
       }
     </script>
+    ${productJsonLd({ name: gift.metaTitle.replace(/ \| Mapagrama$/, ""), description: gift.description, url: canonical, image: ogImage })}
+    ${faqJsonLd(faqs)}
   </head>
   <body>
     <div class="seo-page">
@@ -276,6 +470,7 @@ function giftPageHtml(gift) {
         <h1>${gift.title}</h1>
         <p>${gift.pitch}</p>
         <a href="/crear" class="seo-hero-cta">Diseñar este regalo</a>
+        <p class="seo-hero-note">Desde 29 € · Envío a España incluido · Ves el póster antes de pagar</p>
       </section>
 
       <div class="seo-preview">
@@ -301,8 +496,18 @@ function giftPageHtml(gift) {
             (row) => `<li><span>${row.label}</span><span>${row.price}</span></li>`,
           ).join("\n          ")}
         </ul>
+        ${PRICE_NOTE}
         <a href="/crear" class="seo-hero-cta">Empieza a diseñar</a>
       </section>
+
+      ${stepsSection()}
+
+      ${faqSection(faqs)}
+
+      ${relatedSection(
+        "Empieza por una ciudad",
+        popularCities.map((c) => ({ href: `/mapa/${c.slug}/`, label: `Mapa de ${c.name}` })),
+      )}
 
       <nav class="seo-cities-nav">
         <h2>Otras ideas de regalo</h2>
@@ -357,10 +562,10 @@ function stylePageHtml(style) {
     <link rel="stylesheet" href="/assets/seo-landing.css" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
     />
 
-    <meta name="theme-color" content="#0a1824" />
+    <meta name="theme-color" content="#fbf8f3" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mapagrama" />
@@ -495,9 +700,9 @@ function shippingReturnsPageHtml() {
     <link rel="stylesheet" href="/assets/seo-landing.css" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
     />
-    <meta name="theme-color" content="#0a1824" />
+    <meta name="theme-color" content="#fbf8f3" />
 
     <script type="application/ld+json">
       {

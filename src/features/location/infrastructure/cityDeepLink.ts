@@ -25,3 +25,13 @@ export function readCityDeepLink(): CityDeepLink | null {
   }
   return { lat, lon, city, country, theme: params.get("theme") };
 }
+
+// Theme-only deep link (/crear?theme=terracotta) — from the landing's style
+// grid and hero "Diseñar con este estilo" buttons, which don't pick a city.
+// The city deep link above already carries its own theme; this covers the
+// case where only the style was chosen and location still comes from
+// geolocation / the startup modal as usual.
+export function readThemeParam(): string | null {
+  const theme = new URLSearchParams(window.location.search).get("theme");
+  return theme && /^[a-z0-9_]{1,40}$/.test(theme) ? theme : null;
+}

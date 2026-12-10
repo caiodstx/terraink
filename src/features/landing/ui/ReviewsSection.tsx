@@ -2,29 +2,35 @@ import { REVIEWS } from "@/data/reviews";
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <span className="landing-review-stars" aria-label={`${rating} de 5 estrellas`}>
+    <span className="lp-review-stars" role="img" aria-label={`${rating} de 5 estrellas`}>
       {"★".repeat(rating)}
-      {"☆".repeat(5 - rating)}
+      <span className="lp-review-stars-off">{"★".repeat(5 - rating)}</span>
     </span>
   );
 }
 
 // Renders nothing with fewer than 2 real reviews — no filler/placeholder
-// content standing in for testimonials that don't exist yet.
+// content standing in for testimonials that don't exist yet. Reviews come
+// from the post-delivery email (/opinion) and are copied into
+// src/data/reviews.ts by hand, only with the customer's publish consent.
 export default function ReviewsSection() {
   if (REVIEWS.length < 2) return null;
 
   return (
-    <section className="landing-reviews">
-      <h2>Lo que dicen los clientes</h2>
-      <div className="landing-reviews-grid">
-        {REVIEWS.map((review, index) => (
-          <div key={index} className="landing-review-card">
-            <Stars rating={review.rating} />
-            <p className="landing-review-text">&ldquo;{review.text}&rdquo;</p>
-            <p className="landing-review-city">{review.city}</p>
-          </div>
-        ))}
+    <section className="lp-band" aria-labelledby="resenas-title">
+      <div className="lp-wrap">
+        <div className="lp-section-head" data-reveal>
+          <h2 id="resenas-title">Lo que dicen quienes ya lo tienen colgado</h2>
+        </div>
+        <div className="lp-reviews">
+          {REVIEWS.map((review, index) => (
+            <figure key={index} className="lp-review" data-reveal>
+              <Stars rating={review.rating} />
+              <blockquote>«{review.text}»</blockquote>
+              <figcaption>{review.city}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

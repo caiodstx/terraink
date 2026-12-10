@@ -1,71 +1,70 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import FooterNote from "@/shared/ui/FooterNote";
 import EmailCaptureBanner from "./EmailCaptureBanner";
+import FaqList, { type FaqItem } from "./FaqList";
+import HeroPreview from "./HeroPreview";
+import LandingFooter from "./LandingFooter";
+import PricingSection from "./PricingSection";
 import ReviewsSection from "./ReviewsSection";
 import StickyMobileCta from "./StickyMobileCta";
+import { useReveal } from "./useReveal";
 import { trackEvent } from "@/core/services";
 import { CITIES } from "@/data/cities";
 import { GIFT_INTENTS } from "@/data/giftIntents";
 import { REVIEWS } from "@/data/reviews";
 import { STYLES } from "@/data/styles";
 
-const EXAMPLE_CITIES = [
-  { city: "Madrid", image: "madrid" },
-  { city: "Barcelona", image: "barcelona" },
-  { city: "Gijón", image: "gijon" },
+const WALL_PHOTOS = [
+  { image: "hero-valencia", city: "Valencia", detail: "Marco negro" },
+  { image: "madrid", city: "Madrid", detail: "Marco negro" },
+  { image: "barcelona", city: "Barcelona", detail: "Marco de madera" },
+  { image: "gijon", city: "Gijón", detail: "Marco negro" },
 ];
 
-const WHY_CARDS = [
-  {
-    title: "Personalización real",
-    body: "Elige cualquier color en hexadecimal y qué capas del mapa mostrar — no una plantilla cerrada de temas predefinidos.",
-  },
-  {
-    title: "Producción en España",
-    body: "Se imprime y envía desde España. Sin aduanas, sin semanas de espera desde fuera de la UE.",
-  },
-  {
-    title: "Precio justo",
-    body: "Desde 29€ — por debajo de lo habitual en pósters de mapas personalizados, que suelen arrancar en 45-50€.",
-  },
+const STEPS = [
+  { title: "Busca tu lugar", body: "Una ciudad, un pueblo, una playa: cualquier sitio del mundo." },
+  { title: "Dale tu estilo", body: "Colores, capas del mapa, texto y marco, con vista previa en directo." },
+  { title: "Te llega a casa", body: "Se imprime bajo pedido y te mandamos el seguimiento por correo." },
 ];
 
-const PRICE_ROWS = [
-  { label: "Póster 30x40cm", price: "29€" },
-  { label: "Póster 50x70cm", price: "44€" },
-  { label: "Enmarcado 30x40cm", price: "59€" },
-  { label: "Enmarcado 50x70cm", price: "89€" },
-];
-
-// Kept word-for-word identical to the visible FAQ section below —
-// Google requires FAQPage structured data to match on-page content,
-// not just exist hidden in the JSON-LD.
-const FAQ_ITEMS = [
+// Kept word-for-word identical to the visible FAQ below: Google requires
+// FAQPage structured data to match on-page content. Both render from
+// this one array, so they can't drift apart.
+const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "¿Puedo elegir cualquier ciudad del mundo?",
+    question: "¿Puedo hacer el mapa de cualquier ciudad o pueblo?",
     answer:
-      "Sí. El mapa usa datos de OpenStreetMap, así que puedes buscar prácticamente cualquier ciudad, pueblo o lugar del mundo, no solo España.",
+      "Sí. Los datos vienen de OpenStreetMap, que cubre todo el mundo: puedes encuadrar una capital, un pueblo, una playa o una comarca entera, no solo en España.",
   },
   {
-    question: "¿Cuánto tarda en llegar mi pedido?",
+    question: "¿Cuánto tarda en llegar?",
     answer:
-      "El póster se imprime bajo pedido en España o la UE una vez confirmado el pago. Verás una estimación de entrega concreta antes de pagar, según el producto y tu dirección.",
+      "Se imprime bajo pedido en España o la UE en cuanto se confirma el pago. Cuando sale de imprenta te mandamos por correo el enlace de seguimiento y la fecha estimada de entrega.",
   },
   {
-    question: "¿Puedo devolver mi pedido si cambio de opinión?",
+    question: "¿Qué tamaños y acabados hay?",
     answer:
-      "Al ser un producto personalizado hecho a medida, no aplica el derecho de desistimiento de 14 días (art. 103 LGDCU). Si llega dañado o hay un error de producción, sí está cubierto.",
+      "Póster de 30×40 o 50×70 cm en papel mate de 200 g/m², sin marco o enmarcado en madera natural, negro o dorado.",
   },
   {
-    question: "¿Qué tamaños y acabados hay disponibles?",
+    question: "¿Viene listo para colgar?",
     answer:
-      "Póster 30x40cm o 50x70cm, sin marco o enmarcado en madera natural, negro o dorado.",
+      "Si eliges marco, sí: llega montado y listo para colgar. La lámina sin marco tiene medidas estándar, así que encaja en cualquier marco de 30×40 o 50×70 cm.",
+  },
+  {
+    question: "¿Y si llega dañado?",
+    answer:
+      "Escríbenos a contacto@mapagrama.com con una foto y te enviamos otro sin coste. No hace falta que devuelvas el dañado.",
+  },
+  {
+    question: "¿Puedo devolverlo si cambio de opinión?",
+    answer:
+      "Al ser un producto personalizado hecho a medida, no aplica el derecho de desistimiento de 14 días (art. 103 LGDCU). Por eso puedes ver la vista previa exacta, gratis, antes de pagar.",
   },
   {
     question: "¿Cómo se paga?",
     answer:
-      "Con tarjeta u otros métodos a través de Stripe Checkout, de forma segura. El pedido se confirma solo tras confirmarse el pago.",
+      "Con tarjeta u otros métodos a través de Stripe Checkout, de forma segura. El pedido se confirma solo cuando se confirma el pago.",
   },
 ];
 
@@ -74,7 +73,7 @@ const PRODUCT_SCHEMA = {
   "@type": "Product",
   name: "Póster de mapa personalizado",
   description:
-    "Póster de mapa de cualquier ciudad, personalizable en colores, capas y texto, impreso y enviado bajo demanda desde España.",
+    "Póster de mapa de cualquier ciudad, personalizable en colores, capas y texto, impreso bajo demanda en papel mate de 200 g/m² y enviado desde España o la UE.",
   image: "https://mapagrama.com/assets/banner.jpg",
   brand: { "@type": "Brand", name: "Mapagrama" },
   offers: {
@@ -111,210 +110,361 @@ const FAQ_SCHEMA = {
   })),
 };
 
+const NAV = [
+  { href: "#estilos", label: "Estilos" },
+  { href: "#calidad", label: "Calidad" },
+  { href: "#precios", label: "Precios" },
+  { href: "#preguntas", label: "Preguntas" },
+];
+
+function QualityFigure() {
+  return (
+    <svg
+      viewBox="0 0 560 400"
+      className="lp-quality-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Detalle de la esquina de un póster enmarcado: marco, frontal transparente y papel mate de 200 gramos"
+    >
+      <rect width="560" height="400" fill="#F4EEE5" />
+      <polygon points="62,62 355,62 355,342 62,342" fill="#3C2814" fillOpacity="0.08" />
+      <path d="M50,50 L345,50 L345,92 L92,92 L92,330 L50,330 Z" fill="#B48A5A" />
+      <line x1="50" y1="50" x2="92" y2="92" stroke="#9A7347" strokeWidth="1" />
+      <rect x="92" y="92" width="253" height="238" fill="#FBF8F3" />
+      <rect x="122" y="122" width="223" height="208" fill="#132238" />
+      <g stroke="#284066" strokeWidth="1" fill="none">
+        <path d="M122,160 L345,152 M122,200 L345,208 M122,248 L345,236 M122,290 L345,296" />
+        <path d="M168,122 L160,330 M220,122 L232,330 M282,122 L274,330" />
+      </g>
+      <g stroke="#C8A962" strokeWidth="2" fill="none">
+        <path d="M122,226 Q210,198 345,164" />
+        <path d="M192,122 Q212,215 248,330" />
+      </g>
+      <polygon points="92,92 225,92 92,225" fill="#FFFFFF" fillOpacity="0.16" />
+      <g fontSize="11.5" fill="#231E1A">
+        <circle cx="72" cy="70" r="2.5" fill="#9A733A" />
+        <polyline points="72,70 370,70" fill="none" stroke="#9A733A" strokeWidth="0.9" />
+        <text x="380" y="68" fontWeight="600">Marco de madera natural</text>
+        <text x="380" y="84" fill="#6E6459" fontSize="10.5">o negro / dorado</text>
+        <circle cx="150" cy="110" r="2.5" fill="#9A733A" />
+        <polyline points="150,110 370,145" fill="none" stroke="#9A733A" strokeWidth="0.9" />
+        <text x="380" y="143" fontWeight="600">Frontal transparente</text>
+        <text x="380" y="159" fill="#6E6459" fontSize="10.5">Protege el papel del polvo</text>
+        <circle cx="108" cy="215" r="2.5" fill="#9A733A" />
+        <polyline points="108,215 370,220" fill="none" stroke="#9A733A" strokeWidth="0.9" />
+        <text x="380" y="218" fontWeight="600">Papel mate 200 g/m²</text>
+        <text x="380" y="234" fill="#6E6459" fontSize="10.5">No hace brillos con la luz</text>
+        <circle cx="235" cy="280" r="2.5" fill="#9A733A" />
+        <polyline points="235,280 370,295" fill="none" stroke="#9A733A" strokeWidth="0.9" />
+        <text x="380" y="293" fontWeight="600">Archivo a 300 ppp</text>
+        <text x="380" y="309" fill="#6E6459" fontSize="10.5">Calles finas nítidas de cerca</text>
+      </g>
+    </svg>
+  );
+}
+
 export default function LandingPage() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const heroCtaRef = useRef<HTMLAnchorElement>(null);
+  useReveal(rootRef);
 
   useEffect(() => {
     trackEvent("landing_view");
+    // The editor keeps its dark browser chrome; the landing is light.
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const previous = meta?.content;
+    if (meta) meta.content = "#FBF8F3";
+    return () => {
+      if (meta && previous) meta.content = previous;
+    };
   }, []);
 
   return (
-    <div className="landing-page">
-      <header className="landing-mast">
-        <p className="landing-mast-line">Mapas personalizados · impresos en España</p>
-        <div className="landing-mast-row">
-          <img src="/assets/logo.svg" alt="" className="landing-mast-mark" />
-          <span className="landing-mast-name">MAPAGRAMA</span>
-        </div>
-        <nav className="landing-mast-nav" aria-label="Principal">
-          <Link to="/crear">Crear mi mapa →</Link>
-        </nav>
-        <hr className="landing-mast-rule" aria-hidden="true" />
-      </header>
-
-      <section className="landing-hero-photo">
-        {/* Matches the preloaded LCP image in index.html (the <link
-            rel="preload"> there is what actually drives fetch priority)
-            — same file, no lazy loading here (it's above the fold on
-            first paint). */}
-        <picture>
-          <source srcSet="/assets/examples/mockups/hero-valencia.webp" type="image/webp" />
-          <img
-            className="landing-hero-photo-bleed"
-            src="/assets/examples/mockups/hero-valencia.jpg"
-            alt="Póster de mapa de Valencia enmarcado en una habitación"
-          />
-        </picture>
-        <div className="landing-hero-caption">
-          <p className="landing-hero-eyebrow">El mapa de un lugar que significa algo.</p>
-          <h1>Tu ciudad en un póster de mapa personalizado</h1>
-          <p>
-            Elige tu ciudad, personaliza colores, capas y texto en un editor
-            en vivo, y recibe tu mapa impreso en casa.
-          </p>
-          <Link to="/crear" className="landing-hero-link" ref={heroCtaRef}>
-            Empieza a diseñar →
-          </Link>
-        </div>
-      </section>
-
-      <p className="landing-trust-strip">
-        Pago seguro con Stripe · Impreso en España · Datos de OpenStreetMap
+    <div className="landing-page" ref={rootRef}>
+      <p className="lp-topbar">
+        Impreso bajo pedido en España y la UE <span aria-hidden="true">·</span> Envío incluido{" "}
+        <span aria-hidden="true">·</span> Vista previa gratis, sin registro
       </p>
 
-      <section className="landing-examples">
-        <p className="landing-section-head">Ejemplos</p>
-        <div className="landing-examples-stack">
-          {EXAMPLE_CITIES.map(({ city, image }, index) => (
-            <figure key={city} className="landing-photo-fold">
-              <picture className="landing-example-pair-mockup">
-                <source srcSet={`/assets/examples/mockups/${image}.webp`} type="image/webp" />
-                <img
-                  src={`/assets/examples/mockups/${image}.jpg`}
-                  alt={`Póster de mapa de ${city} enmarcado en una habitación`}
-                  loading="lazy"
-                />
-              </picture>
-              <picture className="landing-example-pair-poster">
-                <source srcSet={`/assets/examples/${image}.webp`} type="image/webp" />
-                <img
-                  src={`/assets/examples/${image}.jpg`}
-                  alt={`Póster de mapa de ${city}`}
-                  loading="lazy"
-                />
-              </picture>
-              <figcaption className="landing-photo-fold-caption">
-                {String(index + 1).padStart(2, "0")} · {city}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        <div className="landing-styles">
-          <p className="landing-section-head">Un mapa, infinitos estilos</p>
-          <div className="landing-styles-grid">
-            {STYLES.map(({ slug, themeId, name }) => (
-              <a key={slug} href={`/estilo/${slug}/`} className="landing-style-card">
-                <picture>
-                  <source srcSet={`/assets/examples/gijon-${themeId}.webp`} type="image/webp" />
-                  <img
-                    src={`/assets/examples/gijon-${themeId}.jpg`}
-                    alt={`Póster de mapa de Gijón, estilo ${name}`}
-                    loading="lazy"
-                  />
-                </picture>
-                <p className="landing-style-caption">{name}</p>
+      <header className="lp-header">
+        <div className="lp-wrap lp-header-row">
+          <a href="/" className="lp-brand" aria-label="Mapagrama, inicio">
+            <img src="/assets/logo.svg" alt="" width={24} height={24} />
+            <span>Mapagrama</span>
+          </a>
+          <nav className="lp-nav" aria-label="Principal">
+            {NAV.map(({ href, label }) => (
+              <a key={href} href={href} className="lp-link">
+                {label}
               </a>
             ))}
+          </nav>
+          <Link
+            to="/crear"
+            className="lp-btn lp-btn--primary lp-btn--small"
+            onClick={() => trackEvent("landing_header_cta")}
+          >
+            Crear mi mapa
+          </Link>
+        </div>
+      </header>
+
+      <main>
+        <section className="lp-hero" aria-labelledby="hero-title">
+          <div className="lp-wrap lp-hero-grid">
+            <div className="lp-hero-copy">
+              <p className="lp-eyebrow">Para tu pared o para regalar</p>
+              <h1 id="hero-title">El mapa del lugar que significa algo.</h1>
+              <p className="lp-lead">
+                La ciudad donde creciste, el barrio de vuestro primer piso o el
+                pueblo de los veranos. Lo diseñas en un par de minutos y te
+                llega a casa impreso en papel mate, listo para colgar.
+              </p>
+              <div className="lp-hero-actions">
+                <Link
+                  to="/crear"
+                  ref={heroCtaRef}
+                  className="lp-btn lp-btn--primary"
+                  onClick={() => trackEvent("landing_hero_cta")}
+                >
+                  Diseñar mi mapa
+                </Link>
+                <a href="#precios" className="lp-link lp-link--strong">
+                  Desde 29 €, envío incluido
+                </a>
+              </div>
+              <p className="lp-hero-trust">
+                Vista previa gratis al instante · Sin registro · Pago seguro con Stripe
+              </p>
+            </div>
+            <HeroPreview />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="landing-why">
-        <p className="landing-section-head">Por qué Mapagrama</p>
-        <div className="landing-why-list">
-          {WHY_CARDS.map(({ title, body }) => (
-            <div key={title} className="landing-why-row">
-              <strong>{title}</strong>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="landing-steps">
-        <p className="landing-section-head">Cómo funciona</p>
-        <ol className="landing-steps-list">
-          <li>
-            <span className="landing-steps-num">01</span>
-            <strong>Elige tu ciudad</strong>
-            <p>Busca cualquier lugar del mundo.</p>
-          </li>
-          <li>
-            <span className="landing-steps-num">02</span>
-            <strong>Personaliza</strong>
-            <p>Colores, capas del mapa, texto y marco.</p>
-          </li>
-          <li>
-            <span className="landing-steps-num">03</span>
-            <strong>Recibe tu póster</strong>
-            <p>Impreso y enviado a tu casa desde España.</p>
-          </li>
-        </ol>
-      </section>
-
-      <ReviewsSection />
-
-      <section className="landing-pricing">
-        <p className="landing-section-head">Precios</p>
-        <ul className="landing-pricing-list">
-          {PRICE_ROWS.map((row) => (
-            <li key={row.label}>
-              <span>{row.label}</span>
-              <span>{row.price}</span>
-            </li>
-          ))}
-        </ul>
-        <Link to="/crear" className="landing-hero-link">
-          Empieza a diseñar →
-        </Link>
-      </section>
-
-      <section className="landing-gifts">
-        <p className="landing-section-head">Ideas de regalo</p>
-        <div className="landing-gifts-grid">
-          {GIFT_INTENTS.map(({ slug, title, teaser }) => (
-            <a key={slug} href={`/${slug}/`} className="landing-gift-card">
-              <strong>{title}</strong>
-              <p>{teaser}</p>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <EmailCaptureBanner />
-
-      <section className="landing-faq">
-        <p className="landing-section-head">Preguntas frecuentes</p>
-        <dl className="landing-faq-list">
-          {FAQ_ITEMS.map(({ question, answer }) => (
-            <div key={question} className="landing-faq-item">
-              <dt>{question}</dt>
-              <dd>{answer}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_SCHEMA) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
-      />
-
-      <section className="landing-cities" id="landing-cities">
-        <p className="landing-section-head">Pósters de mapa por ciudad</p>
-        {/* <details> collapses the list visually, but every <a> stays in
-            the DOM either way — SEO/crawlers see the full list regardless
-            of open/closed state. */}
-        <details className="landing-cities-details">
-          <summary>Ver todas las ciudades</summary>
-          <ul className="landing-cities-list">
-            {CITIES.map(({ slug, name }) => (
-              <li key={slug}>
-                {/* Plain <a>, not <Link>: these are separate static pages
-                    outside the SPA router (see scripts/generate-city-pages.mjs). */}
-                <a href={`/mapa/${slug}/`}>Mapa de {name}</a>
+        <section className="lp-steps-band" aria-label="Cómo funciona">
+          <ol className="lp-wrap lp-steps">
+            {STEPS.map((step, index) => (
+              <li key={step.title} data-reveal style={{ "--reveal-delay": `${index * 60}ms` } as React.CSSProperties}>
+                <span className="lp-step-num">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
               </li>
             ))}
-          </ul>
-        </details>
-      </section>
+          </ol>
+        </section>
 
-      <FooterNote />
+        <section id="estilos" className="lp-band" aria-labelledby="estilos-title">
+          <div className="lp-wrap">
+            <div className="lp-section-head" data-reveal>
+              <h2 id="estilos-title">Ocho estilos para empezar</h2>
+              <p>
+                Todos con Gijón para que compares. En el editor cambias cada
+                color, las capas del mapa y el texto a tu gusto.
+              </p>
+            </div>
+            <div className="lp-styles-grid">
+              {STYLES.map(({ slug, themeId, name, teaser }, index) => (
+                <article
+                  key={slug}
+                  className="lp-style-card"
+                  data-reveal
+                  style={{ "--reveal-delay": `${(index % 4) * 50}ms` } as React.CSSProperties}
+                >
+                  {/* Plain <a>: /estilo/* are static pages outside the SPA
+                      router (scripts/generate-city-pages.mjs). */}
+                  <a href={`/estilo/${slug}/`} className="lp-style-media">
+                    <picture>
+                      <source srcSet={`/assets/examples/gijon-${themeId}.webp`} type="image/webp" />
+                      <img
+                        src={`/assets/examples/gijon-${themeId}.jpg`}
+                        alt={`Póster de mapa de Gijón, estilo ${name}`}
+                        width={900}
+                        height={1200}
+                        loading="lazy"
+                      />
+                    </picture>
+                  </a>
+                  <div className="lp-style-meta">
+                    <div>
+                      <h3>
+                        <a href={`/estilo/${slug}/`}>{name}</a>
+                      </h3>
+                      <p>{teaser}</p>
+                    </div>
+                    <Link
+                      to={`/crear?theme=${themeId}`}
+                      className="lp-link lp-link--muted"
+                      aria-label={`Usar el estilo ${name}`}
+                      onClick={() => trackEvent("landing_style_use", { theme: themeId })}
+                    >
+                      Usar →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="lp-band lp-band--linen" aria-labelledby="pared-title">
+          <div className="lp-wrap">
+            <div className="lp-section-head" data-reveal>
+              <h2 id="pared-title">Así queda en una pared</h2>
+              <p>Cuatro diseños hechos con el editor, cada uno con sus colores.</p>
+            </div>
+            <div className="lp-wall-grid">
+              {WALL_PHOTOS.map(({ image, city, detail }, index) => (
+                <figure
+                  key={image}
+                  className="lp-wall-photo"
+                  data-reveal
+                  style={{ "--reveal-delay": `${index * 60}ms` } as React.CSSProperties}
+                >
+                  <div className="lp-wall-img">
+                    <picture>
+                      <source srcSet={`/assets/examples/mockups/${image}.webp`} type="image/webp" />
+                      <img
+                        src={`/assets/examples/mockups/${image}.jpg`}
+                        alt={`Póster de mapa de ${city} enmarcado en una habitación`}
+                        width={900}
+                        height={1125}
+                        loading="lazy"
+                      />
+                    </picture>
+                  </div>
+                  <figcaption>
+                    <span>{city}</span>
+                    <span>{detail}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="calidad" className="lp-band" aria-labelledby="calidad-title">
+          <div className="lp-wrap lp-quality">
+            <div className="lp-quality-figure" data-reveal>
+              <QualityFigure />
+            </div>
+            <div data-reveal>
+              <h2 id="calidad-title">Hecho para colgar, no para guardar en un cajón.</h2>
+              <p className="lp-body">
+                Cada mapa se genera a 300 ppp y se imprime bajo pedido en papel
+                mate de 200 g/m², así que se lee hasta la calle más estrecha y
+                no refleja la luz de la ventana. Si eliges marco, llega montado.
+              </p>
+              <dl className="lp-specs">
+                <div>
+                  <dt>Papel</dt>
+                  <dd>Mate, 200 g/m²</dd>
+                </div>
+                <div>
+                  <dt>Marcos</dt>
+                  <dd>Madera natural, negro o dorado</dd>
+                </div>
+                <div>
+                  <dt>Producción</dt>
+                  <dd>Bajo pedido en España o la UE, según tamaño y dirección</dd>
+                </div>
+                <div>
+                  <dt>Seguimiento</dt>
+                  <dd>Te mandamos el enlace por correo en cuanto sale de imprenta</dd>
+                </div>
+                <div>
+                  <dt>Si llega dañado</dt>
+                  <dd>Mándanos una foto y te enviamos otro sin coste</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <PricingSection />
+
+        <ReviewsSection />
+
+        <section className="lp-band" aria-labelledby="regalos-title">
+          <div className="lp-wrap">
+            <div className="lp-section-head" data-reveal>
+              <h2 id="regalos-title">Ideas de regalo</h2>
+              <p>Un lugar compartido dice más que cualquier tarjeta.</p>
+            </div>
+            <div className="lp-gifts-grid" data-reveal>
+              {GIFT_INTENTS.map(({ slug, title, teaser }) => (
+                <a key={slug} href={`/${slug}/`} className="lp-gift-card">
+                  <h3>{title}</h3>
+                  <p>{teaser}</p>
+                  <span className="lp-gift-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+            <EmailCaptureBanner />
+          </div>
+        </section>
+
+        <section id="preguntas" className="lp-band lp-band--linen" aria-labelledby="preguntas-title">
+          <div className="lp-wrap lp-faq-wrap">
+            <div className="lp-section-head" data-reveal>
+              <h2 id="preguntas-title">Preguntas frecuentes</h2>
+              <p>
+                ¿Algo más? Escríbenos a{" "}
+                <a className="lp-link" href="mailto:contacto@mapagrama.com">
+                  contacto@mapagrama.com
+                </a>
+              </p>
+            </div>
+            <FaqList items={FAQ_ITEMS} />
+          </div>
+        </section>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_SCHEMA) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+        />
+
+        <section className="lp-band lp-band--tight" id="landing-cities" aria-labelledby="ciudades-title">
+          <div className="lp-wrap">
+            <h2 id="ciudades-title" className="lp-h2-small">Pósters de mapa por ciudad</h2>
+            {/* <details> collapses the list visually, but every <a> stays in
+                the DOM either way — crawlers see the full list. */}
+            <details className="lp-cities">
+              <summary>Ver las {CITIES.length} ciudades</summary>
+              <ul>
+                {CITIES.map(({ slug, name }) => (
+                  <li key={slug}>
+                    <a href={`/mapa/${slug}/`}>Mapa de {name}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <section className="lp-closing" aria-labelledby="cierre-title">
+          <div className="lp-wrap lp-closing-row" data-reveal>
+            <div>
+              <h2 id="cierre-title">¿Qué lugar pondrías en tu pared?</h2>
+              <p>Búscalo y mira cómo queda. La vista previa es gratis.</p>
+            </div>
+            <Link
+              to="/crear"
+              className="lp-btn lp-btn--light"
+              onClick={() => trackEvent("landing_closing_cta")}
+            >
+              Diseñar mi mapa
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <LandingFooter />
       <StickyMobileCta targetRef={heroCtaRef} />
     </div>
   );

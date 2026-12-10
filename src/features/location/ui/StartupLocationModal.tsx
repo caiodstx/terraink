@@ -213,7 +213,7 @@ export default function StartupLocationModal({
       });
       closeModal();
     } catch {
-      setErrorMessage("Could not resolve that location. Try another name.");
+      setErrorMessage("No encontramos ese lugar. Prueba con otro nombre.");
     } finally {
       setIsResolving(false);
     }
@@ -237,7 +237,7 @@ export default function StartupLocationModal({
 
       <div className="startup-location-card is-visible">
         <p className="startup-location-title" id="startup-location-title">
-          Choose Location
+          Elige una ubicación
         </p>
         <input
           type="text"
@@ -253,7 +253,7 @@ export default function StartupLocationModal({
           onFocus={() => setIsInputFocused(true)}
           onBlur={() => setTimeout(() => setIsInputFocused(false), 120)}
           onKeyDown={(e) => { if (e.key === "Enter") void searchNow(e.currentTarget.value); }}
-          placeholder="Type a city or place"
+          placeholder="Escribe una ciudad o un lugar"
           autoComplete="off"
         />
         {showSuggestions ? (
@@ -284,7 +284,7 @@ export default function StartupLocationModal({
           disabled={isResolving}
         >
           <MyLocationIcon />
-          <span>{isResolving ? "Locating..." : "Get my location"}</span>
+          <span>{isResolving ? "Locating..." : "Usar mi ubicación"}</span>
         </button>
         <button
           type="button"

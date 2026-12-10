@@ -143,7 +143,7 @@ export function useExport() {
 
       const map = mapRef.current;
       if (!map) {
-        dispatch({ type: "SET_ERROR", error: "Map is not ready." });
+        dispatch({ type: "SET_ERROR", error: "El mapa aún se está cargando." });
         return null;
       }
 
@@ -288,7 +288,7 @@ export function useExport() {
         dispatch({ type: "SET_EXPORT_STATUS", exporting: false });
         return blob;
       } catch (err) {
-        const message = err instanceof Error ? err.message : "Export failed.";
+        const message = err instanceof Error ? err.message : "No se pudo generar el archivo.";
         trackEvent("export_failed", { format: effectiveFormat, reason: message });
         dispatch({ type: "SET_EXPORT_STATUS", exporting: false, error: message });
         return null;

@@ -65,7 +65,7 @@ export function createNominatimAdapter(
   async function geocodeLocation(query: string): Promise<SearchResult> {
     const lookup = String(query ?? "").trim();
     if (!lookup) {
-      throw new Error("Location is required.");
+      throw new Error("Indica una ubicación.");
     }
 
     const cacheKey = getGeocodeCacheKey(lookup);
@@ -82,7 +82,7 @@ export function createNominatimAdapter(
 
     const results = await searchLocations(lookup, 1);
     if (results.length === 0) {
-      throw new Error(`No coordinates found for "${lookup}"`);
+      throw new Error(`No hemos encontrado "${lookup}"`);
     }
 
     const first = results[0];
@@ -105,7 +105,7 @@ export function createNominatimAdapter(
 
   async function reverseGeocode(lat: number, lon: number): Promise<SearchResult> {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-      throw new Error("Latitude and longitude are required.");
+      throw new Error("Faltan la latitud y la longitud.");
     }
 
     const cacheKey = getReverseGeocodeCacheKey(lat, lon);
@@ -131,7 +131,7 @@ export function createNominatimAdapter(
         const data = await response.json();
         const normalized = normalizeLocationResult(data);
         if (!normalized) {
-          throw new Error("No nearby city found for the selected coordinates.");
+          throw new Error("No hay ninguna ciudad cerca de esas coordenadas.");
         }
         cache.write(cacheKey, normalized);
         return normalized;

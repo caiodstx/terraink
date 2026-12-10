@@ -34,7 +34,7 @@ export default function LegalModal({ doc, onClose }: LegalModalProps) {
           type="button"
           className="legal-modal__close"
           onClick={onClose}
-          aria-label="Close"
+          aria-label="Cerrar"
         >
           <CloseIcon />
         </button>

@@ -116,7 +116,7 @@ export default function ColorPicker({
           onClick={onResetColor}
           disabled={!canResetColor}
         >
-          Reset Color
+          Restablecer color
         </button>
       </div>
 

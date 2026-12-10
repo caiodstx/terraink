@@ -96,7 +96,7 @@ export default function FooterNote() {
         <button
           type="button"
           className="desktop-footer-info-btn"
-          aria-label="More map attribution"
+          aria-label="Más créditos del mapa"
           aria-expanded="false"
         >
           <InfoIcon />

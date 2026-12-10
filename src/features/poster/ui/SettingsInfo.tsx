@@ -16,17 +16,17 @@ export default function SettingsInfo({
   coordinates,
 }: SettingsInfoProps) {
   const rows = [
-    { label: "Location", value: location },
-    { label: "Theme", value: theme },
-    { label: "Layout", value: layout },
-    { label: "Poster Size", value: posterSize },
-    { label: "Markers", value: markers },
-    { label: "Coordinates", value: coordinates },
+    { label: "Ubicación", value: location },
+    { label: "Estilo", value: theme },
+    { label: "Formato", value: layout },
+    { label: "Tamaño", value: posterSize },
+    { label: "Marcadores", value: markers },
+    { label: "Coordenadas", value: coordinates },
   ];
 
   return (
-    <section className="settings-info-card" aria-label="Current settings">
-      <h3 className="settings-info-title">Current Settings</h3>
+    <section className="settings-info-card" aria-label="Ajustes actuales">
+      <h3 className="settings-info-title">Tu diseño</h3>
       <dl className="settings-info-list">
         {rows.map((row) => (
           <div key={row.label} className="settings-info-row">

@@ -70,7 +70,7 @@ export default function DesktopLocationBar() {
                   <button
                     type="button"
                     className="location-clear-btn"
-                    aria-label="Clear location"
+                    aria-label="Borrar ubicación"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={handleClearLocation}
                   >
@@ -87,8 +87,8 @@ export default function DesktopLocationBar() {
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleUseCurrentLocation}
               disabled={isLocatingUser}
-              aria-label="Use current location"
-              title="Use current location"
+              aria-label="Usar mi ubicación actual"
+              title="Usar mi ubicación actual"
             >
               <MyLocationIcon className="location-current-icon" />
             </button>
@@ -97,8 +97,8 @@ export default function DesktopLocationBar() {
               className={`icon-only-btn location-row-icon-btn${showCoords ? " is-active" : ""}`}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => setShowCoords((v) => !v)}
-              aria-label="Toggle coordinate fields"
-              title="Show/hide lat & lon"
+              aria-label="Mostrar u ocultar coordenadas"
+              title="Mostrar u ocultar latitud y longitud"
             >
               <LocationIcon />
             </button>
@@ -134,7 +134,7 @@ export default function DesktopLocationBar() {
 
         <div className="dsk-loc-coords">
           <label>
-            Latitude
+            Latitud
             <input
               className="form-control-tall"
               name="latitude"
@@ -144,7 +144,7 @@ export default function DesktopLocationBar() {
             />
           </label>
           <label>
-            Longitude
+            Longitud
             <input
               className="form-control-tall"
               name="longitude"

@@ -55,9 +55,9 @@ const LAST_SEEN_VERSION = "last_seen_version";
 const CURRENT_VERSION = APP_VERSION;
 
 const categoryConfig: Record<UpdateCategory, CategoryMeta> = {
-  new: { icon: "✨", label: "New" },
-  fixed: { icon: "🛠️", label: "Fixed" },
-  improved: { icon: "🚀", label: "Improved" },
+  new: { icon: "✨", label: "Nuevo" },
+  fixed: { icon: "🛠️", label: "Corregido" },
+  improved: { icon: "🚀", label: "Mejorado" },
   info: { icon: "ℹ️", label: "Info" },
   community: { icon: "👥", label: "Community" },
   docs: { icon: "📚", label: "Docs" },
@@ -220,9 +220,9 @@ export default function AnnouncementModal() {
       .slice(0, 4);
   }, [release]);
   const summaryTitle = release?.summary?.title?.trim() || "Quick Highlights";
-  const summaryHeaderTitle = release?.labels?.summaryTitle?.trim() || "What is new";
+  const summaryHeaderTitle = release?.labels?.summaryTitle?.trim() || "Novedades";
   const detailsHeaderTitle =
-    release?.labels?.detailsTitle?.trim() || "Update Details";
+    release?.labels?.detailsTitle?.trim() || "Detalles";
 
   function closeModal() {
     if (CURRENT_VERSION) {
@@ -302,7 +302,7 @@ export default function AnnouncementModal() {
           type="button"
           className="updates-modal-close"
           onClick={closeModal}
-          aria-label="Close announcements"
+          aria-label="Cerrar novedades"
         >
           <IoClose className="updates-modal-close-icon" />
         </button>
@@ -356,14 +356,14 @@ export default function AnnouncementModal() {
               {isDetailsMode ? (
                 <>
                   <button type="button" onClick={handleBack} disabled={currentStep === 0}>
-                    Back
+                    Atrás
                   </button>
                   <button
                     type="button"
                     className="updates-next-button"
                     onClick={handleNext}
                   >
-                    {isLastStep ? "Finish" : "Next"}
+                    {isLastStep ? "Finish" : "Siguiente"}
                   </button>
                 </>
               ) : (
@@ -373,10 +373,10 @@ export default function AnnouncementModal() {
                     className="updates-next-button"
                     onClick={() => setViewMode("details")}
                   >
-                    Show all details
+                    Ver todos los detalles
                   </button>
                   <button type="button" className="updates-okay-button" onClick={closeModal}>
-                    Okay, got it
+                    Entendido
                   </button>
                 </>
               )}

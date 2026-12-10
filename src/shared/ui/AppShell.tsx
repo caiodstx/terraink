@@ -39,7 +39,7 @@ function SettingsDrawer({
   });
 
   return (
-    <div className="mobile-drawer" role="dialog" aria-label="Settings">
+    <div className="mobile-drawer" role="dialog" aria-label="Ajustes">
       <div
         className="mobile-drawer-backdrop"
         onClick={onClose}
@@ -224,9 +224,9 @@ export default function AppShell() {
         <div
           className="mobile-marker-size-bar"
           role="group"
-          aria-label="Selected marker size"
+          aria-label="Tamaño del marcador seleccionado"
         >
-          <p className="mobile-marker-size-bar__label">Marker Size</p>
+          <p className="mobile-marker-size-bar__label">Tamaño del marcador</p>
           <div className="mobile-marker-size-bar__controls">
             <input
               type="range"
@@ -276,7 +276,7 @@ export default function AppShell() {
           }}
         >
           <CheckIcon />
-          <span>Done Editing</span>
+          <span>Terminar edición</span>
         </button>
       ) : null}
 

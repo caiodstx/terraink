@@ -56,7 +56,7 @@ const MarkerPicker = memo(function MarkerPicker({
       !file.type.startsWith("image/") &&
       !file.name.toLowerCase().endsWith(".svg")
     ) {
-      setUploadError("Upload an image or SVG file.");
+      setUploadError("Sube una imagen o un archivo SVG.");
       return;
     }
 
@@ -66,13 +66,13 @@ const MarkerPicker = memo(function MarkerPicker({
     try {
       await onUploadIcon(file);
     } catch {
-      setUploadError("Could not upload marker.");
+      setUploadError("No se pudo subir el icono.");
     }
   };
 
   return (
     <div className="marker-picker">
-      <p className="marker-picker__section-title">Marker Icons</p>
+      <p className="marker-picker__section-title">Iconos</p>
       <div className="marker-picker__grid">
         {visibleAppIcons.map((icon) => (
           <button
@@ -93,19 +93,19 @@ const MarkerPicker = memo(function MarkerPicker({
             type="button"
             className="marker-picker__option marker-picker__option--toggle"
             onClick={() => setIsExpanded((prev) => !prev)}
-            aria-label={shouldShowAllIcons ? "Show icon list" : "Show more icons"}
+            aria-label={shouldShowAllIcons ? "Mostrar lista de iconos" : "Mostrar más iconos"}
           >
             <span className="marker-picker__toggle-sign" aria-hidden="true">
               {shouldShowAllIcons ? "-" : "+"}
             </span>
             <span className="marker-picker__label">
-              {shouldShowAllIcons ? "Show less" : "More Icons"}
+              {shouldShowAllIcons ? "Mostrar menos" : "Más iconos"}
             </span>
           </button>
         ) : null}
       </div>
 
-      <p className="marker-picker__section-title">Uploaded Markers</p>
+      <p className="marker-picker__section-title">Tus iconos</p>
       <div className="marker-picker__grid marker-picker__grid--uploaded">
         {customIcons.map((icon) => (
           <button
@@ -133,8 +133,8 @@ const MarkerPicker = memo(function MarkerPicker({
                     onRemoveUploadedIcon(icon.id);
                   }
                 }}
-                aria-label={`Remove uploaded icon ${icon.label}`}
-                title="Remove uploaded icon"
+                aria-label={`Quitar icono subido ${icon.label}`}
+                title="Quitar icono subido"
               >
                 x
               </span>
@@ -150,12 +150,12 @@ const MarkerPicker = memo(function MarkerPicker({
               type="button"
               className="marker-picker__option marker-picker__option--upload-tile"
               onClick={() => inputRef.current?.click()}
-              title="Upload marker"
+              title="Subir icono"
             >
               <span className="marker-picker__upload-plus" aria-hidden="true">
                 +
               </span>
-              <span className="marker-picker__label">Upload Marker</span>
+              <span className="marker-picker__label">Subir icono</span>
             </button>
             <input
               ref={inputRef}
@@ -175,7 +175,7 @@ const MarkerPicker = memo(function MarkerPicker({
             className="marker-picker__upload marker-picker__clear-uploaded"
             onClick={onClearUploadedIcons}
           >
-            Remove uploaded icons from storage
+            Borrar los iconos subidos
           </button>
         ) : null}
       </div>

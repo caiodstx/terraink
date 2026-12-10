@@ -57,5 +57,5 @@ export function createUploadedMarkerIcon(input: {
 
 export function getUploadLabel(filename: string) {
   const baseName = filename.replace(/\.[^.]+$/, "").trim();
-  return baseName || "Custom Marker";
+  return baseName || "Marcador";
 }

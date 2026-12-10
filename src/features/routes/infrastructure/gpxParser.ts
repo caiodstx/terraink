@@ -59,7 +59,7 @@ export const gpxParser: IGpxParserPort = {
 
     const segments = parseSegments(doc);
     if (segments.length === 0) {
-      throw new Error("No track points found in GPX file.");
+      throw new Error("El archivo GPX no contiene puntos de ruta.");
     }
 
     const pointCount = segments.reduce((sum, seg) => sum + seg.length, 0);

@@ -80,7 +80,7 @@ export function useGeolocation(dispatch: React.Dispatch<PosterAction>) {
           type: "SET_USER_LOCATION",
           location: {
             id: `user:${lat.toFixed(6)},${lon.toFixed(6)}`,
-            label: "Current Location",
+            label: "Mi ubicación",
             city: "",
             country: "",
             continent: "",

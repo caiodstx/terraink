@@ -32,9 +32,9 @@ export default function TypographySection({
   return (
     <>
       <section className="panel-block">
-        <p className="section-summary-label">STYLE</p>
+        <p className="section-summary-label">TEXTO</p>
         <label className="toggle-field">
-          <span>Poster text</span>
+          <span>Texto del póster</span>
           <span className="theme-switch">
             <input
               type="checkbox"
@@ -46,7 +46,7 @@ export default function TypographySection({
           </span>
         </label>
         <label className="toggle-field">
-          <span>Overlay layer</span>
+          <span>Capa de color</span>
           <span className="theme-switch">
             <input
               type="checkbox"
@@ -60,7 +60,7 @@ export default function TypographySection({
 
         <div className="field-grid keep-two-mobile">
           <label>
-            Display city
+            Ciudad
             <input
               className="form-control-tall"
               name="displayCity"
@@ -70,7 +70,7 @@ export default function TypographySection({
             />
           </label>
           <label>
-            Display country
+            País
             <input
               className="form-control-tall"
               name="displayCountry"
@@ -92,7 +92,7 @@ export default function TypographySection({
           />
         </label>
         <label>
-          Font
+          Tipografía
           <select
             className="form-control-tall"
             name="fontFamily"

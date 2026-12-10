@@ -40,7 +40,7 @@ function readFileAsDataUrl(file: File) {
   return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result ?? ""));
-    reader.onerror = () => reject(new Error("Could not read marker upload."));
+    reader.onerror = () => reject(new Error("No se pudo leer el icono."));
     reader.readAsDataURL(file);
   });
 }
@@ -82,11 +82,11 @@ function DeleteAllMarkersModal({
             className="marker-delete-modal__headline"
             id="marker-delete-modal-title"
           >
-            Delete all markers?
+            ¿Borrar todos los marcadores?
           </p>
           <p className="marker-delete-modal__text">
-            This will remove {markerCount} marker{markerCount === 1 ? "" : "s"}{" "}
-            from the map.
+            Se quitará{markerCount === 1 ? "" : "n"} {markerCount} marcador{markerCount === 1 ? "" : "es"}{" "}
+            del mapa.
           </p>
           <div className="marker-delete-modal__actions">
             <button
@@ -94,7 +94,7 @@ function DeleteAllMarkersModal({
               className="marker-delete-modal__cancel"
               onClick={onCancel}
             >
-              Keep markers
+              Mantenerlos
             </button>
             <button
               type="button"
@@ -102,7 +102,7 @@ function DeleteAllMarkersModal({
               onClick={onConfirm}
             >
               <TrashIcon />
-              Delete all markers
+              Borrar todos
             </button>
           </div>
         </div>
@@ -229,7 +229,7 @@ export default function MarkersSection() {
       const iconCounts = new Map<string, number>();
       return markers.map((marker, index) => {
         const icon = findMarkerIcon(marker.iconId, customMarkerIcons);
-        const iconLabel = String(icon?.label ?? "Marker").trim() || "Marker";
+        const iconLabel = String(icon?.label ?? "Marcador").trim() || "Marcador";
         const nextCount = (iconCounts.get(iconLabel) ?? 0) + 1;
         iconCounts.set(iconLabel, nextCount);
         return {
@@ -373,7 +373,7 @@ export default function MarkersSection() {
       ) : null}
 
       <div className="markers-section-head">
-        <p className="section-summary-label">MARKERS</p>
+        <p className="section-summary-label">MARCADORES</p>
         <div className="markers-section-head-actions">
           {!isMarkerEditorActive ? (
             <button
@@ -382,20 +382,20 @@ export default function MarkersSection() {
               onClick={toggleMarkerSettings}
               aria-label={
                 isSettingsOpen
-                  ? "Done with marker settings"
-                  : "Open marker settings"
+                  ? "Cerrar ajustes de marcadores"
+                  : "Ajustes de marcadores"
               }
               title={
                 isSettingsOpen
-                  ? "Done with marker settings"
-                  : "Open marker settings"
+                  ? "Cerrar ajustes de marcadores"
+                  : "Ajustes de marcadores"
               }
             >
               <span className="marker-row__icon-btn-icon" aria-hidden="true">
                 {isSettingsOpen ? <CheckIcon /> : <GearIcon />}
               </span>
               {isSettingsOpen ? (
-                <span className="marker-row__icon-btn-label">Done</span>
+                <span className="marker-row__icon-btn-label">Listo</span>
               ) : null}
             </button>
           ) : null}
@@ -405,10 +405,10 @@ export default function MarkersSection() {
               className={`marker-row__icon-btn marker-header-action-btn${isMarkerEditorActive ? " is-active" : ""}`}
               onClick={toggleMarkerEditMode}
               aria-label={
-                isMarkerEditorActive ? "Done editing markers" : "Edit markers"
+                isMarkerEditorActive ? "Terminar de editar marcadores" : "Editar marcadores"
               }
               title={
-                isMarkerEditorActive ? "Done editing markers" : "Edit markers"
+                isMarkerEditorActive ? "Terminar de editar marcadores" : "Editar marcadores"
               }
               disabled={!isMarkerEditorActive && !hasMarkers}
             >
@@ -416,7 +416,7 @@ export default function MarkersSection() {
                 {isMarkerEditorActive ? <CheckIcon /> : <EditIcon />}
               </span>
               <span className="marker-row__icon-btn-label">
-                {isMarkerEditorActive ? "Done" : "Edit Markers"}
+                {isMarkerEditorActive ? "Listo" : "Editar marcadores"}
               </span>
             </button>
           ) : null}
@@ -424,7 +424,7 @@ export default function MarkersSection() {
             <button
               type="button"
               className="icon-only-btn marker-info-btn"
-              aria-label="Marker picker help"
+              aria-label="Ayuda de marcadores"
             >
               <InfoIcon />
             </button>
@@ -452,16 +452,16 @@ export default function MarkersSection() {
         {!isMarkerEditorActive && isSettingsOpen ? (
           <div className="marker-settings-card">
             <div className="marker-settings-card__header">
-              <h3>Marker Settings</h3>
+              <h3>Ajustes de marcadores</h3>
             </div>
             <p className="marker-settings-card__theme-note">
-              Marker settings apply to all markers. Unlock markers to edit each
-              marker directly.
+              Estos ajustes se aplican a todos los marcadores. Desbloquéalos para
+              editar cada uno por separado.
             </p>
 
             <div className="marker-editor-card__stack">
               <label>
-                Default Size
+                Tamaño por defecto
                 <div className="marker-editor-card__size-row">
                   <input
                     className="marker-editor-card__size-slider"
@@ -497,7 +497,7 @@ export default function MarkersSection() {
 
               <div className="marker-settings-card__theme-color">
                 <span className="marker-settings-card__theme-label">
-                  Default Color
+                  Color por defecto
                 </span>
                 <div className="marker-color-control">
                   <button
@@ -540,13 +540,13 @@ export default function MarkersSection() {
             {isColorPickerFocused && activeColorPickerMarker ? (
               <article className="marker-editor-card">
                 <div className="marker-settings-card__header">
-                  <h3>Edit Marker Color</h3>
+                  <h3>Color del marcador</h3>
                   <button
                     type="button"
                     className="marker-row__icon-btn"
                     onClick={() => setOpenMarkerColorPickerId(null)}
                   >
-                    <span className="marker-row__icon-btn-label">Done</span>
+                    <span className="marker-row__icon-btn-label">Listo</span>
                   </button>
                 </div>
                 <ColorPicker
@@ -584,8 +584,8 @@ export default function MarkersSection() {
                                   event.stopPropagation();
                                   removeMarker(marker.id);
                                 }}
-                                title="Delete marker"
-                                aria-label={`Delete ${markerLabel}`}
+                                title="Borrar marcador"
+                                aria-label={`Borrar ${markerLabel}`}
                               >
                                 <CloseIcon />
                               </button>
@@ -593,7 +593,7 @@ export default function MarkersSection() {
                                 type="button"
                                 className="marker-mobile-card__select"
                                 onClick={() => openMarkerEditor(marker.id)}
-                                title={`Edit ${markerLabel}`}
+                                title={`Editar ${markerLabel}`}
                               >
                                 {icon ? (
                                   <MarkerVisual
@@ -627,8 +627,8 @@ export default function MarkersSection() {
                                   event.stopPropagation();
                                   removeMarker(marker.id);
                                 }}
-                                title="Delete marker"
-                                aria-label={`Delete ${markerLabel}`}
+                                title="Borrar marcador"
+                                aria-label={`Borrar ${markerLabel}`}
                               >
                                 <CloseIcon />
                               </button>
@@ -636,7 +636,7 @@ export default function MarkersSection() {
                                 type="button"
                                 className="marker-mobile-card__select"
                                 onClick={() => openMarkerEditor(marker.id)}
-                                title={`Edit ${markerLabel}`}
+                                title={`Editar ${markerLabel}`}
                               >
                                 {icon ? (
                                   <MarkerVisual
@@ -678,8 +678,8 @@ export default function MarkersSection() {
                                       onClick={() => toggleMarkerEditor(marker.id)}
                                       title={
                                         isExpanded
-                                          ? "Finish marker editing"
-                                          : "Edit marker"
+                                          ? "Terminar de editar el marcador"
+                                          : "Editar marcador"
                                       }
                                     >
                                       <span
@@ -689,14 +689,14 @@ export default function MarkersSection() {
                                         {isExpanded ? <CheckIcon /> : <EditIcon />}
                                       </span>
                                       <span className="marker-row__icon-btn-label">
-                                        {isExpanded ? "Done" : "Edit"}
+                                        {isExpanded ? "Listo" : "Editar"}
                                       </span>
                                     </button>
                                     <button
                                       type="button"
                                       className="marker-row__icon-btn marker-row__icon-btn--danger"
                                       onClick={() => removeMarker(marker.id)}
-                                      title="Delete marker"
+                                      title="Borrar marcador"
                                     >
                                       <TrashIcon />
                                     </button>
@@ -707,7 +707,7 @@ export default function MarkersSection() {
                                   <div className="marker-editor-card__details">
                                     <div className="field-grid keep-two-mobile">
                                       <label>
-                                        Latitude
+                                        Latitud
                                         <input
                                           className="form-control-tall"
                                           type="number"
@@ -726,7 +726,7 @@ export default function MarkersSection() {
                                         />
                                       </label>
                                       <label>
-                                        Longitude
+                                        Longitud
                                         <input
                                           className="form-control-tall"
                                           type="number"
@@ -748,7 +748,7 @@ export default function MarkersSection() {
 
                                     <div className="marker-editor-card__stack">
                                       <label>
-                                        Size
+                                        Tamaño
                                         <div className="marker-editor-card__size-row">
                                           <input
                                             className="marker-editor-card__size-slider"
@@ -821,14 +821,14 @@ export default function MarkersSection() {
                   </>
                 ) : (
                   <p className="marker-settings-card__theme-note">
-                    Add at least one marker, then unlock markers to edit.
+                    Añade al menos un marcador y desbloquéalos para editarlos.
                   </p>
                 )}
                 {!expandedMarkerId && hasMarkers ? (
                   <p className="marker-settings-toggle-hint marker-settings-toggle-hint--editor">
                     {isMobileViewport
-                      ? "Swipe the marker row to choose one, then tap it to edit. Drag it on the map to move it, and use the marker-size slider below the location row to resize."
-                      : "Click a marker card to edit it. Drag the selected marker on the map to move it, use the arrow keys for fine nudging, then adjust size and color in the editor."}
+                      ? "Desliza la fila de marcadores para elegir uno y tócalo para editarlo. Arrástralo en el mapa para moverlo y usa el control de tamaño bajo la barra de ubicación para cambiar su tamaño."
+                      : "Pulsa en un marcador para editarlo. Arrástralo en el mapa para moverlo, usa las flechas del teclado para ajustarlo con precisión y cambia tamaño y color en el editor."}
                   </p>
                 ) : null}
 
@@ -838,20 +838,20 @@ export default function MarkersSection() {
                       type="button"
                       className="marker-row__icon-btn"
                       onClick={handleResetMarkers}
-                      title="Reset all markers"
+                      title="Restablecer marcadores"
                     >
                       <RotateLeftIcon />
-                      <span className="marker-row__icon-btn-label">Reset Markers</span>
+                      <span className="marker-row__icon-btn-label">Restablecer</span>
                     </button>
                     <button
                       type="button"
                       className="marker-row__icon-btn marker-row__icon-btn--danger"
                       onClick={handleDeleteAllMarkers}
-                      title="Delete all markers"
+                      title="Borrar todos los marcadores"
                     >
                       <TrashIcon />
                       <span className="marker-row__icon-btn-label">
-                        Delete All Markers
+                        Borrar todos
                       </span>
                     </button>
                   </div>

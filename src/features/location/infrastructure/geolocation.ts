@@ -147,16 +147,16 @@ export function getGeolocationFailureMessage(
 
   const baseMessage =
     reason === "denied"
-      ? "Location access is blocked. Enable location permission in your browser settings, then try again."
+      ? "El acceso a tu ubicación está bloqueado. Actívalo en los ajustes del navegador y vuelve a intentarlo."
       : reason === "unsupported"
-        ? "Location is not supported in this browser."
+        ? "Este navegador no permite obtener la ubicación."
         : reason === "insecure"
-          ? "Location requires a secure connection (HTTPS)."
-          : "Could not get your location right now. Check location services and try again.";
+          ? "La ubicación necesita una conexión segura (HTTPS)."
+          : "No hemos podido obtener tu ubicación. Revisa los servicios de ubicación y vuelve a intentarlo.";
 
   if (!includeManualFallback) {
     return baseMessage;
   }
 
-  return `${baseMessage} You can type a location manually.`;
+  return `${baseMessage} También puedes escribirla a mano.`;
 }

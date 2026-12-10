@@ -21,14 +21,14 @@ export default function ThemeSummarySection({
   onCustomize,
 }: ThemeSummarySectionProps) {
   const description =
-    selectedThemeOption.description?.trim() || "No description available.";
+    selectedThemeOption.description?.trim() || "Sin descripción.";
 
   return (
     <div className="theme-summary-view">
       <div className="theme-summary-head">
         <div className="theme-summary-copy">
           <p className="theme-summary-label">
-            Theme: <span className="theme-summary-label-name">{selectedThemeOption.name}</span>
+            Estilo: <span className="theme-summary-label-name">{selectedThemeOption.name}</span>
           </p>
           <p className="theme-card-description">{description}</p>
         </div>
@@ -47,7 +47,7 @@ export default function ThemeSummarySection({
       <div
         className="theme-card-list card-scroll-list"
         role="list"
-        aria-label="Theme options"
+        aria-label="Opciones de estilo"
         ref={listRef}
       >
         {themeOptions.map((themeOption) => (

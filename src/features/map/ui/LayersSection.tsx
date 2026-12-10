@@ -33,9 +33,9 @@ export default function LayersSection({
 }: LayersSectionProps) {
   return (
     <section className="panel-block">
-      <p className="section-summary-label">LAYERS</p>
+      <p className="section-summary-label">CAPAS</p>
       <label className="toggle-field">
-        <span>Show landcover</span>
+        <span>Vegetación y suelo</span>
         <span className="theme-switch">
           <input
             type="checkbox"
@@ -47,7 +47,7 @@ export default function LayersSection({
         </span>
       </label>
       <label className="toggle-field">
-        <span>Show buildings</span>
+        <span>Edificios</span>
         <span className="theme-switch">
           <input
             type="checkbox"
@@ -59,7 +59,7 @@ export default function LayersSection({
         </span>
       </label>
       <label className="toggle-field">
-        <span>Show water</span>
+        <span>Agua</span>
         <span className="theme-switch">
           <input
             type="checkbox"
@@ -71,7 +71,7 @@ export default function LayersSection({
         </span>
       </label>
       <label className="toggle-field">
-        <span>Show parks</span>
+        <span>Parques</span>
         <span className="theme-switch">
           <input
             type="checkbox"
@@ -83,7 +83,7 @@ export default function LayersSection({
         </span>
       </label>
       <label className="toggle-field">
-        <span>Show roads</span>
+        <span>Calles y carreteras</span>
         <span className="theme-switch">
           <input
             type="checkbox"
@@ -95,7 +95,7 @@ export default function LayersSection({
         </span>
       </label>
       <label className="toggle-field">
-        <span>Show rail</span>
+        <span>Vías de tren</span>
         <span className="theme-switch">
           <input
             type="checkbox"
@@ -107,7 +107,7 @@ export default function LayersSection({
         </span>
       </label>
       <label className="toggle-field">
-        <span>Show aeroway</span>
+        <span>Aeropuertos</span>
         <span className="theme-switch">
           <input
             type="checkbox"
@@ -120,7 +120,7 @@ export default function LayersSection({
       </label>
 
       <div className="map-details-section">
-        <h3 className="map-details-subtitle">Map Details</h3>
+        <h3 className="map-details-subtitle">Detalles del mapa</h3>
         <div className="map-details-card">
           <MapDimensionFields
             form={form}

@@ -5,12 +5,12 @@ export default function GeneralHeader() {
         <img
           className="desktop-brand-logo brand-logo"
           src="/assets/logo.svg"
-          alt="Mapagrama logo"
+          alt="Logotipo de Mapagrama"
         />
         <div className="desktop-brand-copy brand-copy">
           <h1 className="desktop-brand-title">Mapagrama</h1>
           <p className="desktop-brand-kicker app-kicker">
-            Custom Map Posters
+            Pósters de mapas personalizados
           </p>
         </div>
       </div>

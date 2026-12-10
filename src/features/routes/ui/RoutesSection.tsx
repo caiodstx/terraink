@@ -79,11 +79,11 @@ function RouteBoundsWarningModal({
             className="marker-delete-modal__headline"
             id="route-bounds-modal-title"
           >
-            This route is far from your current area
+            Esta ruta queda lejos de la zona actual
           </p>
           <p className="marker-delete-modal__text">
-            Adding it will zoom the poster out to fit everything. You can also
-            replace your existing routes with this one to keep a tighter view.
+            Si la añades, el póster se alejará para que quepa todo. También
+            puedes sustituir tus rutas por esta para mantener el encuadre.
           </p>
           <div className="marker-delete-modal__actions">
             <button
@@ -91,21 +91,21 @@ function RouteBoundsWarningModal({
               className="marker-delete-modal__cancel"
               onClick={onCancel}
             >
-              Cancel
+              Cancelar
             </button>
             <button
               type="button"
               className="marker-delete-modal__cancel"
               onClick={onReplace}
             >
-              Replace existing
+              Sustituir
             </button>
             <button
               type="button"
               className="marker-delete-modal__confirm"
               onClick={onContinue}
             >
-              Add anyway
+              Añadir igualmente
             </button>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function RoutesSection() {
           });
         }
       } catch (err) {
-        setUploadError(err instanceof Error ? err.message : "Upload failed.");
+        setUploadError(err instanceof Error ? err.message : "No se pudo subir el archivo.");
       } finally {
         setIsUploading(false);
       }
@@ -278,28 +278,28 @@ export default function RoutesSection() {
       ) : null}
 
       <div className="markers-section-head">
-        <p className="section-summary-label">ROUTES</p>
+        <p className="section-summary-label">RUTAS</p>
         <div className="markers-section-head-actions">
           <button
             type="button"
             className="marker-row__icon-btn marker-header-action-btn"
             onClick={toggleShowAll}
-            title={form.showRoutes ? "Hide routes" : "Show routes"}
+            title={form.showRoutes ? "Ocultar rutas" : "Mostrar rutas"}
             disabled={routes.length === 0}
           >
             <span className="marker-row__icon-btn-label">
-              {form.showRoutes ? "Hide All" : "Show All"}
+              {form.showRoutes ? "Ocultar todas" : "Mostrar todas"}
             </span>
           </button>
           <button
             type="button"
             className="marker-row__icon-btn marker-header-action-btn"
             onClick={handleUploadClick}
-            title="Upload GPX file"
+            title="Subir archivo GPX"
             disabled={isUploading}
           >
             <span className="marker-row__icon-btn-label">
-              {isUploading ? "Uploading…" : "Upload GPX"}
+              {isUploading ? "Uploading…" : "Subir GPX"}
             </span>
           </button>
         </div>
@@ -322,8 +322,8 @@ export default function RoutesSection() {
       <div className="routes-section__content">
         {routes.length === 0 ? (
           <p className="routes-section__empty">
-            Upload a <code>.gpx</code> file to draw a route on the poster.
-            Drawing routes manually is coming soon.
+            Sube un archivo <code>.gpx</code> para dibujar una ruta en el póster
+            (de Strava, Garmin, Wikiloc…).
           </p>
         ) : null}
 
@@ -346,8 +346,8 @@ export default function RoutesSection() {
                   type="button"
                   className="route-card__delete"
                   onClick={() => removeRoute(route.id)}
-                  title="Remove route"
-                  aria-label={`Remove ${route.label}`}
+                  title="Quitar ruta"
+                  aria-label={`Quitar ${route.label}`}
                 >
                   <CloseIcon />
                 </button>
@@ -358,9 +358,9 @@ export default function RoutesSection() {
                   onClick={
                     isEditingEndpoint ? closeEndpointEditor : closeCard
                   }
-                  title={isEditingEndpoint ? "Finish endpoint" : "Done"}
+                  title={isEditingEndpoint ? "Terminar" : "Listo"}
                   aria-label={
-                    isEditingEndpoint ? "Finish endpoint" : "Done editing route"
+                    isEditingEndpoint ? "Terminar" : "Terminar de editar la ruta"
                   }
                 >
                   <CheckIcon />
@@ -385,7 +385,7 @@ export default function RoutesSection() {
                 <span className="route-card__meta">
                   <span className="route-card__label">
                     {isEditingEndpoint
-                      ? `Edit ${endpointKind === "start" ? "Start" : "Finish"}`
+                      ? `Editar ${endpointKind === "start" ? "salida" : "llegada"}`
                       : route.label}
                   </span>
                   <span className="route-card__distance">
@@ -408,7 +408,7 @@ export default function RoutesSection() {
                   <div className="route-card__body">
                     <div className="route-card__field">
                       <label>
-                        <span>Icon</span>
+                        <span>Icono</span>
                         <button
                           type="button"
                           className="route-card__endpoint-toggle"
@@ -418,8 +418,8 @@ export default function RoutesSection() {
                           aria-expanded={isEndpointIconOpen}
                           aria-label={
                             isEndpointIconOpen
-                              ? "Close icon picker"
-                              : "Change icon"
+                              ? "Cerrar iconos"
+                              : "Cambiar icono"
                           }
                         >
                           {icon ? (
@@ -473,8 +473,8 @@ export default function RoutesSection() {
                           }
                           aria-label={
                             isEndpointColorOpen
-                              ? "Close color picker"
-                              : "Open color picker"
+                              ? "Cerrar selector de color"
+                              : "Elegir color"
                           }
                         >
                           {isEndpointColorOpen ? <CloseIcon /> : null}
@@ -501,7 +501,7 @@ export default function RoutesSection() {
                       <label
                         htmlFor={`route-${route.id}-${endpointKind}-size`}
                       >
-                        <span>Size</span>
+                        <span>Tamaño</span>
                         <span className="route-card__value">
                           {endpoint.size}px
                         </span>
@@ -527,7 +527,7 @@ export default function RoutesSection() {
               {isOpen && !isEditingEndpoint ? (
                 <div className="route-card__body">
                   <label className="toggle-field">
-                    <span>Show endpoints</span>
+                    <span>Mostrar salida y llegada</span>
                     <span className="theme-switch">
                       <input
                         type="checkbox"
@@ -560,7 +560,7 @@ export default function RoutesSection() {
                             type="button"
                             className="route-card__endpoint-row"
                             onClick={() => openEndpointEditor(route.id, kind)}
-                            aria-label={`Edit ${label.toLowerCase()} marker`}
+                            aria-label={`Editar marcador de ${label.toLowerCase()}`}
                           >
                             <span className="route-card__endpoint-row-icon">
                               {icon ? (
@@ -591,7 +591,7 @@ export default function RoutesSection() {
                           setOpenColorPickerId(isColorOpen ? null : route.id)
                         }
                         aria-label={
-                          isColorOpen ? "Close color picker" : "Open color picker"
+                          isColorOpen ? "Cerrar selector de color" : "Elegir color"
                         }
                       >
                         {isColorOpen ? <CloseIcon /> : null}
@@ -614,7 +614,7 @@ export default function RoutesSection() {
 
                   <div className="route-card__field">
                     <label htmlFor={`route-width-${route.id}`}>
-                      <span>Width</span>
+                      <span>Grosor</span>
                       <span className="route-card__value">
                         {route.strokeWidth}px
                       </span>
@@ -636,7 +636,7 @@ export default function RoutesSection() {
 
                   <div className="route-card__field">
                     <label htmlFor={`route-opacity-${route.id}`}>
-                      <span>Opacity</span>
+                      <span>Opacidad</span>
                       <span className="route-card__value">
                         {Math.round(route.opacity * 100)}%
                       </span>
@@ -658,7 +658,7 @@ export default function RoutesSection() {
 
                   <div className="route-card__field">
                     <label>
-                      <span>Style</span>
+                      <span>Trazo</span>
                     </label>
                     <div className="route-card__style-toggle">
                       {ROUTE_LINE_STYLES.map((style) => (
@@ -699,11 +699,11 @@ export default function RoutesSection() {
                       type="button"
                       className="marker-row__icon-btn marker-row__icon-btn--danger"
                       onClick={() => removeRoute(route.id)}
-                      title="Remove route"
+                      title="Quitar ruta"
                     >
                       <TrashIcon />
                       <span className="marker-row__icon-btn-label">
-                        Remove Route
+                        Quitar ruta
                       </span>
                     </button>
                   </div>

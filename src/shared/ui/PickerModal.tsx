@@ -25,7 +25,7 @@ export default function PickerModal({
   title,
   titleId,
   onClose,
-  doneLabel = "Done",
+  doneLabel = "Listo",
   children,
   wide = false,
   hideFooter = false,
@@ -73,7 +73,7 @@ export default function PickerModal({
             type="button"
             className="picker-modal-close"
             onClick={onClose}
-            aria-label={`Close ${title}`}
+            aria-label={`Cerrar ${title}`}
           >
             x
           </button>

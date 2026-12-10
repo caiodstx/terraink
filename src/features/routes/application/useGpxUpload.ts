@@ -60,10 +60,10 @@ export function useGpxUpload(): UseGpxUploadResult {
   const uploadGpxFile = useCallback(
     async (file: File): Promise<UploadGpxResult> => {
       if (!isGpxFile(file)) {
-        throw new Error("Please upload a .gpx file.");
+        throw new Error("Sube un archivo .gpx.");
       }
       if (file.size > MAX_GPX_FILE_SIZE_BYTES) {
-        throw new Error("GPX file is too large (max 10 MB).");
+        throw new Error("El archivo GPX es demasiado grande (máximo 10 MB).");
       }
 
       const text = await readFileAsText(file);

@@ -17,7 +17,7 @@ export function waitForMapIdle(map: MaplibreMap): Promise<void> {
     const timeout = window.setTimeout(() => {
       if (settled) return;
       settled = true;
-      reject(new Error("Timed out while waiting for map tiles to render."));
+      reject(new Error("El mapa ha tardado demasiado en cargar. Inténtalo de nuevo."));
     }, EXPORT_MAP_TIMEOUT_MS);
 
     const finish = () => {

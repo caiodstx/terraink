@@ -202,6 +202,61 @@
   font-size: 14px;
 }
 
+/* The editor's global form rules (forms.css: label, input:not(...),
+   button[type="submit"], button:hover lift) are more specific than the
+   plain class selectors above and leak in as dark inputs, pale-blue
+   labels and a teal button. Re-assert the page's own look, scoped. */
+.review-page label {
+  color: var(--ink);
+}
+
+.review-page .review-field input:not([type="checkbox"]):not([type="radio"]),
+.review-page .review-field textarea {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.review-page .review-field input:not([type="checkbox"]):not([type="radio"]):focus,
+.review-page .review-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.review-page .review-field input::placeholder,
+.review-page .review-field textarea::placeholder {
+  color: var(--muted);
+}
+
+.review-page .review-consent {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.review-page button.review-button {
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 13px 26px;
+  background: var(--ink);
+  color: #fbf9f5;
+  font-weight: 600;
+  filter: none;
+}
+
+.review-page button.review-button:not(:disabled):hover {
+  transform: none;
+  filter: none;
+}
+
+.review-page button.review-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 @media (max-width: 520px) {
   .review-card {
     padding: 28px 20px 24px;

@@ -1,0 +1,224 @@
+/* ══════════════════════════════════════════════════════════════
+   /pedido/gracias and /pedido/cancelado (meta 06)
+   Warm paper palette, same family as the landing redesign.
+   ═══════════════════════════════════════════════════════════════ */
+
+html:has(.order-page),
+html:has(.order-page) body,
+html:has(.order-page) #root {
+  background: #fbf8f3;
+}
+
+.order-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+  background:
+    radial-gradient(90% 60% at 50% 0%, #f4eee5, transparent 70%),
+    #fbf8f3;
+  color: #231e1a;
+  font-family: "Instrument Sans", sans-serif;
+}
+
+.order-page-card {
+  width: min(560px, 100%);
+  padding: 40px clamp(22px, 5vw, 44px) 32px;
+  border: 1px solid #e6dccd;
+  border-radius: 14px;
+  background: #fffdf9;
+  box-shadow: 0 24px 60px -36px rgba(43, 35, 29, 0.35);
+  animation: order-page-in 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.order-page-brand {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #231e1a;
+  text-decoration: none;
+}
+
+.order-page-kicker {
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a733a;
+}
+
+.order-page h1 {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 5vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #231e1a;
+}
+
+.order-page-lead {
+  margin: 14px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #6e6459;
+}
+
+.order-page-ref {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: #6e6459;
+}
+
+.order-page-ref strong {
+  color: #231e1a;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-page-steps {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-page-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+
+.order-page-steps li:last-child {
+  padding-bottom: 0;
+}
+
+/* connector line between dots */
+.order-page-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 8.5px;
+  top: 18px;
+  bottom: 2px;
+  width: 1px;
+  background: #e6dccd;
+}
+
+.order-page-step-dot {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.5px solid #c9bfae;
+  border-radius: 50%;
+  background: #fffdf9;
+}
+
+.order-page-steps li.is-done .order-page-step-dot {
+  border-color: #9a733a;
+  background: #9a733a
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fffdf9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+.order-page-steps strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #231e1a;
+}
+
+.order-page-steps p {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #6e6459;
+}
+
+.order-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 30px;
+}
+
+.order-page-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background: #231e1a;
+  color: #fbf8f3;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.order-page-cta:active {
+  transform: scale(0.97);
+}
+
+.order-page-link {
+  color: #231e1a;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-decoration-color: #c9bfae;
+  text-underline-offset: 4px;
+}
+
+.order-page-help {
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #e6dccd;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #6e6459;
+}
+
+.order-page-help a {
+  color: #7e5c2c;
+}
+
+.order-page a:focus-visible {
+  outline: 2px solid #9a733a;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .order-page-cta:hover {
+    background: #3a312a;
+  }
+
+  .order-page-link:hover {
+    text-decoration-color: #231e1a;
+  }
+}
+
+@keyframes order-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-page-card,
+  .order-page-cta {
+    animation: none;
+    transition: none;
+  }
+}

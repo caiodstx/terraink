@@ -522,6 +522,7 @@ function shippingReturnsPageHtml() {
 
       <section class="seo-hero">
         <h1>Envíos y devoluciones</h1>
+        <p>En corto: el envío a España va incluido en el precio, te mandamos el seguimiento por correo y, si tu póster llega dañado o con un fallo de impresión, lo reponemos o te devolvemos el dinero. Solo necesitamos una foto.</p>
       </section>
 
       <section class="seo-why">
@@ -536,8 +537,8 @@ function shippingReturnsPageHtml() {
             <p>En centros de producción dentro de la Unión Europea (España para la mayoría de tamaños y acabados).</p>
           </div>
           <div class="seo-why-card">
-            <strong>Plazos de entrega</strong>
-            <p>Verás una estimación de entrega concreta para tu producto y dirección antes de pagar. Recibirás un email de confirmación cuando el pedido salga hacia tu casa.</p>
+            <strong>Plazos y seguimiento</strong>
+            <p>Enviamos a direcciones de España y el envío va incluido en el precio. En cuanto tu póster sale de imprenta te mandamos un correo con el número de seguimiento y la fecha estimada de entrega que da el transportista.</p>
           </div>
         </div>
       </section>
@@ -550,7 +551,7 @@ function shippingReturnsPageHtml() {
             <p>Al ser un producto confeccionado según tus especificaciones (ciudad, colores, capas y texto que tú eliges), el derecho de desistimiento de 14 días no aplica, conforme al artículo 103.c del Real Decreto Legislativo 1/2007 (Texto Refundido de la Ley General para la Defensa de los Consumidores y Usuarios). Te lo mostramos de forma expresa antes de completar el pago.</p>
           </div>
           <div class="seo-why-card">
-            <strong>Qué sí está cubierto</strong>
+            <strong>Si llega dañado o con un fallo: lo solucionamos</strong>
             <p>Si tu póster llega dañado en el transporte, con un defecto de producción, o no corresponde a lo que compraste, escríbenos a <a href="mailto:contacto@mapagrama.com">contacto@mapagrama.com</a> con fotos del producto recibido, dentro de los 14 días siguientes a la entrega, y gestionamos la reimpresión o el reembolso que corresponda.</p>
           </div>
           <div class="seo-why-card">

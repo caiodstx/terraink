@@ -29,7 +29,7 @@ export default function MapPrimaryControls({
           title={recenterHint}
         >
           <RecenterIcon />
-          <span>Recenter</span>
+          <span>Recentrar</span>
         </button>
       ) : null}
       {isMapEditing ? (
@@ -37,10 +37,10 @@ export default function MapPrimaryControls({
           type="button"
           className="map-control-btn map-control-btn--primary map-control-btn--mode"
           onClick={onFinishEditing}
-          title="Lock map editing"
+          title="Bloquear el mapa"
         >
           <LockIcon />
-          <span>Lock Map</span>
+          <span>Bloquear mapa</span>
         </button>
       ) : (
         <button
@@ -51,7 +51,7 @@ export default function MapPrimaryControls({
           disabled={isMarkerEditorActive}
         >
           <UnlockIcon />
-          <span>Edit Map</span>
+          <span>Mover mapa</span>
         </button>
       )}
     </>

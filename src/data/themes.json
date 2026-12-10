@@ -2,7 +2,7 @@
   "themes": {
     "carrara": {
       "name": "Carrara",
-      "description": "White marble — pale stone with soft charcoal veining",
+      "description": "Mármol blanco: piedra clara con vetas grafito suaves",
       "ui": {
         "bg": "#F4F1EA",
         "text": "#2E2A26"
@@ -27,8 +27,8 @@
       }
     },
     "blush": {
-      "name": "Blush",
-      "description": "Dusty rose on warm white",
+      "name": "Rosa palo",
+      "description": "Rosa empolvado sobre blanco cálido",
       "ui": {
         "bg": "#F9F1F0",
         "text": "#7A4351"
@@ -53,8 +53,8 @@
       }
     },
     "sandstone": {
-      "name": "Sandstone",
-      "description": "Warm beige with muted brown lines",
+      "name": "Arenisca",
+      "description": "Beige cálido con líneas marrón apagado",
       "ui": {
         "bg": "#F1E9DB",
         "text": "#6B5436"
@@ -79,8 +79,8 @@
       }
     },
     "heatwave": {
-      "name": "Heatwave",
-      "description": "Charred dark base with glowing orange roads and sunlit highlights.",
+      "name": "Ola de calor",
+      "description": "Fondo carbón con calles naranja incandescente",
       "ui": {
         "bg": "#1C0E09",
         "text": "#FFD78A"
@@ -105,8 +105,8 @@
       }
     },
     "ruby": {
-      "name": "Ruby",
-      "description": "Garnet-inspired palette with rich reds over deep plum city blocks.",
+      "name": "Rubí",
+      "description": "Rojos intensos sobre manzanas color ciruela",
       "ui": {
         "bg": "#1A070F",
         "text": "#F6D7BC"
@@ -131,8 +131,8 @@
       }
     },
     "sage": {
-      "name": "Sage",
-      "description": "Muted botanical tones with cool green roads and gentle contrast.",
+      "name": "Salvia",
+      "description": "Tonos botánicos suaves con calles verde frío",
       "ui": {
         "bg": "#DDE8DD",
         "text": "#2D4739"
@@ -157,8 +157,8 @@
       }
     },
     "rustic": {
-      "name": "Rustic",
-      "description": "Earthy paper-like base with wood and clay road tones.",
+      "name": "Rústico",
+      "description": "Fondo tipo papel con calles en tonos madera y arcilla",
       "ui": {
         "bg": "#DFD5C8",
         "text": "#44362C"
@@ -184,7 +184,7 @@
     },
     "midnight_blue": {
       "name": "Midnight Blue",
-      "description": "Deep navy background with gold/copper roads - luxury atlas aesthetic",
+      "description": "Azul marino profundo con calles doradas: estética de atlas clásico",
       "ui": {
         "bg": "#0A1628",
         "text": "#D6B352"
@@ -209,8 +209,8 @@
       }
     },
     "neon": {
-      "name": "Neon",
-      "description": "Neon-drenched high-contrast palette with magenta and cyan accents.",
+      "name": "Neón",
+      "description": "Alto contraste con acentos magenta y cian",
       "ui": {
         "bg": "#0B0F1A",
         "text": "#00F5FF"
@@ -235,8 +235,8 @@
       }
     },
     "terracotta": {
-      "name": "Terracotta",
-      "description": "Mediterranean warmth - burnt orange and clay tones on cream",
+      "name": "Terracota",
+      "description": "Calidez mediterránea: naranja tostado y arcilla sobre crema",
       "ui": {
         "bg": "#F5EDE4",
         "text": "#8B4513"
@@ -262,7 +262,7 @@
     },
     "blueprint": {
       "name": "Blueprint",
-      "description": "Classic architectural blueprint - technical drawing aesthetic",
+      "description": "Plano arquitectónico clásico, como un dibujo técnico",
       "ui": {
         "bg": "#1A3A5C",
         "text": "#E8F4FF"
@@ -287,8 +287,8 @@
       }
     },
     "contrast_zones": {
-      "name": "Contrast",
-      "description": "Strong contrast showing urban density - darker in center, lighter at edges",
+      "name": "Contraste",
+      "description": "Marca la densidad urbana: más oscuro en el centro, más claro en los bordes",
       "ui": {
         "bg": "#FFFFFF",
         "text": "#111111"
@@ -313,8 +313,8 @@
       }
     },
     "copper_patina": {
-      "name": "Copper Patina",
-      "description": "Oxidized copper aesthetic - teal-green patina with copper accents",
+      "name": "Pátina de cobre",
+      "description": "Cobre oxidado: verde azulado con acentos cobrizos",
       "ui": {
         "bg": "#E8F0F0",
         "text": "#2A5A5A"
@@ -339,8 +339,8 @@
       }
     },
     "emerald": {
-      "name": "Emerald City",
-      "description": "Lush dark green aesthetic with mint accents",
+      "name": "Esmeralda",
+      "description": "Verde oscuro frondoso con acentos menta",
       "ui": {
         "bg": "#062C22",
         "text": "#E3F9F1"
@@ -365,8 +365,8 @@
       }
     },
     "forest": {
-      "name": "Forest",
-      "description": "Deep greens and sage tones - organic botanical aesthetic",
+      "name": "Bosque",
+      "description": "Verdes profundos y salvia, de aire botánico",
       "ui": {
         "bg": "#F0F4F0",
         "text": "#2D4A3E"
@@ -391,8 +391,8 @@
       }
     },
     "japanese_ink": {
-      "name": "Japanese Ink",
-      "description": "Traditional ink wash inspired - minimalist with subtle red accent",
+      "name": "Tinta japonesa",
+      "description": "Aguada de tinta minimalista con un sutil acento rojo",
       "ui": {
         "bg": "#FAF8F5",
         "text": "#2C2C2C"
@@ -418,7 +418,7 @@
     },
     "noir": {
       "name": "Noir",
-      "description": "Pure black background with white/gray roads - modern gallery aesthetic",
+      "description": "Fondo negro puro con calles blancas y grises, estilo galería",
       "ui": {
         "bg": "#000000",
         "text": "#FFFFFF"
@@ -443,8 +443,8 @@
       }
     },
     "ocean": {
-      "name": "Ocean",
-      "description": "Various blues and teals - perfect for coastal cities",
+      "name": "Océano",
+      "description": "Azules y turquesas, ideal para ciudades de costa",
       "ui": {
         "bg": "#F0F8FA",
         "text": "#1A5F7A"
@@ -469,8 +469,8 @@
       }
     },
     "pastel_dream": {
-      "name": "Pastel Dream",
-      "description": "Soft muted pastels with dusty blues and mauves - dreamy artistic aesthetic",
+      "name": "Pastel",
+      "description": "Pasteles suaves con azules empolvados y malva",
       "ui": {
         "bg": "#FAF7F2",
         "text": "#5D5A6D"

@@ -46,13 +46,13 @@ const accordionSections: {
   label: string;
   Icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: "location", label: "Location", Icon: LocationIcon },
-  { id: "theme", label: "Theme", Icon: ThemeIcon },
-  { id: "layout", label: "Layout", Icon: LayoutIcon },
-  { id: "layers", label: "Layers", Icon: LayersIcon },
-  { id: "markers", label: "Markers", Icon: MarkersIcon },
-  { id: "routes", label: "Routes", Icon: RouteIcon },
-  { id: "style", label: "Style", Icon: StyleIcon },
+  { id: "location", label: "Ubicación", Icon: LocationIcon },
+  { id: "theme", label: "Estilo", Icon: ThemeIcon },
+  { id: "layout", label: "Tamaño", Icon: LayoutIcon },
+  { id: "layers", label: "Capas", Icon: LayersIcon },
+  { id: "markers", label: "Marcadores", Icon: MarkersIcon },
+  { id: "routes", label: "Rutas", Icon: RouteIcon },
+  { id: "style", label: "Texto", Icon: StyleIcon },
 ];
 
 export default function SettingsPanel({

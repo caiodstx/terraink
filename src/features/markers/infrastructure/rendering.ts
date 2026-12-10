@@ -13,7 +13,7 @@ function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("Could not load marker icon."));
+    image.onerror = () => reject(new Error("No se pudo cargar el icono del marcador."));
     image.src = src;
   });
 }

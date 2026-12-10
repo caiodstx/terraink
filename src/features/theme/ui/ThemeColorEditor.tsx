@@ -26,7 +26,7 @@ export default function ThemeColorEditor({
 }: ThemeColorEditorProps) {
   return (
     <section className="panel-block color-editor-screen">
-      <h2>Color Editor</h2>
+      <h2>Editor de color</h2>
 
       <div className="color-editor-header">
         <p className="theme-active-label">Editing: {activeColorLabel}</p>
@@ -37,14 +37,14 @@ export default function ThemeColorEditor({
             onClick={onResetAllColors}
             disabled={!hasCustomColors}
           >
-            Reset All Colors
+            Restablecer colores
           </button>
           <button
             type="button"
             className="theme-edit-done-btn"
             onClick={onDone}
           >
-            Done
+            Listo
           </button>
         </div>
       </div>

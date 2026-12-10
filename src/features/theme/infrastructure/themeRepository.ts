@@ -17,8 +17,8 @@ const colorReferencePattern = /^\$([a-zA-Z0-9_.]+)$/;
 type ThemeObject = Record<string, unknown>;
 
 const fallbackTheme: ResolvedTheme = {
-  name: "Terracotta",
-  description: "Mediterranean warmth - burnt orange and clay tones on cream",
+  name: "Terracota",
+  description: "Calidez mediterránea: naranja tostado y arcilla sobre crema",
   ui: {
     bg: "#F5EDE4",
     text: "#8B4513",

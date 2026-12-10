@@ -7,8 +7,8 @@ const fallbackSymbol =
 
 const fallbackLayout: Layout = {
   id: "print_poster_20x30",
-  name: "Poster 20 x 30 cm",
-  description: "Classic portrait poster size (2:3 ratio).",
+  name: "Póster 20 × 30 cm",
+  description: "Póster vertical clásico (proporción 2:3).",
   width: 20,
   height: 30,
   unit: "cm",
@@ -76,7 +76,7 @@ function normalizeLayout(
 
   return {
     id: String(layout?.id ?? `${category.id}_${fallbackIdSuffix}`),
-    name: String(layout?.name ?? "Unnamed Layout"),
+    name: String(layout?.name ?? "Tamaño sin nombre"),
     description: String(layout?.description ?? "").trim(),
     width,
     height,
@@ -157,8 +157,8 @@ export function createCustomLayoutOption(
 
   return {
     id: "custom",
-    name: "Custom Layout",
-    description: "Manual width and height values.",
+    name: "Tamaño personalizado",
+    description: "Ancho y alto a mano.",
     width: normalizedWidthCm,
     height: normalizedHeightCm,
     unit: "cm",
@@ -166,6 +166,6 @@ export function createCustomLayoutOption(
     heightCm: normalizedHeightCm,
     symbol,
     categoryId: "custom",
-    categoryName: "Custom",
+    categoryName: "Personalizado",
   };
 }

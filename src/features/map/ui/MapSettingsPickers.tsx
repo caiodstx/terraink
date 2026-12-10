@@ -21,7 +21,7 @@ export default function MapSettingsPickers({
     <>
       <PickerModal
         open={activePicker === "layout"}
-        title="Choose Layout"
+        title="Elige el tamaño"
         titleId="layout-picker-title"
         onClose={onClosePicker}
       >

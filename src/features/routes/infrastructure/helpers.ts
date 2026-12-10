@@ -40,7 +40,7 @@ export function createDefaultRouteSettings(): RouteDefaults {
 
 export function getGpxUploadLabel(filename: string): string {
   const baseName = filename.replace(/\.[^.]+$/, "").trim();
-  return baseName || "Route";
+  return baseName || "Ruta";
 }
 
 export function createRouteEndpointMarker(input: {
@@ -205,7 +205,7 @@ export function readFileAsText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result ?? ""));
-    reader.onerror = () => reject(new Error("Could not read GPX file."));
+    reader.onerror = () => reject(new Error("No se pudo leer el archivo GPX."));
     reader.readAsText(file);
   });
 }

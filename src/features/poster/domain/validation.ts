@@ -39,13 +39,13 @@ export function validatePosterInput(
 
   if (!locationText && (latText || lonText) && !hasManualCoordinates) {
     throw new Error(
-      "When location is empty, both latitude and longitude are required.",
+      "Si no indicas una ubicación, hacen falta la latitud y la longitud.",
     );
   }
 
   if (!locationText && !hasManualCoordinates) {
     throw new Error(
-      "Location is required unless both latitude and longitude are provided.",
+      "Indica una ubicación o unas coordenadas.",
     );
   }
 

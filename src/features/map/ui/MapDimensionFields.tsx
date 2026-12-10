@@ -159,7 +159,7 @@ export default function MapDimensionFields({
               value={form.distance}
               onChange={onChange}
               onBlur={onNumericFieldBlur}
-              aria-label="Distance in meters"
+              aria-label="Distancia en metros"
             />
           </span>
           <input
@@ -175,7 +175,7 @@ export default function MapDimensionFields({
                 sliderValueToDistance(Number(event.target.value)),
               )
             }
-            aria-label="Distance in meters"
+            aria-label="Distancia en metros"
           />
           <span className="distance-slider-meta">
             {sliderMetaMarks.map((mark, index) => {

@@ -42,9 +42,9 @@ export default function LocationSection({
 
   return (
     <section className="panel-block">
-      <h2>Location</h2>
+      <h2>Ubicación</h2>
       <label>
-        Location
+        Ubicación
         <div className="location-autocomplete">
           <div className="location-search-row">
             <div className="location-input-wrap">
@@ -63,7 +63,7 @@ export default function LocationSection({
                 <button
                   type="button"
                   className="location-clear-btn"
-                  aria-label="Clear location"
+                  aria-label="Borrar ubicación"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={onClearLocation}
                 >
@@ -77,8 +77,8 @@ export default function LocationSection({
               onMouseDown={(event) => event.preventDefault()}
               onClick={onUseCurrentLocation}
               disabled={isLocatingUser}
-              aria-label="Use current location"
-              title="Use current location"
+              aria-label="Usar mi ubicación actual"
+              title="Usar mi ubicación actual"
             >
               <MyLocationIcon />
             </button>

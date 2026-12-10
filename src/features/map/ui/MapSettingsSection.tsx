@@ -155,8 +155,8 @@ export default function MapSettingsSection({
   }, [form.height, form.layout, form.width, layoutOptions]);
   const selectedLayoutDescription =
     selectedLayoutOption.id === "custom"
-      ? "Your custom layout."
-      : selectedLayoutOption.description?.trim() || "No description available.";
+      ? "Tu tamaño personalizado."
+      : selectedLayoutOption.description?.trim() || "Sin descripción.";
 
   function clearColorPickerState() {
     setActiveColorKey(null);
@@ -303,12 +303,12 @@ export default function MapSettingsSection({
   return (
     <section className="panel-block">
       <div className="map-settings-theme-part">
-        <h2>Theme</h2>
+        <h2>Estilo</h2>
 
         {isThemeEditing ? (
           activeColorKey ? (
             <section className="panel-block color-editor-screen">
-              <h2>Color Editor</h2>
+              <h2>Editor de color</h2>
               <div className="color-editor-header">
                 <p className="theme-active-label">Editing: {activeColorLabel}</p>
                 <div className="theme-edit-actions">
@@ -317,7 +317,7 @@ export default function MapSettingsSection({
                     className="theme-edit-done-btn"
                     onClick={clearColorPickerState}
                   >
-                    Done
+                    Listo
                   </button>
                 </div>
               </div>
@@ -354,7 +354,7 @@ export default function MapSettingsSection({
       </div>
 
       <div className="map-settings-layout-part">
-        <h2>Layout</h2>
+        <h2>Tamaño</h2>
         <div className="layout-summary-head">
           <div className="layout-summary-copy">
             <p className="layout-summary-label">

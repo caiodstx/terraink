@@ -24,7 +24,7 @@ export function createFallbackThemeOption(
 ): ThemeOption {
   return {
     id: themeId,
-    name: String(selectedTheme?.name ?? themeId ?? "Theme"),
+    name: String(selectedTheme?.name ?? themeId ?? "Estilo"),
     description: String(selectedTheme?.description ?? ""),
     palette: selectedTheme ? getThemePalette(selectedTheme) : [],
   };

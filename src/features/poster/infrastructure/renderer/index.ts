@@ -47,7 +47,7 @@ export async function compositeExport(
   canvas.height = height;
 
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas rendering is not available.");
+  if (!ctx) throw new Error("Este navegador no puede dibujar el póster.");
 
   // 1. Draw map snapshot
   ctx.drawImage(mapCanvas, 0, 0);

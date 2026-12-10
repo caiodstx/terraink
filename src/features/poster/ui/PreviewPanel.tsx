@@ -42,9 +42,9 @@ import {
   getLayoutOption,
 } from "@/features/layout/infrastructure/layoutRepository";
 
-const LOCKED_HINT = "Map is locked to prevent unintended movement.";
-const UNLOCK_HINT = `${LOCKED_HINT}\nClick to unlock map editing.`;
-const RECENTER_HINT = "Recenter map to the current location";
+const LOCKED_HINT = "El mapa está bloqueado para que no se mueva sin querer.";
+const UNLOCK_HINT = `${LOCKED_HINT}\nPulsa para desbloquearlo y moverlo.`;
+const RECENTER_HINT = "Volver a centrar el mapa en la ubicación";
 const COUNTRY_VIEW_ZOOM_LEVEL = 10;
 const CONTINENT_VIEW_ZOOM_LEVEL = 6;
 const DEFAULT_LOCATION_LABEL = "Madrid, Comunidad de Madrid, España";
@@ -177,7 +177,7 @@ export default function PreviewPanel() {
     DEFAULT_LOCATION_LABEL;
   const infoLayoutLabel = layoutOption.name;
   const markerCount = state.markers.length;
-  const markersLabel = `${markerCount} marker${markerCount === 1 ? "" : "s"}`;
+  const markersLabel = `${markerCount} marcador${markerCount === 1 ? "" : "es"}`;
   const coordinatesLabel = `${formLat.toFixed(4)}, ${formLon.toFixed(4)}`;
   const isCityCountryView = mapZoom >= COUNTRY_VIEW_ZOOM_LEVEL;
   const isCountryContinentView =
@@ -453,7 +453,7 @@ export default function PreviewPanel() {
             showOverlay={form.showMarkers}
           />
 
-          <div className="map-controls" aria-label="Map controls">
+          <div className="map-controls" aria-label="Controles del mapa">
             {!isEditing ? (
               <>
                 <div className="map-control-group">
@@ -487,15 +487,15 @@ export default function PreviewPanel() {
                       onClick={handleToggleRotation}
                       title={
                         isRotationEnabled
-                          ? "Disable rotation"
-                          : "Enable rotation"
+                          ? "Desactivar rotación"
+                          : "Activar rotación"
                       }
                     >
                       <RotateIcon />
                       <span>
                         {isRotationEnabled
-                          ? "Disable Rotation"
-                          : "Enable Rotation"}
+                          ? "Desactivar rotación"
+                          : "Activar rotación"}
                       </span>
                     </button>
                   ) : null}
@@ -508,15 +508,15 @@ export default function PreviewPanel() {
                       onClick={handleToggleRotation}
                       title={
                         isRotationEnabled
-                          ? "Disable rotation"
-                          : "Enable rotation"
+                          ? "Desactivar rotación"
+                          : "Activar rotación"
                       }
                     >
                       <RotateIcon />
                       <span>
                         {isRotationEnabled
-                          ? "Disable Rotation"
-                          : "Enable Rotation"}
+                          ? "Desactivar rotación"
+                          : "Activar rotación"}
                       </span>
                     </button>
                   </div>
@@ -527,7 +527,7 @@ export default function PreviewPanel() {
                       type="button"
                       className="map-control-btn"
                       onClick={handleZoomOut}
-                      title="Zoom out"
+                      title="Alejar"
                     >
                       <MinusIcon />
                     </button>
@@ -539,13 +539,13 @@ export default function PreviewPanel() {
                       step={0.1}
                       value={mapZoom}
                       onChange={handleZoomSliderChange}
-                      aria-label="Zoom level"
+                      aria-label="Nivel de zoom"
                     />
                     <button
                       type="button"
                       className="map-control-btn"
                       onClick={handleZoomIn}
-                      title="Zoom in"
+                      title="Acercar"
                     >
                       <PlusIcon />
                     </button>
@@ -557,7 +557,7 @@ export default function PreviewPanel() {
                       type="button"
                       className="map-control-btn"
                       onClick={() => handleRotateBy(-15)}
-                      title="Rotate left 15 degrees"
+                      title="Girar 15 grados a la izquierda"
                     >
                       <RotateLeftIcon />
                     </button>
@@ -569,13 +569,13 @@ export default function PreviewPanel() {
                       step={15}
                       value={Math.round(mapBearing / 15) * 15}
                       onChange={handleRotationSliderChange}
-                      aria-label="Rotation angle"
+                      aria-label="Ángulo de rotación"
                     />
                     <button
                       type="button"
                       className="map-control-btn"
                       onClick={() => handleRotateBy(15)}
-                      title="Rotate right 15 degrees"
+                      title="Girar 15 grados a la derecha"
                     >
                       <RotateRightIcon />
                     </button>

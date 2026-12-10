@@ -1,6 +1,7 @@
 ﻿import {
   CONTACT_EMAIL,
   LEGAL_NOTICE_URL,
+  SOURCE_CODE_URL,
   PRIVACY_URL,
   TERMS_URL,
   WITHDRAWAL_URL,
@@ -75,7 +76,10 @@ export default function FooterNote() {
 
       <div className="desktop-footer-middle">
         <p className="made-note">
-          © 2026 Mapagrama
+          © 2026 Mapagrama ·{" "}
+          <a className="source-link" href={SOURCE_CODE_URL} target="_blank" rel="noreferrer">
+            Código fuente
+          </a>
         </p>
       </div>
 

@@ -30,7 +30,7 @@ natural.
   (`mapagrama-api/nginx/locations.conf`) publica solo
   `https://mapagrama.com/u/script.js` y `/u/api/send` hacia
   `mapagrama-umami:3000`. El panel no se publica: se abre en la red local o
-  por Tailscale en `http://192.168.1.10:7300`. Como el tracker sale del
+  por Tailscale en el puerto `7300` del NAS (`http://<IP-del-NAS>:7300`). Como el tracker sale del
   propio dominio, los bloqueadores lo filtran menos.
 - La contraseña de `admin` ya no es la de por defecto: está en `admin.txt`
   del stack (permisos 600). Pásala a tu gestor de contraseñas.

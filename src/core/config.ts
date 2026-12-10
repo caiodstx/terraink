@@ -57,6 +57,10 @@ export const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL ?? "";
 export const TERMS_URL = import.meta.env.VITE_TERMS_URL ?? "";
 export const WITHDRAWAL_URL = import.meta.env.VITE_WITHDRAWAL_URL ?? "";
 
+/* AGPL-3.0: the site must link to the source code it is running. */
+export const SOURCE_CODE_URL =
+  import.meta.env.VITE_SOURCE_CODE_URL ?? "https://github.com/caiodstx/terraink";
+
 export const APP_CREDIT_URL =
   import.meta.env.VITE_APP_CREDIT_URL ?? "mapagrama.com";
 export const APP_VERSION = String(

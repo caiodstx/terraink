@@ -4,6 +4,7 @@ import {
   PRIVACY_URL,
   TERMS_URL,
   WITHDRAWAL_URL,
+  SOURCE_CODE_URL,
 } from "@/core/config";
 import { openLegalDoc } from "@/features/legal/application/legalDoc";
 
@@ -99,6 +100,10 @@ export default function LandingFooter() {
             {" · "}
             <a className="lp-link lp-link--muted" href="https://maplibre.org/" target="_blank" rel="noreferrer">
               MapLibre
+            </a>
+            {" · "}
+            <a className="lp-link lp-link--muted" href={SOURCE_CODE_URL} target="_blank" rel="noreferrer">
+              Código fuente (AGPL)
             </a>
           </p>
         </div>

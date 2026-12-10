@@ -371,7 +371,7 @@ function pageHtml(city) {
       </nav>
 
       <footer class="seo-footer">
-        <p>© Mapagrama · <a href="/">mapagrama.com</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -520,7 +520,7 @@ function giftPageHtml(gift) {
       </nav>
 
       <footer class="seo-footer">
-        <p>© Mapagrama · <a href="/">mapagrama.com</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -658,7 +658,7 @@ function stylePageHtml(style) {
       </nav>
 
       <footer class="seo-footer">
-        <p>© Mapagrama · <a href="/">mapagrama.com</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -790,7 +790,7 @@ function shippingReturnsPageHtml() {
           y
           <a href="https://designs.mapagrama.com/legal/withdrawal.md">Política de Desistimiento</a>.
         </p>
-        <p>© Mapagrama · <a href="/">mapagrama.com</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>

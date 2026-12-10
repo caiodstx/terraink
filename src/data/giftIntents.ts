@@ -49,4 +49,37 @@ export const GIFT_INTENTS: GiftIntent[] = [
     mockupSlug: "gijon",
     teaser: "Para dar la bienvenida a su nueva casa.",
   },
+  {
+    slug: "regalo-navidad",
+    title: "Un regalo de Navidad con historia",
+    metaTitle: "Regalo de Navidad original: póster de mapa personalizado | Mapagrama",
+    description:
+      "Un póster con el mapa de la ciudad que más significa para quien lo recibe: un regalo de Navidad personal que diseñas en unos minutos. Envío a España incluido.",
+    pitch:
+      "La ciudad donde creció, la de su primer piso o el pueblo de los veranos. Diseñas el mapa en unos minutos, eliges tamaño y marco, y lo imprimimos bajo pedido. Pídelo con margen: la fecha estimada de entrega te llega por correo en cuanto sale de imprenta.",
+    mockupSlug: "madrid",
+    teaser: "La ciudad que más le importa, en su pared.",
+  },
+  {
+    slug: "regalo-boda",
+    title: "Un regalo de boda que acaba colgado en casa",
+    metaTitle: "Regalo de boda original: póster de mapa personalizado | Mapagrama",
+    description:
+      "El mapa del lugar donde se casan, con sus nombres y la fecha: un regalo de boda personal que los novios van a colgar en casa. Envío a España incluido.",
+    pitch:
+      "La iglesia, el juzgado o la finca donde se dan el sí, marcada en el mapa, con sus nombres y la fecha en el texto del póster. Un regalo que no va a estar repetido y que acaba en la pared de su casa, no en un armario.",
+    mockupSlug: "barcelona",
+    teaser: "El lugar del sí, con sus nombres y la fecha.",
+  },
+  {
+    slug: "regalo-nacimiento",
+    title: "Un regalo para dar la bienvenida a un bebé",
+    metaTitle: "Regalo de nacimiento original: póster de mapa personalizado | Mapagrama",
+    description:
+      "El mapa de la ciudad donde ha nacido, con su nombre y la fecha: un regalo de nacimiento personal para su habitación. Envío a España incluido.",
+    pitch:
+      "La ciudad donde ha nacido, con su nombre y la fecha de nacimiento en el texto del póster. Un recuerdo para su habitación que, con los años, le contará de dónde viene.",
+    mockupSlug: "gijon",
+    teaser: "Su ciudad de nacimiento, con su nombre y la fecha.",
+  },
 ];

@@ -113,35 +113,68 @@
     />
 
     <!-- JSON-LD Structured Data -->
+    <!-- Structured data: who sells (Organization), the site (WebSite) and
+         what is sold (Product with the real 29–89 € price range, free
+         shipping to Spain and the personalised-product return policy).
+         Replaces a WebApplication block that described the editor as a
+         free design app — it is a shop. No aggregateRating on purpose:
+         add one only with real, collected reviews. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Mapagrama",
-        "alternateName": [
-          "Mapagrama — Creador de pósters de mapas personalizados"
-        ],
-        "url": "https://mapagrama.com",
-        "description": "Diseña tu propio póster de mapa de cualquier ciudad — elige colores, calles y texto, e imprímelo y envíalo a casa listo para enmarcar.",
-        "applicationCategory": "DesignApplication",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires a modern web browser",
-        "screenshot": "https://mapagrama.com/assets/banner.jpg",
-        "featureList": [
-          "Creador de pósters de mapa personalizados para cualquier ciudad",
-          "Exportación en alta resolución lista para imprenta",
-          "Datos de OpenStreetMap",
-          "Docenas de temas de mapa seleccionados",
-          "Paletas de color personalizadas",
-          "Control tipográfico con Google Fonts",
-          "Producción e impresión bajo demanda"
-        ],
-        "keywords": "póster de mapa personalizado, mapa de ciudad para imprimir, regalo mapa personalizado, cuadro de mapa",
-        "creator": {
-          "@type": "Organization",
-          "name": "Mapagrama",
-          "url": "https://mapagrama.com"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://mapagrama.com/#organization",
+            "name": "Mapagrama",
+            "url": "https://mapagrama.com",
+            "logo": "https://mapagrama.com/assets/logo.svg",
+            "email": "contacto@mapagrama.com",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "contacto@mapagrama.com",
+              "availableLanguage": ["es"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://mapagrama.com/#website",
+            "name": "Mapagrama",
+            "url": "https://mapagrama.com",
+            "inLanguage": "es-ES",
+            "publisher": { "@id": "https://mapagrama.com/#organization" }
+          },
+          {
+            "@type": "Product",
+            "@id": "https://mapagrama.com/#product",
+            "name": "Póster de mapa personalizado",
+            "description": "Póster con el mapa de la ciudad o la dirección que elijas, con tus colores y tu texto. Impreso bajo pedido en papel mate de 200 g/m², en 30×40 o 50×70 cm, como lámina o enmarcado.",
+            "image": "https://mapagrama.com/assets/banner.jpg",
+            "url": "https://mapagrama.com/crear",
+            "brand": { "@id": "https://mapagrama.com/#organization" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "EUR",
+              "lowPrice": "29.00",
+              "highPrice": "89.00",
+              "offerCount": 8,
+              "availability": "https://schema.org/InStock",
+              "seller": { "@id": "https://mapagrama.com/#organization" },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "EUR" },
+                "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "ES" }
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "ES",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "merchantReturnLink": "https://mapagrama.com/envios-y-devoluciones/"
+              }
+            }
+          }
+        ]
       }
     </script>
     <!-- Analytics: Cloudflare Web Analytics + Zaraz (funnel events), both

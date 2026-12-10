@@ -23,11 +23,14 @@ export const TEXT_EDGE_MARGIN_RATIO = 0.02;
 
 /** Fixed low-contrast opacity for the OSM attribution — legible up close,
  *  but visually part of the design rather than a standalone banner.
- *  Deliberately below the dedication/coordinates lines' 0.75 (feedback
- *  2026-07-24: attribution was reading more prominent than the actual
- *  personal content above it) — still well within ODbL's "legible up
- *  close" requirement, just not the most prominent line in the block. */
-export const ATTRIBUTION_OPACITY = 0.48;
+ *  History: 0.48 (2026-07-24, was reading more prominent than the
+ *  personal content above it) → 0.30 (2026-12, still too visible on the
+ *  founder's own test print). At 0.30 and ~8pt on paper it reads as a
+ *  quiet colophon line: invisible from across the room, perfectly
+ *  legible at arm's length — which is what ODbL asks for ("reasonably
+ *  calculated to make any person aware"), so it must NOT go lower than
+ *  this or be removed. */
+export const ATTRIBUTION_OPACITY = 0.3;
 
 /** City text scales down when labels get long. */
 export const CITY_TEXT_SHRINK_THRESHOLD = 10;
@@ -37,7 +40,9 @@ export const CITY_FONT_MIN_PX = 110;
 export const COUNTRY_FONT_BASE_PX = 92;
 export const COORDS_FONT_BASE_PX = 58;
 export const DEDICATION_FONT_BASE_PX = 46;
-export const ATTRIBUTION_FONT_BASE_PX = 42;
+/** 34px on the 3600px reference ≈ 2.9 mm (≈ 8 pt) at print size on a
+ *  30×40 — small, but well above the ~6 pt legibility floor. Was 42. */
+export const ATTRIBUTION_FONT_BASE_PX = 34;
 
 export function isLatinScript(text: string | undefined | null): boolean {
   if (!text) {

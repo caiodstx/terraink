@@ -15,6 +15,10 @@ import type { FrameColor, PosterKind } from "../domain/types";
 
 const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "gold"];
 const SECOND_CITY_DISCOUNT = 0.2;
+// Fallback if the API doesn't send it yet (mapagrama-api/src/catalog.ts).
+const DEFAULT_DIGITAL_ADDON_CENTS = 500;
+const PURCHASE_DPI = 300;
+const CM_PER_INCH = 2.54;
 
 // Only what can actually be bought. The disabled "70×100 · Próximamente"
 // card and the canvas waitlist were removed: at the moment of paying,
@@ -55,6 +59,10 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   const [kind, setKind] = useState<PosterKind>("framed");
   const [frameColor, setFrameColor] = useState<FrameColor>("natural-wood");
   const [viewMode, setViewMode] = useState<PreviewViewMode>("front");
+  // "+ archivo digital" on a print, and the express consent that any
+  // digital delivery needs (art. 103.m LGDCU, checked again by the API).
+  const [digitalAddon, setDigitalAddon] = useState(false);
+  const [digitalConsent, setDigitalConsent] = useState(false);
 
   const [secondCityEnabled, setSecondCityEnabled] = useState(false);
   const [secondCityQuery, setSecondCityQuery] = useState("");
@@ -65,7 +73,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
     secondCityFocused && !secondCity,
   );
 
-  const { variants, isLoading, error: catalogError } = useCatalog(open);
+  const { variants, digitalAddonCents, isLoading, error: catalogError } = useCatalog(open);
   const { purchase, isProcessing, error: purchaseError } = useCheckout();
   const thumbnailUrl = useDesignThumbnail(open);
 
@@ -94,16 +102,55 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   const secondCityPriceCents = selectedVariant
     ? Math.round(selectedVariant.priceCents * (1 - SECOND_CITY_DISCOUNT))
     : null;
-  const hasSecondCity = secondCityEnabled && Boolean(secondCity);
+  const isDigital = kind === "digital";
+  const addonCents = digitalAddonCents ?? DEFAULT_DIGITAL_ADDON_CENTS;
+  const hasSecondCity = !isDigital && secondCityEnabled && Boolean(secondCity);
+  const hasAddon = !isDigital && digitalAddon;
   const totalPriceCents =
-    (selectedVariant?.priceCents ?? 0) + (hasSecondCity ? secondCityPriceCents ?? 0 : 0);
+    (selectedVariant?.priceCents ?? 0) +
+    (hasSecondCity ? secondCityPriceCents ?? 0 : 0) +
+    (hasAddon ? addonCents : 0);
 
   const priceForCents = (variantId: string | null): number | null =>
     variants.find((v) => v.id === variantId)?.priceCents ?? null;
   const formatCents = (cents: number | null) =>
     cents === null ? null : priceFormatter.format(cents / 100);
 
-  const canBuy = Boolean(selectedVariant) && !isProcessing && (!secondCityEnabled || Boolean(secondCity));
+  // Only offered once the API actually sells it (older APIs: no digital-*).
+  const digitalPrice = formatCents(priceForCents(resolveVariantId(state.form.layout, "digital", null)));
+  const offersAddon = digitalPrice !== null;
+  const needsConsent = isDigital || hasAddon;
+
+  // Same file the print shop gets: the poster size at 300 ppp.
+  const pixelSize = (cm: string) => Math.round(((Number(cm) || 0) / CM_PER_INCH) * PURCHASE_DPI);
+  const digitalPixels = `${pixelSize(state.form.width)} × ${pixelSize(state.form.height)} px`;
+
+  const canBuy =
+    Boolean(selectedVariant) &&
+    !isProcessing &&
+    (isDigital || !secondCityEnabled || Boolean(secondCity)) &&
+    (!needsConsent || digitalConsent);
+
+  function selectKind(next: PosterKind) {
+    if (next === kind) return;
+    // The consent text is different for the file alone and the add-on.
+    if ((next === "digital") !== isDigital) setDigitalConsent(false);
+    if (next === "digital") {
+      setSecondCityEnabled(false);
+      setSecondCity(null);
+      setSecondCityQuery("");
+      setDigitalAddon(false);
+      trackEvent("digital_option_selected", { layout: state.form.layout });
+    }
+    setKind(next);
+  }
+
+  function handleToggleAddon() {
+    const next = !digitalAddon;
+    setDigitalAddon(next);
+    if (!next) setDigitalConsent(false);
+    if (next) trackEvent("digital_addon_selected", { layout: state.form.layout });
+  }
 
   function handleSelectSecondCity(result: SearchResult) {
     setSecondCity(result);
@@ -127,7 +174,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
       <div className="buy-modal-summary-row">
         <div className="buy-modal-summary-label">
           <strong>Total</strong>
-          <span>IVA y envío incluidos</span>
+          <span>{isDigital ? "IVA incluido · sin envío" : "IVA y envío incluidos"}</span>
         </div>
         <span className="buy-modal-summary-price">
           {selectedVariant ? priceFormatter.format(totalPriceCents / 100) : "—"}
@@ -149,6 +196,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                   country: secondCity.country,
                 }
               : null,
+            { digitalAddon: hasAddon, digitalConsent: needsConsent && digitalConsent },
           )
         }
       >
@@ -158,7 +206,11 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
             ? `Finalizar compra · ${priceFormatter.format(totalPriceCents / 100)} →`
             : "Finalizar compra"}
       </button>
-      <p className="buy-modal-trust">Pago seguro con Stripe · Reimpresión gratis si llega dañado</p>
+      <p className="buy-modal-trust">
+        {isDigital
+          ? "Pago seguro con Stripe · Descarga al momento, sin marca de agua"
+          : "Pago seguro con Stripe · Reimpresión gratis si llega dañado"}
+      </p>
     </div>
   );
 
@@ -193,7 +245,9 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
           </div>
 
           <p className="buy-modal-print-info">
-            Impresión de alta calidad en papel mate premium de 200g/m².
+            {isDigital
+              ? `Archivo PNG de ${digitalPixels} (300 ppp), sin marca de agua. Para imprimirlo en casa, en una copistería o donde prefieras.`
+              : "Impresión de alta calidad en papel mate premium de 200g/m²."}
           </p>
         </div>
 
@@ -233,7 +287,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               <button
                 type="button"
                 className={`buy-modal-presentation-card${kind === "poster" ? " is-selected" : ""}`}
-                onClick={() => setKind("poster")}
+                onClick={() => selectKind("poster")}
                 aria-pressed={kind === "poster"}
               >
                 <strong>Solo lámina</strong>
@@ -247,7 +301,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               <button
                 type="button"
                 className={`buy-modal-presentation-card${kind === "framed" ? " is-selected" : ""}`}
-                onClick={() => setKind("framed")}
+                onClick={() => selectKind("framed")}
                 aria-pressed={kind === "framed"}
               >
                 <strong>
@@ -261,6 +315,22 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                 ) : null}
               </button>
             </div>
+            {/* Secondary on purpose: a slim row under the two printed
+                options, not a third card competing with them. */}
+            {digitalPrice ? (
+              <button
+                type="button"
+                className={`buy-modal-digital-card${isDigital ? " is-selected" : ""}`}
+                onClick={() => selectKind("digital")}
+                aria-pressed={isDigital}
+              >
+                <span className="buy-modal-digital-text">
+                  <strong>¿Prefieres imprimirlo tú? Solo el archivo digital</strong>
+                  <span>PNG a 300 ppp, sin marca de agua · descarga al momento</span>
+                </span>
+                <span className="buy-modal-card-price">{digitalPrice}</span>
+              </button>
+            ) : null}
           </section>
 
           {kind === "framed" ? (
@@ -282,26 +352,62 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
             </section>
           ) : null}
 
-          <label className="buy-modal-second-city-toggle">
-            <input
-              type="checkbox"
-              className="buy-modal-checkbox"
-              checked={secondCityEnabled}
-              onChange={handleToggleSecondCity}
-            />
-            <span className="buy-modal-checkbox-box" aria-hidden="true" />
-            <span className="buy-modal-second-city-text">
-              Añadir una segunda ciudad
-              <small>
-                Otro póster igual, con un 20% de descuento
-                {secondCityPriceCents !== null
-                  ? ` · ${priceFormatter.format(secondCityPriceCents / 100)}`
-                  : ""}
-              </small>
-            </span>
-          </label>
+          {!isDigital && offersAddon ? (
+            <label className="buy-modal-second-city-toggle buy-modal-addon-toggle">
+              <input
+                type="checkbox"
+                className="buy-modal-checkbox"
+                checked={digitalAddon}
+                onChange={handleToggleAddon}
+              />
+              <span className="buy-modal-checkbox-box" aria-hidden="true" />
+              <span className="buy-modal-second-city-text">
+                Añadir también el archivo digital · +{priceFormatter.format(addonCents / 100)}
+                <small>PNG a 300 ppp para imprimir más copias. Te llega cuando el póster sale de imprenta.</small>
+              </span>
+            </label>
+          ) : null}
 
-          {secondCityEnabled ? (
+          {needsConsent ? (
+            <label className="buy-modal-second-city-toggle buy-modal-consent">
+              <input
+                type="checkbox"
+                className="buy-modal-checkbox"
+                checked={digitalConsent}
+                onChange={() => setDigitalConsent((value) => !value)}
+              />
+              <span className="buy-modal-checkbox-box" aria-hidden="true" />
+              <span className="buy-modal-consent-text">
+                {isDigital
+                  ? "Quiero descargar el archivo nada más pagar y entiendo que, por eso, pierdo el derecho de desistimiento de 14 días."
+                  : "Quiero recibir el archivo digital al salir de imprenta y entiendo que, una vez enviado, pierdo el derecho de desistimiento sobre él."}
+              </span>
+            </label>
+          ) : null}
+
+          {!isDigital ? (
+            <label className="buy-modal-second-city-toggle">
+              <input
+                type="checkbox"
+                className="buy-modal-checkbox"
+                checked={secondCityEnabled}
+                onChange={handleToggleSecondCity}
+              />
+              <span className="buy-modal-checkbox-box" aria-hidden="true" />
+              <span className="buy-modal-second-city-text">
+                Añadir una segunda ciudad
+                <small>
+                  Otro póster igual, con un 20% de descuento
+                  {secondCityPriceCents !== null
+                    ? ` · ${priceFormatter.format(secondCityPriceCents / 100)}`
+                    : ""}
+                </small>
+              </span>
+            </label>
+
+          ) : null}
+
+          {!isDigital && secondCityEnabled ? (
             <div className="buy-modal-second-city">
               {secondCity ? (
                 <div className="buy-modal-second-city-chip">

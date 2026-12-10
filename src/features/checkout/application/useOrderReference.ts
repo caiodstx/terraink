@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchOrderReference } from "../infrastructure/checkoutApi";
+import { fetchOrderReference, type OrderReferenceResult } from "../infrastructure/checkoutApi";
 
 const POLL_INTERVAL_MS = 1500;
 const MAX_ATTEMPTS = 6;
@@ -9,6 +9,7 @@ const MAX_ATTEMPTS = 6;
 // instead of failing immediately.
 export function useOrderReference(sessionId: string | null) {
   const [reference, setReference] = useState<string | null>(null);
+  const [order, setOrder] = useState<OrderReferenceResult | null>(null);
   const [isLoading, setIsLoading] = useState(Boolean(sessionId));
 
   useEffect(() => {
@@ -27,7 +28,14 @@ export function useOrderReference(sessionId: string | null) {
           if (cancelled) return;
           if (result.found && result.reference) {
             setReference(result.reference);
-            setIsLoading(false);
+            setOrder(result);
+            // A digital order's link is created in the same webhook run,
+            // but keep polling briefly in case it lands a moment later.
+            if (!result.digital || result.downloadUrl || attempts >= MAX_ATTEMPTS) {
+              setIsLoading(false);
+              return;
+            }
+            setTimeout(poll, POLL_INTERVAL_MS);
             return;
           }
           if (attempts >= MAX_ATTEMPTS) {
@@ -48,5 +56,5 @@ export function useOrderReference(sessionId: string | null) {
     };
   }, [sessionId]);
 
-  return { reference, isLoading };
+  return { reference, order, isLoading };
 }

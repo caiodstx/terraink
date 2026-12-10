@@ -756,6 +756,10 @@ function shippingReturnsPageHtml() {
             <p>Al ser un producto confeccionado según tus especificaciones (ciudad, colores, capas y texto que tú eliges), el derecho de desistimiento de 14 días no aplica, conforme al artículo 103.c del Real Decreto Legislativo 1/2007 (Texto Refundido de la Ley General para la Defensa de los Consumidores y Usuarios). Te lo mostramos de forma expresa antes de completar el pago.</p>
           </div>
           <div class="seo-why-card">
+            <strong>Archivo digital: sin desistimiento una vez entregado</strong>
+            <p>El archivo digital (PNG a 300 ppp) es contenido digital que no se entrega en soporte material. Antes de pagar te pedimos que aceptes de forma expresa recibirlo al momento (o, si lo añades a un póster, cuando el póster sale de imprenta) y que reconozcas que con ello pierdes el derecho de desistimiento, conforme al artículo 103.m del mismo texto. Si el archivo no se abre o tiene un fallo, escríbenos y lo solucionamos. Los enlaces de descarga duran 30 días; si caduca, te mandamos uno nuevo.</p>
+          </div>
+          <div class="seo-why-card">
             <strong>Si llega dañado o con un fallo: lo solucionamos</strong>
             <p>Si tu póster llega dañado en el transporte, con un defecto de producción, o no corresponde a lo que compraste, escríbenos a <a href="mailto:contacto@mapagrama.com">contacto@mapagrama.com</a> con fotos del producto recibido, dentro de los 14 días siguientes a la entrega, y gestionamos la reimpresión o el reembolso que corresponda.</p>
           </div>

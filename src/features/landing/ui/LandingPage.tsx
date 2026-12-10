@@ -52,6 +52,11 @@ const FAQ_ITEMS: FaqItem[] = [
       "Si eliges marco, sí: llega montado y listo para colgar. La lámina sin marco tiene medidas estándar, así que encaja en cualquier marco de 30×40 o 50×70 cm.",
   },
   {
+    question: "¿Puedo comprar solo el archivo para imprimirlo yo?",
+    answer:
+      "Sí. Por 12 € (30×40 cm) o 15 € (50×70 cm) te llevas el PNG a 300 ppp, sin marca de agua, y te llega por correo nada más pagar. Si compras el póster impreso, puedes añadir el archivo por 5 € más: te lo enviamos cuando el póster sale de imprenta.",
+  },
+  {
     question: "¿Y si llega dañado?",
     answer:
       "Escríbenos a contacto@mapagrama.com con una foto y te enviamos otro sin coste. No hace falta que devuelvas el dañado.",
@@ -59,7 +64,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "¿Puedo devolverlo si cambio de opinión?",
     answer:
-      "Al ser un producto personalizado hecho a medida, no aplica el derecho de desistimiento de 14 días (art. 103 LGDCU). Por eso puedes ver la vista previa exacta, gratis, antes de pagar.",
+      "Al ser un producto personalizado hecho a medida, no aplica el derecho de desistimiento de 14 días (art. 103 LGDCU). Tampoco en el archivo digital, que recibes al momento con tu consentimiento. Por eso puedes ver la vista previa exacta, gratis, antes de pagar.",
   },
   {
     question: "¿Cómo se paga?",

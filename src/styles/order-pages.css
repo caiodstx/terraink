@@ -222,3 +222,8 @@ html:has(.order-page) #root {
     transition: none;
   }
 }
+
+/* Digital order (meta 09): the download is the main action of the page. */
+.order-page-download {
+  margin: 4px 0 22px;
+}

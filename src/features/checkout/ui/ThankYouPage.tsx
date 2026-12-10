@@ -27,10 +27,28 @@ const NEXT_STEPS = [
   },
 ];
 
+// Digital-only orders: nothing is printed or shipped.
+const DIGITAL_STEPS = [
+  {
+    title: "Pago confirmado",
+    body: "Te acabamos de mandar el enlace de descarga por correo. Si no lo ves en unos minutos, mira en Promociones o en Spam.",
+  },
+  {
+    title: "Descarga tu archivo",
+    body: "PNG a 300 ppp, sin marca de agua. El enlace funciona 30 días: descárgalo y guárdalo.",
+  },
+  {
+    title: "Imprímelo a tamaño real",
+    body: "En papel mate de 200 g/m² o más, sin “ajustar a página” ni márgenes, para que salga igual que en pantalla.",
+  },
+];
+
 export default function ThankYouPage() {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
-  const { reference, isLoading } = useOrderReference(sessionId);
+  const { reference, order, isLoading } = useOrderReference(sessionId);
+  const isDigital = Boolean(order?.digital);
+  const steps = isDigital ? DIGITAL_STEPS : NEXT_STEPS;
   const contactEmail = String(CONTACT_EMAIL ?? "").trim() || FALLBACK_CONTACT;
 
   return (
@@ -40,7 +58,7 @@ export default function ThankYouPage() {
           Mapagrama
         </a>
         <p className="order-page-kicker">Pedido confirmado</p>
-        <h1>Gracias. Tu mapa ya está en marcha.</h1>
+        <h1>{isDigital ? "Gracias. Tu mapa ya está listo." : "Gracias. Tu mapa ya está en marcha."}</h1>
         {reference ? (
           <p className="order-page-ref">
             Referencia <strong>{reference}</strong>
@@ -49,8 +67,20 @@ export default function ThankYouPage() {
           <p className="order-page-ref">Preparando tu referencia de pedido…</p>
         ) : null}
 
+        {isDigital && order?.downloadUrl ? (
+          <a href={order.downloadUrl} className="order-page-cta order-page-download" download>
+            Descargar mi archivo
+          </a>
+        ) : null}
+
+        {!isDigital && order?.digitalAddon ? (
+          <p className="order-page-ref">
+            El archivo digital te llega en el correo de envío, cuando el póster salga de imprenta.
+          </p>
+        ) : null}
+
         <ol className="order-page-steps">
-          {NEXT_STEPS.map((step, index) => (
+          {steps.map((step, index) => (
             <li key={step.title} className={index === 0 ? "is-done" : undefined}>
               <span className="order-page-step-dot" aria-hidden="true" />
               <div>
@@ -62,7 +92,7 @@ export default function ThankYouPage() {
         </ol>
 
         <div className="order-page-actions">
-          <Link to="/crear" className="order-page-cta">
+          <Link to="/crear" className={isDigital ? "order-page-link" : "order-page-cta"}>
             Diseñar otro póster
           </Link>
           <a href="/envios-y-devoluciones/" className="order-page-link">

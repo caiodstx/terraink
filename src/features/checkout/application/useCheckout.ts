@@ -2,7 +2,13 @@ import { useCallback, useState } from "react";
 import { useExport } from "@/features/export/application/useExport";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { trackEvent } from "@/core/services";
-import { uploadDesign, uploadDesignPreview, uploadDesignThumbnail, createCheckoutSession } from "../infrastructure/checkoutApi";
+import {
+  uploadDesign,
+  uploadDesignPreview,
+  uploadDesignThumbnail,
+  createCheckoutSession,
+  type DigitalOptions,
+} from "../infrastructure/checkoutApi";
 import { toThumbnailJpeg } from "@/features/export/infrastructure/thumbnail";
 import { exportSecondCityPoster, type SecondCityTarget } from "../infrastructure/secondCityExporter";
 import type { CatalogVariant } from "../domain/types";
@@ -15,7 +21,7 @@ export function useCheckout() {
   const [error, setError] = useState<string | null>(null);
 
   const purchase = useCallback(
-    async (variant: CatalogVariant, secondCity?: SecondCityTarget | null) => {
+    async (variant: CatalogVariant, secondCity?: SecondCityTarget | null, digital: DigitalOptions = {}) => {
       setIsProcessing(true);
       setError(null);
       // So /pedido/cancelado can bring them back to this exact design.
@@ -70,9 +76,16 @@ export function useCheckout() {
           });
         }
 
+        if (variant.kind === "digital") {
+          trackEvent("digital_purchase_started", { variant_id: variant.id, price_cents: variant.priceCents });
+        } else if (digital.digitalAddon) {
+          trackEvent("digital_addon_purchase_started", { variant_id: variant.id });
+        }
+
         const { url } = await createCheckoutSession(
           { designId, format, variantId: variant.id },
           secondItem,
+          digital,
         );
         window.location.href = url;
       } catch (err) {

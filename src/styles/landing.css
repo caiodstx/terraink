@@ -694,6 +694,21 @@ html:has(.landing-page) #root {
   font-size: 13px;
 }
 
+/* Digital file: one quiet line under the printed prices, set apart by a
+   hairline so it reads as an aside, not as a third price list. */
+.lp-note--digital {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--lp-hair, rgba(35, 30, 26, 0.12));
+}
+
+.lp-note--digital a {
+  color: var(--lp-ink, #231e1a);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 /* ── Styles grid ─────────────────────────────────────────────────── */
 
 .lp-styles-grid {

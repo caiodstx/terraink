@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useExport } from "@/features/export/application/useExport";
 import { DownloadIcon, LoaderIcon } from "@/shared/ui/Icons";
 
@@ -8,33 +7,9 @@ interface ExportFabProps {
 
 export default function ExportFab({ isMobile }: ExportFabProps) {
   const { isExporting, exportPreview } = useExport();
-  const [isTriggerVisible, setIsTriggerVisible] = useState(true);
-
-  useEffect(() => {
-    if (!isMobile) return;
-
-    const FOOTER_OVERLAP_THRESHOLD_PX = 140;
-
-    const updateVisibility = () => {
-      const doc = document.documentElement;
-      const scrolledToBottom =
-        window.scrollY + window.innerHeight >=
-        doc.scrollHeight - FOOTER_OVERLAP_THRESHOLD_PX;
-      setIsTriggerVisible(!scrolledToBottom);
-    };
-
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility);
-    return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
-    };
-  }, [isMobile]);
-
-  const triggerClass = isMobile
-    ? `mobile-export-fab-trigger${isTriggerVisible ? "" : " is-hidden"}`
-    : "export-fab-trigger-desktop";
+  // On mobile it sits in the fixed action band next to "Comprar póster"
+  // (editor-light.css), so it no longer hides itself near the footer.
+  const triggerClass = isMobile ? "mobile-export-fab-trigger" : "export-fab-trigger-desktop";
 
   return (
     <button
@@ -48,8 +23,6 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
       title="Vista previa gratuita (baja resolución, con marca de agua)"
       onClick={() => void exportPreview()}
       disabled={isExporting}
-      tabIndex={isMobile && !isTriggerVisible ? -1 : 0}
-      aria-hidden={isMobile && !isTriggerVisible}
     >
       {isExporting ? (
         <LoaderIcon className="is-spinning" />

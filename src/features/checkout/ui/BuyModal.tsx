@@ -85,17 +85,8 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
     [variants, variantId],
   );
 
-  // Upsell nudge: only relevant while "Solo póster" is selected — once
-  // they're already looking at "Enmarcado" there's nothing left to upsell.
-  const framedUpgradeVariantId = resolveVariantId(state.form.layout, "framed", "natural-wood");
-  const framedUpgradeVariant = useMemo(
-    () => variants.find((v) => v.id === framedUpgradeVariantId) ?? null,
-    [variants, framedUpgradeVariantId],
-  );
-  const framedUpgradeDeltaCents =
-    kind === "poster" && selectedVariant && framedUpgradeVariant
-      ? framedUpgradeVariant.priceCents - selectedVariant.priceCents
-      : null;
+  // The three frames cost the same, so "Enmarcado" shows one price.
+  const framedVariantId = resolveVariantId(state.form.layout, "framed", "natural-wood");
 
   // Second poster always mirrors the primary's size/frame choice — same
   // variant, just at -20% (server recomputes this exact discount, this is
@@ -136,7 +127,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
       <div className="buy-modal-summary-row">
         <div className="buy-modal-summary-label">
           <strong>Total</strong>
-          <span>Envío incluido</span>
+          <span>IVA y envío incluidos</span>
         </div>
         <span className="buy-modal-summary-price">
           {selectedVariant ? priceFormatter.format(totalPriceCents / 100) : "—"}
@@ -164,14 +155,10 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
         {isProcessing
           ? "Preparando el pago…"
           : selectedVariant
-            ? `Finalizar compra · ${priceFormatter.format(totalPriceCents / 100)}`
+            ? `Finalizar compra · ${priceFormatter.format(totalPriceCents / 100)} →`
             : "Finalizar compra"}
       </button>
-      <ul className="buy-modal-trust">
-        <li>Pago seguro con Stripe</li>
-        <li>Envío incluido</li>
-        <li>Impreso bajo pedido en España o la UE</li>
-      </ul>
+      <p className="buy-modal-trust">Pago seguro con Stripe · Reimpresión gratis si llega dañado</p>
     </div>
   );
 
@@ -213,15 +200,13 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
         <div className="buy-modal-options-col">
           <section className="buy-modal-step">
             <h4 className="buy-modal-step-title">
-              <span className="buy-modal-step-num">1</span> Tamaño
+              <span className="buy-modal-step-num">1.</span> Tamaño
             </h4>
             <div className="buy-modal-size-grid">
               {SIZE_OPTIONS.map((opt) => {
-                const price = formatCents(
-                  priceForCents(
-                    resolveVariantId(opt.layoutId, kind, kind === "framed" ? frameColor : null),
-                  ),
-                );
+                // "desde": the unframed price, so step 1 never looks like it
+                // adds up with the price shown in step 2.
+                const price = formatCents(priceForCents(resolveVariantId(opt.layoutId, "poster", null)));
                 const isSelected = opt.layoutId === state.form.layout;
                 return (
                   <button
@@ -233,7 +218,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                   >
                     <span className="buy-modal-size-label">{opt.label}</span>
                     <span className="buy-modal-size-sublabel">{opt.sublabel}</span>
-                    {price ? <span className="buy-modal-card-price">{price}</span> : null}
+                    {price ? <span className="buy-modal-card-price">desde {price}</span> : null}
                   </button>
                 );
               })}
@@ -242,7 +227,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
 
           <section className="buy-modal-step">
             <h4 className="buy-modal-step-title">
-              <span className="buy-modal-step-num">2</span> Presentación
+              <span className="buy-modal-step-num">2.</span> Presentación
             </h4>
             <div className="buy-modal-presentation-grid">
               <button
@@ -265,12 +250,13 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                 onClick={() => setKind("framed")}
                 aria-pressed={kind === "framed"}
               >
-                <span className="buy-modal-badge">Recomendado</span>
-                <strong>Enmarcado</strong>
+                <strong>
+                  Enmarcado <span className="buy-modal-recommended">Recomendado</span>
+                </strong>
                 <span>Llega montado, listo para colgar</span>
-                {formatCents(priceForCents(framedUpgradeVariantId)) ? (
+                {formatCents(priceForCents(framedVariantId)) ? (
                   <span className="buy-modal-card-price">
-                    {formatCents(priceForCents(framedUpgradeVariantId))}
+                    {formatCents(priceForCents(framedVariantId))}
                   </span>
                 ) : null}
               </button>
@@ -280,8 +266,8 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
           {kind === "framed" ? (
             <section className="buy-modal-step">
               <h4 className="buy-modal-step-title">
-                <span className="buy-modal-step-num">3</span> Marco
-                <span className="buy-modal-step-badge">Mismo precio</span>
+                <span className="buy-modal-step-num">3.</span> Marco
+                <span className="buy-modal-step-note">— incluido en el precio</span>
               </h4>
               <div className="buy-modal-frame-grid">
                 {FRAME_COLORS.map((color) => (
@@ -294,28 +280,25 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                 ))}
               </div>
             </section>
-          ) : framedUpgradeDeltaCents !== null ? (
-            <button
-              type="button"
-              className="buy-modal-upsell"
-              onClick={() => {
-                trackEvent("frame_upsell_clicked");
-                setKind("framed");
-              }}
-            >
-              ¿Lo prefieres enmarcado? Solo{" "}
-              <strong>+{priceFormatter.format(framedUpgradeDeltaCents / 100)}</strong>
-            </button>
           ) : null}
 
           <label className="buy-modal-second-city-toggle">
-            <input type="checkbox" checked={secondCityEnabled} onChange={handleToggleSecondCity} />
-            Añadir una segunda ciudad{" "}
-            {secondCityPriceCents !== null ? (
-              <strong>(-20%, {priceFormatter.format(secondCityPriceCents / 100)})</strong>
-            ) : (
-              <strong>(-20%)</strong>
-            )}
+            <input
+              type="checkbox"
+              className="buy-modal-checkbox"
+              checked={secondCityEnabled}
+              onChange={handleToggleSecondCity}
+            />
+            <span className="buy-modal-checkbox-box" aria-hidden="true" />
+            <span className="buy-modal-second-city-text">
+              Añadir una segunda ciudad
+              <small>
+                Otro póster igual, con un 20% de descuento
+                {secondCityPriceCents !== null
+                  ? ` · ${priceFormatter.format(secondCityPriceCents / 100)}`
+                  : ""}
+              </small>
+            </span>
           </label>
 
           {secondCityEnabled ? (

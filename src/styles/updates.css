@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(16, 14, 11, 0.72);
+  background: rgba(244, 242, 239, 0.72);
   backdrop-filter: blur(6px);
 }
 
@@ -17,24 +17,24 @@
   display: flex;
   flex-direction: column;
   background:
-    linear-gradient(156deg, rgba(34, 29, 24, 0.98), rgba(23, 19, 15, 0.98));
-  border: 1px solid rgba(186, 173, 160, 0.3);
+    linear-gradient(156deg, rgba(231, 226, 221, 0.98), rgba(240, 236, 232, 0.98));
+  border: 1px solid rgba(95, 82, 69, 0.3);
   border-radius: 18px;
   overflow: hidden;
   box-shadow:
-    0 30px 75px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 30px 75px rgba(28, 25, 23, 0.303),
+    inset 0 1px 0 rgba(0, 0, 0, 0.03);
 }
 
 .updates-modal-progress {
   height: 8px;
   width: 100%;
-  background: rgba(159, 146, 133, 0.24);
+  background: rgba(122, 109, 96, 0.24);
 }
 
 .updates-modal-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #56f8b3 0%, #d9bea3 100%);
+  background: linear-gradient(90deg, #07a964 0%, #6c4d2d 100%);
   transition: width 220ms ease;
 }
 
@@ -45,8 +45,8 @@
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  border: 1px solid rgba(202, 190, 179, 0.45);
-  background: rgba(39, 32, 26, 0.9);
+  border: 1px solid rgba(76, 64, 53, 0.45);
+  background: rgba(229, 222, 216, 0.9);
   color: var(--ink);
   display: grid;
   place-items: center;
@@ -66,9 +66,9 @@
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(129, 238, 190, 0.42);
-  background: rgba(76, 193, 144, 0.16);
-  color: #b8fbe0;
+  border: 1px solid rgba(18, 135, 83, 0.42);
+  background: rgba(52, 152, 110, 0.16);
+  color: #08915a;
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
@@ -85,7 +85,7 @@
 
 .updates-released-on {
   margin: 0;
-  color: rgba(225, 220, 214, 0.85);
+  color: rgba(41, 36, 30, 0.85);
 }
 
 .updates-modal-content {
@@ -101,9 +101,9 @@
 .updates-step-image {
   width: 100%;
   border-radius: 12px;
-  border: 1px solid rgba(184, 173, 162, 0.35);
+  border: 1px solid rgba(93, 82, 71, 0.35);
   margin-top: 16px;
-  background: rgba(21, 18, 15, 0.7);
+  background: rgba(240, 237, 234, 0.7);
   object-fit: cover;
 }
 
@@ -122,8 +122,8 @@
   align-items: start;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(176, 164, 153, 0.24);
-  background: rgba(32, 26, 21, 0.62);
+  border: 1px solid rgba(102, 90, 79, 0.24);
+  background: rgba(234, 228, 223, 0.62);
 }
 
 .updates-point-icon {
@@ -135,7 +135,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  color: rgba(243, 238, 233, 0.95);
+  color: rgba(22, 17, 12, 0.95);
 }
 
 .updates-point-label {
@@ -146,107 +146,107 @@
 }
 
 .updates-point--new {
-  border-color: rgba(103, 228, 162, 0.44);
+  border-color: rgba(27, 152, 86, 0.44);
 }
 
 .updates-point--new .updates-point-label {
-  color: #7ff2be;
+  color: #0e8b52;
 }
 
 .updates-point--fixed {
-  border-color: rgba(216, 188, 160, 0.44);
+  border-color: rgba(108, 77, 45, 0.44);
 }
 
 .updates-point--fixed .updates-point-label {
-  color: #dfc7af;
+  color: #6d4c2c;
 }
 
 .updates-point--improved {
-  border-color: rgba(186, 156, 255, 0.42);
+  border-color: rgba(46, 0, 153, 0.42);
 }
 
 .updates-point--improved .updates-point-label {
-  color: #c8aeff;
+  color: #310099;
 }
 
 .updates-point--info {
-  border-color: rgba(223, 199, 175, 0.42);
+  border-color: rgba(109, 76, 44, 0.42);
 }
 
 .updates-point--info .updates-point-label {
-  color: #e9daca;
+  color: #6c4e2d;
 }
 
 .updates-point--community {
-  border-color: rgba(255, 182, 125, 0.42);
+  border-color: rgba(153, 67, 0, 0.42);
 }
 
 .updates-point--community .updates-point-label {
-  color: #ffc48f;
+  color: #994800;
 }
 
 .updates-point--docs {
-  border-color: rgba(226, 206, 185, 0.42);
+  border-color: rgba(108, 77, 45, 0.42);
 }
 
 .updates-point--docs .updates-point-label {
-  color: #eadbcc;
+  color: #6c4c2d;
 }
 
 .updates-point--roadmap {
-  border-color: rgba(149, 255, 196, 0.42);
+  border-color: rgba(0, 153, 68, 0.42);
 }
 
 .updates-point--roadmap .updates-point-label {
-  color: #a9ffd7;
+  color: #009952;
 }
 
 .updates-point--removed {
-  border-color: rgba(255, 153, 153, 0.42);
+  border-color: rgba(153, 0, 0, 0.42);
 }
 
 .updates-point--removed .updates-point-label {
-  color: #ffb4b4;
+  color: #990000;
 }
 
 .updates-point--security {
-  border-color: rgba(255, 213, 108, 0.45);
+  border-color: rgba(153, 109, 0, 0.45);
 }
 
 .updates-point--security .updates-point-label {
-  color: #ffd98b;
+  color: #996700;
 }
 
 .updates-point--breaking {
-  border-color: rgba(255, 125, 101, 0.5);
+  border-color: rgba(154, 24, 0, 0.5);
 }
 
 .updates-point--breaking .updates-point-label {
-  color: #ff9f8d;
+  color: #991800;
 }
 
 .updates-point--major {
-  border-color: rgba(255, 229, 126, 0.5);
+  border-color: rgba(153, 122, 0, 0.5);
 }
 
 .updates-point--major .updates-point-label {
-  color: #ffe88e;
+  color: #997a00;
 }
 
 .updates-point--perf {
-  border-color: rgba(173, 240, 131, 0.5);
+  border-color: rgba(63, 136, 17, 0.5);
 }
 
 .updates-point--perf .updates-point-label {
-  color: #bff08a;
+  color: #4f8811;
 }
 
 .updates-point--core {
-  border-color: rgba(207, 186, 164, 0.5);
+  border-color: rgba(91, 70, 48, 0.5);
 }
 
 .updates-point--core .updates-point-label {
-  color: #dbc8b4;
+  color: #674d32;
 }
 
 .updates-modal-footer {
@@ -269,7 +269,7 @@
 }
 
 .updates-skip-row input {
-  accent-color: #78f5c2;
+  accent-color: #0b8e59;
   width: 18px;
   height: 18px;
 }
@@ -281,9 +281,9 @@
 
 .updates-actions button {
   min-width: 90px;
-  border: 1px solid rgba(185, 174, 163, 0.42);
+  border: 1px solid rgba(92, 81, 70, 0.42);
   border-radius: 10px;
-  background: rgba(48, 41, 34, 0.92);
+  background: rgba(221, 214, 207, 0.92);
   color: var(--ink);
   padding: 9px 14px;
   cursor: pointer;
@@ -295,13 +295,13 @@
 }
 
 .updates-next-button {
-  border-color: rgba(95, 232, 177, 0.52) !important;
-  background: rgba(59, 177, 131, 0.22) !important;
+  border-color: rgba(23, 160, 105, 0.52) !important;
+  background: rgba(51, 153, 113, 0.22) !important;
 }
 
 .updates-okay-button {
-  border-color: rgba(216, 188, 160, 0.52) !important;
-  background: rgba(154, 130, 105, 0.22) !important;
+  border-color: rgba(108, 77, 45, 0.52) !important;
+  background: rgba(150, 126, 101, 0.22) !important;
 }
 
 @media (max-width: 720px) {

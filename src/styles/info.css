@@ -20,7 +20,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78rem;
-  color: #bfae9e;
+  color: #615040;
 }
 
 .swatch-row {
@@ -33,7 +33,7 @@
 .swatch {
   aspect-ratio: 1 / 1;
   border-radius: 7px;
-  border: 1px solid rgba(237, 230, 224, 0.3);
+  border: 1px solid rgba(31, 24, 18, 0.3);
 }
 
 .inspector-copy,
@@ -43,7 +43,7 @@
   font-size: 0.83rem;
   line-height: 1.45;
   opacity: 0.9;
-  color: #ded6cf;
+  color: #302821;
 }
 
 .inspector-card p + p,
@@ -65,8 +65,8 @@
   padding: 7px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(22, 18, 14, 0.9);
-  color: #ede6df;
+  background: rgba(241, 237, 233, 0.9);
+  color: #201912;
   text-decoration: none;
   font-size: 0.78rem;
   font-weight: 600;
@@ -79,20 +79,20 @@
 
 .github-badge:hover,
 .github-badge:focus-visible {
-  border-color: rgba(187, 167, 147, 0.75);
-  background: rgba(44, 37, 30, 0.95);
-  color: #f9f6f2;
+  border-color: rgba(108, 88, 68, 0.75);
+  background: rgba(225, 218, 211, 0.95);
+  color: #0d0a06;
 }
 
 .stars-badge {
-  color: #ffd985;
-  border-color: rgba(255, 208, 105, 0.38);
+  color: #996900;
+  border-color: rgba(153, 105, 0, 0.38);
 }
 
 .stars-badge:hover,
 .stars-badge:focus-visible {
-  color: #ffe7b1;
-  border-color: rgba(255, 220, 138, 0.78);
+  color: #996a00;
+  border-color: rgba(153, 107, 0, 0.78);
   background: rgba(47, 35, 16, 0.9);
 }
 
@@ -115,8 +115,8 @@
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(22, 18, 14, 0.9);
-  color: #ede6df;
+  background: rgba(241, 237, 233, 0.9);
+  color: #201912;
   text-decoration: none;
   font-size: 0.78rem;
   font-weight: 600;
@@ -129,16 +129,16 @@
 
 .footer-link:hover,
 .footer-link:focus-visible {
-  border-color: rgba(187, 167, 147, 0.75);
-  background: rgba(44, 37, 30, 0.95);
-  color: #f9f6f2;
+  border-color: rgba(108, 88, 68, 0.75);
+  background: rgba(225, 218, 211, 0.95);
+  color: #0d0a06;
 }
 
 .footer-links-note {
   margin: 0;
   font-family: "Instrument Sans", sans-serif;
   font-size: 0.76rem;
-  color: #b9b0a7;
+  color: #584f46;
   opacity: 0.8;
 }
 
@@ -148,7 +148,7 @@
   margin: 12px 20px;
   font-size: 0.82rem;
   line-height: 1.5;
-  color: #d2cbc3;
+  color: #3c352d;
 }
 
 .hug-rows {
@@ -168,7 +168,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #96897c;
+  color: #837669;
 }
 
 .hug-row-content {
@@ -183,7 +183,7 @@
   align-items: center;
   gap: 7px;
   font-size: 0.8rem;
-  color: #8ecf9e;
+  color: #307140;
   font-weight: 500;
 }
 
@@ -191,7 +191,7 @@
   flex: 0 0 auto;
   width: 12px;
   height: 12px;
-  color: #6bc77e;
+  color: #38944b;
 }
 
 /* ── Social media badges ── */
@@ -212,8 +212,8 @@
   height: 36px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(22, 18, 14, 0.9);
-  color: #e4dcd4;
+  background: rgba(241, 237, 233, 0.9);
+  color: #2b231b;
   text-decoration: none;
   flex: 0 0 auto;
   transition:
@@ -225,9 +225,9 @@
 
 a.social-badge:hover,
 a.social-badge:focus-visible {
-  border-color: rgba(187, 167, 147, 0.75);
-  background: rgba(44, 37, 30, 0.95);
-  color: #f9f6f2;
+  border-color: rgba(108, 88, 68, 0.75);
+  background: rgba(225, 218, 211, 0.95);
+  color: #0d0a06;
   transform: translateY(-1px);
 }
 

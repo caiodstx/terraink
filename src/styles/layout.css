@@ -29,10 +29,10 @@
   justify-content: center;
   gap: 0;
   padding: 7px 14px;
-  border: 1px solid rgba(184, 173, 162, 0.28);
+  border: 1px solid rgba(93, 82, 71, 0.28);
   border-radius: 9px;
   background: transparent;
-  color: rgba(227, 218, 208, 0.8);
+  color: rgba(47, 38, 28, 0.8);
   text-decoration: none;
   font-family: "Instrument Sans", sans-serif;
   font-size: 0.76rem;
@@ -60,7 +60,7 @@
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: rgba(0, 0, 0, 0.56);
+  background: rgba(255, 255, 255, 0.56);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,8 +72,8 @@
   width: min(420px, calc(100vw - 24px));
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(22, 18, 14, 0.98);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+  background: rgba(241, 237, 233, 0.98);
+  box-shadow: 0 18px 36px rgba(28, 25, 23, 0.264);
   padding: 18px 14px 14px;
 }
 
@@ -85,8 +85,8 @@
   height: 28px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(38, 32, 26, 0.7);
-  color: rgba(228, 219, 210, 0.84);
+  background: rgba(229, 223, 217, 0.7);
+  color: rgba(45, 36, 27, 0.84);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -99,12 +99,12 @@
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(237, 230, 224, 0.92);
+  color: rgba(31, 24, 18, 0.92);
 }
 
 .install-help-modal-text {
   margin: 0;
-  color: rgba(234, 226, 218, 0.9);
+  color: rgba(37, 29, 21, 0.9);
   font-family: "Instrument Sans", sans-serif;
   font-size: 0.72rem;
   line-height: 1.5;
@@ -130,7 +130,7 @@ pre.install-help-modal-text {
   grid-template-columns: 24px 1fr;
   align-items: center;
   gap: 10px;
-  color: rgba(234, 226, 218, 0.9);
+  color: rgba(37, 29, 21, 0.9);
   font-family: "Instrument Sans", sans-serif;
   font-size: 0.72rem;
   line-height: 1.45;
@@ -141,11 +141,11 @@ pre.install-help-modal-text {
   height: 24px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: rgba(38, 32, 26, 0.7);
+  background: rgba(229, 223, 217, 0.7);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(237, 229, 221, 0.95);
+  color: rgba(34, 26, 18, 0.95);
 }
 
 .install-help-step-icon svg {
@@ -156,7 +156,7 @@ pre.install-help-modal-text {
 .install-help-emphasis {
   font-style: normal;
   font-weight: 700;
-  color: #f6efe8;
+  color: #171009;
 }
 
 .brand-row {
@@ -175,7 +175,7 @@ pre.install-help-modal-text {
   height: auto;
   flex: 0 0 auto;
   margin-left: auto;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 8px 16px rgba(28, 25, 23, 0.193));
 }
 
 .app-kicker {
@@ -193,8 +193,8 @@ pre.install-help-modal-text {
   font-size: clamp(2.35rem, 6.2vw, 4.7rem);
   line-height: 0.9;
   letter-spacing: 0.03em;
-  color: #f9f6f2;
-  text-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  color: #0d0a06;
+  text-shadow: 0 12px 26px rgba(28, 25, 23, 0.248);
 }
 
 .app-copy {
@@ -202,7 +202,7 @@ pre.install-help-modal-text {
   max-width: 1000px;
   opacity: 0.86;
   font-size: 1rem;
-  color: #d9d2cc;
+  color: #332c26;
 }
 
 .app-grid {
@@ -224,8 +224,8 @@ pre.install-help-modal-text {
   border-radius: 16px;
   background: var(--panel);
   box-shadow:
-    0 20px 42px rgba(0, 0, 0, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    0 20px 42px rgba(28, 25, 23, 0.198),
+    inset 0 1px 0 rgba(0, 0, 0, 0.02);
 }
 
 .settings-panel {
@@ -237,8 +237,8 @@ pre.install-help-modal-text {
 /* ── Accordion ── */
 
 .accordion-item {
-  border-bottom: 1px solid rgba(184, 173, 162, 0.12);
-  background: rgb(25 20 16 / 92%);
+  border-bottom: 1px solid rgba(93, 82, 71, 0.12);
+  background: var(--panel);
 }
 
 .accordion-item:last-child {
@@ -246,7 +246,7 @@ pre.install-help-modal-text {
 }
 
 .accordion-item.accordion-item--open {
-  background: rgb(25 20 16 / 92%);
+  background: var(--panel);
 }
 
 .accordion-header {
@@ -257,7 +257,7 @@ pre.install-help-modal-text {
   padding: 20px 16px;
   background: transparent;
   border: none;
-  color: rgba(227, 218, 208, 0.88);
+  color: rgba(47, 38, 28, 0.88);
   font-family: "Instrument Sans", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
@@ -268,23 +268,23 @@ pre.install-help-modal-text {
     color 0.18s ease,
     background 0.18s ease;
   -webkit-tap-highlight-color: transparent;
-  background: rgb(25 20 16 / 92%);
+  background: var(--panel);
 }
 
 .accordion-header:hover {
-  color: #f6efe8;
-  background: rgba(178, 153, 128, 0.07);
+  color: #171009;
+  background: rgba(127, 102, 77, 0.07);
 }
 
 .accordion-header.is-open {
-  color: #eadccd;
+  color: #6c4e2d;
 }
 
 .accordion-icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  color: #bfae9e;
+  color: #615040;
 }
 
 .accordion-label {
@@ -309,7 +309,7 @@ pre.install-help-modal-text {
 .accordion-body {
   display: grid;
   grid-template-rows: 0fr;
-  background: rgb(25 20 16 / 92%);
+  background: var(--panel);
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
@@ -397,12 +397,12 @@ pre.install-help-modal-text {
   margin-top: 12px;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(178, 153, 128, 0.28);
-  background: rgba(28, 23, 18, 0.88);
+  border: 1px solid rgba(127, 102, 77, 0.28);
+  background: rgba(237, 232, 227, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-size: 0.84rem;
-  color: #dad0c6;
+  color: #392f25;
 }
 
 .install-prompt-text {
@@ -423,18 +423,18 @@ button.install-prompt-btn {
   margin: 0;
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(178, 153, 128, 0.6);
+  border: 1px solid rgba(127, 102, 77, 0.6);
   background: linear-gradient(
     135deg,
-    rgba(123, 98, 73, 0.95) 0%,
-    rgba(89, 70, 51, 0.95) 100%
+    rgba(182, 157, 132, 0.95) 0%,
+    rgba(204, 185, 166, 0.95) 100%
   );
-  color: #f6efe8;
+  color: #171009;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 0 10px rgba(178, 153, 128, 0.22);
+  box-shadow: 0 0 10px rgba(127, 102, 77, 0.11);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -443,8 +443,8 @@ button.install-prompt-btn {
 button.install-prompt-btn:hover {
   transform: none;
   filter: none;
-  border-color: rgba(208, 185, 162, 0.85);
-  box-shadow: 0 0 18px rgba(178, 153, 128, 0.4);
+  border-color: rgba(93, 70, 47, 0.85);
+  box-shadow: 0 0 18px rgba(127, 102, 77, 0.2);
 }
 
 button.install-prompt-dismiss {
@@ -455,9 +455,9 @@ button.install-prompt-dismiss {
   margin: 0;
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(178, 153, 128, 0.22);
+  border: 1px solid rgba(127, 102, 77, 0.22);
   background: transparent;
-  color: #a19181;
+  color: #7e6e5e;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -473,9 +473,9 @@ button.install-prompt-dismiss {
 button.install-prompt-dismiss:hover {
   transform: none;
   filter: none;
-  color: #d3c6ba;
-  border-color: rgba(178, 153, 128, 0.45);
-  background: rgba(178, 153, 128, 0.025);
+  color: #45382c;
+  border-color: rgba(127, 102, 77, 0.45);
+  background: rgba(127, 102, 77, 0.025);
 }
 
 .install-prompt-share-icon {
@@ -503,7 +503,7 @@ button.install-prompt-dismiss:hover {
   justify-content: center;
   gap: 12px;
   padding: 20px;
-  background: rgba(15, 12, 9, 0.42);
+  background: rgba(246, 243, 240, 0.42);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   animation: startup-location-fadein 0.25s ease;
@@ -536,8 +536,8 @@ button.install-prompt-dismiss:hover {
   font-size: 2rem;
   line-height: 0.92;
   letter-spacing: 0.04em;
-  color: #f9f6f2;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  color: #0d0a06;
+  text-shadow: 0 2px 10px rgba(28, 25, 23, 0.248);
   transform: translateY(10px);
 }
 
@@ -545,8 +545,8 @@ button.install-prompt-dismiss:hover {
   width: min(360px, calc(100% - 16px));
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(22, 18, 14, 0.98);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+  background: rgba(241, 237, 233, 0.98);
+  box-shadow: 0 18px 36px rgba(28, 25, 23, 0.264);
   padding: 12px;
   display: grid;
   gap: 10px;
@@ -568,7 +568,7 @@ button.install-prompt-dismiss:hover {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(237, 230, 224, 0.92);
+  color: rgba(31, 24, 18, 0.92);
 }
 
 .startup-location-input {
@@ -576,8 +576,8 @@ button.install-prompt-dismiss:hover {
   min-height: 46px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: rgba(49, 41, 33, 0.92);
-  color: #f8f3ef;
+  background: rgba(222, 214, 206, 0.92);
+  color: #100b07;
   font-family: "Instrument Sans", sans-serif;
   font-size: 16px;
   padding: 0 12px;
@@ -585,8 +585,8 @@ button.install-prompt-dismiss:hover {
 }
 
 .startup-location-input:focus {
-  border-color: rgba(190, 167, 144, 0.8);
-  box-shadow: 0 0 0 2px rgba(154, 130, 107, 0.22);
+  border-color: rgba(111, 88, 65, 0.8);
+  box-shadow: 0 0 0 2px rgba(148, 124, 101, 0.11);
 }
 
 .startup-location-suggestions {
@@ -595,7 +595,7 @@ button.install-prompt-dismiss:hover {
   list-style: none;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(22, 18, 14, 0.96);
+  background: rgba(241, 237, 233, 0.96);
   max-height: 176px;
   overflow-y: auto;
 }
@@ -603,9 +603,9 @@ button.install-prompt-dismiss:hover {
 .startup-location-suggestion {
   width: 100%;
   border: none;
-  border-bottom: 1px solid rgba(184, 173, 162, 0.14);
+  border-bottom: 1px solid rgba(93, 82, 71, 0.14);
   background: transparent;
-  color: rgba(239, 234, 228, 0.9);
+  color: rgba(27, 22, 16, 0.9);
   font-family: "Instrument Sans", sans-serif;
   font-size: 0.74rem;
   line-height: 1.4;
@@ -625,7 +625,7 @@ button.install-prompt-dismiss:hover {
   margin: 0;
   padding: 10px 11px;
   font-size: 0.72rem;
-  color: rgba(212, 203, 193, 0.7);
+  color: rgba(62, 53, 43, 0.7);
 }
 
 .startup-location-action {
@@ -644,9 +644,9 @@ button.install-prompt-dismiss:hover {
 }
 
 .startup-location-action--geo {
-  background: rgba(46, 39, 31, 0.95);
-  border-color: rgba(184, 173, 162, 0.26);
-  color: rgba(237, 230, 224, 0.92);
+  background: rgba(224, 217, 209, 0.95);
+  border-color: rgba(93, 82, 71, 0.26);
+  color: rgba(31, 24, 18, 0.92);
 }
 
 .startup-location-action--geo svg {
@@ -655,13 +655,13 @@ button.install-prompt-dismiss:hover {
 }
 
 .startup-location-action--confirm {
-  background: linear-gradient(135deg, #6b533b, #8a6f54);
-  color: #fcfaf7;
+  background: linear-gradient(135deg, #c4ac94, #ab9075);
+  color: #080603;
 }
 
 .startup-location-error {
   margin: 0;
-  color: #ffb3a4;
+  color: #991900;
   font-size: 0.72rem;
   font-family: "Instrument Sans", sans-serif;
 }

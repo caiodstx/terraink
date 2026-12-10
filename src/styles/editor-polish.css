@@ -40,7 +40,7 @@
   }
 
   .desktop-nav-tab.is-active {
-    background: rgba(230, 201, 143, 0.12);
+    background: rgba(125, 93, 28, 0.12);
     color: var(--brass-light);
   }
 }
@@ -54,7 +54,7 @@
   flex-direction: column;
   min-height: 0;
   padding: 6px;
-  background: rgba(255, 246, 232, 0.035);
+  background: rgba(23, 14, 0, 0.035);
 }
 
 .theme-card-palette,
@@ -63,7 +63,7 @@
   height: 56px;
   border-radius: 7px;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(255, 246, 232, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(23, 14, 0, 0.04);
 }
 
 .theme-card-swatch {
@@ -82,7 +82,7 @@
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: #f3ece3;
+  color: #1c150c;
 }
 
 .theme-card.is-selected,
@@ -90,7 +90,7 @@
 .theme-card:focus-within {
   border-color: var(--brass-light);
   box-shadow: 0 0 0 1px var(--brass-light);
-  background: rgba(230, 201, 143, 0.06);
+  background: rgba(125, 93, 28, 0.06);
 }
 
 .theme-slider .theme-card .theme-card-palette {
@@ -110,7 +110,7 @@
 .mobile-buy-fab-trigger {
   background: var(--brass-light);
   border-color: transparent;
-  color: #231e1a;
+  color: #e5e0dc;
 }
 
 .buy-fab-trigger-desktop {
@@ -122,24 +122,24 @@
 }
 
 .buy-fab-trigger-desktop:hover {
-  background: #eed6a4;
+  background: #815f18;
 }
 
 .export-fab-trigger-desktop {
-  background: rgba(35, 30, 26, 0.88);
-  border-color: rgba(239, 230, 216, 0.22);
-  color: #efe6d8;
+  background: rgba(229, 224, 220, 0.88);
+  border-color: rgba(39, 30, 16, 0.22);
+  color: #271e10;
   text-transform: none;
   letter-spacing: 0.01em;
   font-size: 0.8rem;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 16px rgba(28, 25, 23, 0.165);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
 .export-fab-trigger-desktop:hover {
-  background: rgba(45, 38, 33, 0.95);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  background: rgba(222, 215, 210, 0.95);
+  box-shadow: 0 6px 16px rgba(28, 25, 23, 0.165);
 }
 
 .export-fab-trigger-desktop:disabled {
@@ -148,9 +148,9 @@
 }
 
 .mobile-export-fab-trigger {
-  background: rgba(35, 30, 26, 0.9);
-  border-color: rgba(239, 230, 216, 0.22);
-  color: #efe6d8;
+  background: rgba(229, 224, 220, 0.9);
+  border-color: rgba(39, 30, 16, 0.22);
+  color: #271e10;
 }
 
 /* ── Buy modal ── */
@@ -158,7 +158,7 @@
 .buy-modal-cta {
   background: var(--brass-light);
   border-color: transparent;
-  color: #231e1a;
+  color: #e5e0dc;
   font-size: 1rem;
   text-transform: none;
   letter-spacing: 0.01em;
@@ -187,14 +187,14 @@
   font-size: 0.74rem;
   text-transform: none;
   letter-spacing: 0;
-  color: rgba(239, 230, 216, 0.62);
+  color: rgba(39, 30, 16, 0.62);
 }
 
 .buy-modal-size-card.is-selected,
 .buy-modal-presentation-card.is-selected,
 .buy-modal-frame-card.is-selected {
   border-color: var(--brass-light);
-  background: rgba(230, 201, 143, 0.08);
+  background: rgba(125, 93, 28, 0.08);
 }
 
 .buy-modal-size-card .buy-modal-card-price,
@@ -216,7 +216,7 @@
   padding: 0;
   list-style: none;
   font-size: 0.74rem;
-  color: rgba(239, 230, 216, 0.66);
+  color: rgba(39, 30, 16, 0.66);
 }
 
 .buy-modal-trust li {

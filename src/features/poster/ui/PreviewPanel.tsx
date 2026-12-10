@@ -13,7 +13,6 @@ import RouteOverlay from "@/features/routes/ui/RouteOverlay";
 import RouteEndpointsOverlay from "@/features/routes/ui/RouteEndpointsOverlay";
 import GradientFades from "./GradientFades";
 import PosterTextOverlay from "./PosterTextOverlay";
-import SettingsInfo from "./SettingsInfo";
 import MapPrimaryControls from "./MapPrimaryControls";
 import {
   PlusIcon,
@@ -186,16 +185,7 @@ export default function PreviewPanel() {
   const formLon = Number(form.longitude) || 0;
   const layoutOption =
     getLayoutOption(form.layout) ?? createCustomLayoutOption(widthCm, heightCm);
-  const posterSizeLabel = formatLayoutDimensions(layoutOption);
   const layoutLabel = `${layoutOption.name} (${formatLayoutDimensions(layoutOption)})`;
-  const infoLocationLabel =
-    [form.displayCity, form.displayCountry].filter(Boolean).join(", ") ||
-    form.location ||
-    DEFAULT_LOCATION_LABEL;
-  const infoLayoutLabel = layoutOption.name;
-  const markerCount = state.markers.length;
-  const markersLabel = `${markerCount} marcador${markerCount === 1 ? "" : "es"}`;
-  const coordinatesLabel = `${formLat.toFixed(4)}, ${formLon.toFixed(4)}`;
   const isCityCountryView = mapZoom >= COUNTRY_VIEW_ZOOM_LEVEL;
   const isCountryContinentView =
     mapZoom >= CONTINENT_VIEW_ZOOM_LEVEL && mapZoom < COUNTRY_VIEW_ZOOM_LEVEL;
@@ -393,7 +383,7 @@ export default function PreviewPanel() {
 
   return (
     <section className="preview-panel">
-      <div className="poster-viewport">
+      <div className={`poster-viewport${isEditing ? " is-editing" : ""}`}>
         {/* Desktop ghost layer: canvas clone of the main map at reduced opacity */}
         <div className="poster-ghost-layer" aria-hidden="true">
           <canvas
@@ -604,16 +594,6 @@ export default function PreviewPanel() {
         </div>
       </div>
 
-      <div className="desktop-right-panel">
-        <SettingsInfo
-          location={infoLocationLabel}
-          theme={effectiveTheme.name}
-          layout={infoLayoutLabel}
-          posterSize={posterSizeLabel}
-          markers={markersLabel}
-          coordinates={coordinatesLabel}
-        />
-      </div>
     </section>
   );
 }

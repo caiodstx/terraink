@@ -50,6 +50,37 @@ export default function ThemeCard({
     .filter(Boolean)
     .join(" ");
 
+  const colorOf = (key: ThemeColorKey) =>
+    Array.isArray(themeOption.palette)
+      ? themeOption.palette[DISPLAY_PALETTE_KEYS.indexOf(key)]
+      : undefined;
+
+  // Compact card (the default list): a tiny "poster" in the style's own
+  // colours — land, water and the main roads — so people see the look at a
+  // glance instead of reading five flat colour bars.
+  if (!showFullPalette) {
+    const land = colorOf("map.land") ?? colorOf("ui.bg");
+    const water = colorOf("map.water");
+    const road = colorOf("map.roads.major") ?? colorOf("ui.text");
+    const roadMinor = colorOf("map.roads.minor_high") ?? road;
+    return (
+      <button
+        type="button"
+        className={`${className} theme-card--compact`}
+        onClick={onClick}
+        aria-pressed={isSelected}
+        aria-label={themeOption.name}
+      >
+        <span className="theme-card-mini" aria-hidden="true" style={{ backgroundColor: land }}>
+          <span className="theme-card-mini-water" style={{ backgroundColor: water }} />
+          <span className="theme-card-mini-road" style={{ backgroundColor: roadMinor }} />
+          <span className="theme-card-mini-road theme-card-mini-road--major" style={{ backgroundColor: road }} />
+        </span>
+        <span className="theme-card-name">{themeOption.name}</span>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"

@@ -246,7 +246,7 @@ function pageHtml(city) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
@@ -407,7 +407,7 @@ function giftPageHtml(gift) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
@@ -559,7 +559,7 @@ function stylePageHtml(style) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
@@ -697,7 +697,7 @@ function shippingReturnsPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"

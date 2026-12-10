@@ -2,7 +2,8 @@ import { useCallback, useState } from "react";
 import { useExport } from "@/features/export/application/useExport";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { trackEvent } from "@/core/services";
-import { uploadDesign, uploadDesignPreview, createCheckoutSession } from "../infrastructure/checkoutApi";
+import { uploadDesign, uploadDesignPreview, uploadDesignThumbnail, createCheckoutSession } from "../infrastructure/checkoutApi";
+import { toThumbnailJpeg } from "@/features/export/infrastructure/thumbnail";
 import { exportSecondCityPoster, type SecondCityTarget } from "../infrastructure/secondCityExporter";
 import type { CatalogVariant } from "../domain/types";
 
@@ -34,6 +35,14 @@ export function useCheckout() {
         // never block the actual purchase.
         void exportPoster("png", { quality: "email-preview", download: false })
           .then((previewBlob) => previewBlob && uploadDesignPreview(designId, previewBlob))
+          .catch(() => {});
+
+        // Small clean thumbnail for the confirmation / shipping / review
+        // emails (a watermarked "VISTA PREVIA" image is fine to lure back an
+        // abandoned cart, not in the receipt of someone who already paid).
+        void exportPoster("png", { quality: "thumbnail", download: false })
+          .then((thumbSource) => thumbSource && toThumbnailJpeg(thumbSource))
+          .then((thumb) => thumb && uploadDesignThumbnail(designId, thumb))
           .catch(() => {});
 
         let secondItem: { designId: string; format: string; variantId: string } | undefined;

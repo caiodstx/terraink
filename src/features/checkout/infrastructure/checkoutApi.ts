@@ -38,6 +38,18 @@ export async function uploadDesignPreview(designId: string, blob: Blob): Promise
   }
 }
 
+// Best-effort as well: the small clean JPEG shown in the order emails.
+export async function uploadDesignThumbnail(designId: string, blob: Blob): Promise<void> {
+  const res = await fetchAdapter.post(
+    `${API_BASE_URL}/designs/${encodeURIComponent(designId)}/thumbnail`,
+    blob,
+    { headers: { "Content-Type": "image/jpeg" } },
+  );
+  if (!res.ok) {
+    throw new Error(`No se pudo subir la miniatura (${res.status}).`);
+  }
+}
+
 export interface OrderReferenceResult {
   found: boolean;
   reference?: string;

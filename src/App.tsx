@@ -5,6 +5,7 @@ import AppShell from "@/shared/ui/AppShell";
 import LandingPage from "@/features/landing/ui/LandingPage";
 import ThankYouPage from "@/features/checkout/ui/ThankYouPage";
 import CancelledPage from "@/features/checkout/ui/CancelledPage";
+import ReviewPage from "@/features/reviews/ui/ReviewPage";
 import LegalModalHost from "@/features/legal/ui/LegalModalHost";
 
 // Desktop CSS locks the viewport (no page scroll) for the full-screen
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/crear" element={<Editor />} />
         <Route path="/pedido/gracias" element={<ThankYouPage />} />
         <Route path="/pedido/cancelado" element={<CancelledPage />} />
+        <Route path="/opinion" element={<ReviewPage />} />
       </Routes>
       <LegalModalHost />
     </BrowserRouter>

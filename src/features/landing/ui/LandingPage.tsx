@@ -8,7 +8,7 @@ import PricingSection from "./PricingSection";
 import ReviewsSection from "./ReviewsSection";
 import StickyMobileCta from "./StickyMobileCta";
 import { useReveal } from "./useReveal";
-import { trackEvent } from "@/core/services";
+import { trackEvent } from "@/core/analytics";
 import { CITIES } from "@/data/cities";
 import { GIFT_INTENTS } from "@/data/giftIntents";
 import { REVIEWS } from "@/data/reviews";

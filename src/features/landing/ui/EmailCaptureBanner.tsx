@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { localStorageCache } from "@/core/cache/localStorageCache";
-import { trackEvent } from "@/core/services";
+import { trackEvent } from "@/core/analytics";
 import { openLegalDoc } from "@/features/legal/application/legalDoc";
 import { submitEmailSignup } from "../infrastructure/emailSignupApi";
 

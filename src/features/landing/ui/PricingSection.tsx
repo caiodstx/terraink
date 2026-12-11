@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { trackEvent } from "@/core/services";
+import { trackEvent } from "@/core/analytics";
 import SegmentedControl from "./SegmentedControl";
 
 type Finish = "poster" | "framed";

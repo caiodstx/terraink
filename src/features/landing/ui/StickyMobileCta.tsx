@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { trackEvent } from "@/core/services";
+import { trackEvent } from "@/core/analytics";
 
 interface StickyMobileCtaProps {
   /** Element to watch — the bar shows only once this scrolls out of view. */

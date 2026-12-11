@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT_EMAIL } from "@/core/config";
-import { trackEvent } from "@/core/services";
+import { trackEvent } from "@/core/analytics";
 import {
   RESTORE_DESIGN_PATH,
   hasSavedDesign,

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { trackEvent } from "@/core/services";
+import { trackEvent } from "@/core/analytics";
 import { STYLES } from "@/data/styles";
 import { FRAME_TEXTURE_URL } from "@/features/checkout/domain/frameAssets";
 import type { FrameColor } from "@/features/checkout/domain/types";

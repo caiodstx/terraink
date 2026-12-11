@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchMarkdownDoc } from "@/core/services";
+import { fetchMarkdownDoc } from "@/features/legal/infrastructure/legalDocsAdapter";
 import {
   PRIVACY_URL,
   LEGAL_NOTICE_URL,

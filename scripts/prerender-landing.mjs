@@ -23,6 +23,7 @@ import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { exampleAvifSrcSet, HERO_IMAGE_SIZES } from "../src/shared/utils/exampleImage.ts";
+import { TILE_ORIGIN } from "../src/features/map/infrastructure/tileOrigin.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -84,10 +85,14 @@ function editorPreloadTags() {
   };
   walk(editorKey);
 
-  // CSS as preload (not stylesheet): fetched early but not render-blocking;
-  // Vite's loader inserts the real <link rel=stylesheet> when the chunk runs.
   return [
+    // The map's first request goes to the tile server once MapLibre has
+    // run; the preconnect opens that connection while the JS downloads.
+    // crossorigin: MapLibre fetches tiles in CORS mode, without credentials.
+    `    <link rel="preconnect" href="${TILE_ORIGIN}" crossorigin>`,
     ...[...js].map((file) => `    <link rel="modulepreload" crossorigin href="/${file}">`),
+    // CSS as preload (not stylesheet): fetched early but not render-blocking;
+    // Vite's loader inserts the real <link rel=stylesheet> when the chunk runs.
     ...[...css].map((file) => `    <link rel="preload" as="style" crossorigin href="/${file}">`),
   ].join("\n");
 }

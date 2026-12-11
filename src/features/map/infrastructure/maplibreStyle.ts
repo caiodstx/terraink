@@ -2,8 +2,9 @@ import type { ResolvedTheme } from "@/features/theme/domain/types";
 import { MAP_OVERZOOM_SCALE } from "@/features/map/infrastructure/constants";
 import { blendHex } from "@/shared/utils/color";
 import type { StyleSpecification } from "maplibre-gl";
+import { TILE_ORIGIN } from "@/features/map/infrastructure/tileOrigin";
 
-const OPENFREEMAP_SOURCE = "https://tiles.openfreemap.org/planet";
+const OPENFREEMAP_SOURCE = `${TILE_ORIGIN}/planet`;
 const SOURCE_ID = "openfreemap";
 
 /**

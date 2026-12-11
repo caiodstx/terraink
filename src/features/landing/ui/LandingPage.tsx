@@ -9,6 +9,7 @@ import ReviewsSection from "./ReviewsSection";
 import StickyMobileCta from "./StickyMobileCta";
 import { useReveal } from "./useReveal";
 import { trackEvent } from "@/core/analytics";
+import { preloadEditorOnIntent } from "@/editorPreload";
 import { CITIES } from "@/data/cities";
 import { GIFT_INTENTS } from "@/data/giftIntents";
 import { REVIEWS } from "@/data/reviews";
@@ -184,6 +185,8 @@ export default function LandingPage() {
       if (meta && previous) meta.content = previous;
     };
   }, []);
+
+  useEffect(() => preloadEditorOnIntent(), []);
 
   return (
     <div className="landing-page" ref={rootRef}>

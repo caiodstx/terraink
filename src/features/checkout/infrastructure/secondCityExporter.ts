@@ -7,6 +7,7 @@ import { resolveCanvasSize } from "@/features/poster/infrastructure/renderer/can
 import { distanceToZoom } from "@/features/map/application/useMapSync";
 import { createPngBlob } from "@/core/services";
 import { CM_PER_INCH, DEFAULT_CONTAINER_PX } from "@/core/config";
+import { releaseCanvas } from "@/shared/utils/canvas";
 
 const PURCHASE_DPI = 300;
 
@@ -99,6 +100,9 @@ export async function exportSecondCityPoster(
     showOverlay: false,
     includeCredits: params.includeCredits,
   });
+  releaseCanvas(mapCanvas);
 
-  return createPngBlob(canvas, PURCHASE_DPI);
+  const blob = await createPngBlob(canvas, PURCHASE_DPI);
+  releaseCanvas(canvas);
+  return blob;
 }

@@ -88,7 +88,10 @@ interface MapPreviewProps {
 /**
  * MapLibre preview wrapper.
  *
- * - Keeps `preserveDrawingBuffer` enabled for export snapshots.
+ * - No `preserveDrawingBuffer`: exports render their own offscreen map
+ *   (mapExporter.ts), and the ghost layer in PreviewPanel copies this
+ *   canvas inside the "render" event, while the frame is still there.
+ *   Keeping the buffer costs an extra copy of the canvas on every frame.
  * - Syncs controlled style/center/zoom from form state.
  * - Exposes full map instance via a shared ref for export/controls.
  */
@@ -134,7 +137,6 @@ export default function MapPreview({
       zoom,
       interactive: false,
       attributionControl: false,
-      canvasContextAttributes: { preserveDrawingBuffer: true },
     });
 
     mapRef.current = map;

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useRef } from "react";
 import { ensureGoogleFont } from "@/core/services";
 import type { PosterForm } from "@/features/poster/application/posterReducer";
 import type { FontOption } from "@/core/config";
@@ -21,7 +21,15 @@ export default function TypographySection({
   onChange,
   fontOptions,
 }: TypographySectionProps) {
-  useEffect(() => {
+  // Every option of the picker is drawn in its own font, which means one
+  // Google Fonts request per font. They used to load as soon as the editor
+  // opened; now they wait until the picker is pointed at or focused, which
+  // is still before it opens. The poster's own font is loaded on its own
+  // (PreviewPanel).
+  const previewsLoadedRef = useRef(false);
+  const loadFontPreviews = useCallback(() => {
+    if (previewsLoadedRef.current) return;
+    previewsLoadedRef.current = true;
     const families = fontOptions
       .map((option) => String(option.value || "").trim())
       .filter(Boolean);
@@ -98,6 +106,8 @@ export default function TypographySection({
             name="fontFamily"
             value={form.fontFamily}
             onChange={onChange}
+            onPointerEnter={loadFontPreviews}
+            onFocus={loadFontPreviews}
           >
             {fontOptions.map((fontOption) => (
               <option

@@ -9,7 +9,9 @@ const webFileDownloader: IFileDownloader = {
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    // Not right away: some browsers (Safari, older Firefox) start reading
+    // the blob after click() returns, and a revoked URL fails the download.
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   },
 };
 

@@ -6,6 +6,7 @@ import { captureMapAsCanvas } from "@/features/export/infrastructure/mapExporter
 import { applyPreviewWatermark } from "@/features/export/infrastructure/previewWatermark";
 import { compositeExport } from "@/features/poster/infrastructure/renderer";
 import { resolveCanvasSize } from "@/features/poster/infrastructure/renderer/canvas";
+import { releaseCanvas } from "@/shared/utils/canvas";
 import { getAllMarkerIcons } from "@/features/markers/infrastructure/iconRegistry";
 import { ensureGoogleFont } from "@/core/services";
 import {
@@ -259,6 +260,7 @@ export function useExport() {
           markerSizeScale: hasVisibleOverlays ? markerSizeScale : undefined,
           routes: visibleRoutes,
         });
+        releaseCanvas(mapCanvas);
 
         if (shouldWatermark) {
           applyPreviewWatermark(canvas);
@@ -277,6 +279,7 @@ export function useExport() {
         } else {
           blob = await createPngBlob(canvas, dpi);
         }
+        releaseCanvas(canvas);
         if (shouldDownload) {
           await triggerDownloadBlob(blob, filename);
         }

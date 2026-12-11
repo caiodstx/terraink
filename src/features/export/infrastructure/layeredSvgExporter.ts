@@ -16,6 +16,7 @@ import {
   createOffscreenContainer,
   resolveExportRenderParams,
 } from "./exportUtils";
+import { releaseCanvas } from "@/shared/utils/canvas";
 
 interface LayeredSvgOptions {
   map: MaplibreMap;
@@ -49,7 +50,16 @@ function renderMapCanvasToDataUrl(
   }
   ctx.clearRect(0, 0, exportWidth, exportHeight);
   ctx.drawImage(mapCanvas, 0, 0, exportWidth, exportHeight);
-  return layerCanvas.toDataURL("image/png");
+  return dataUrlAndRelease(layerCanvas);
+}
+
+// One full-size canvas per map layer and overlay: freed as soon as its
+// PNG is encoded, or a long layer list runs into iOS Safari's canvas
+// memory limit.
+function dataUrlAndRelease(canvas: HTMLCanvasElement): string {
+  const dataUrl = canvas.toDataURL("image/png");
+  releaseCanvas(canvas);
+  return dataUrl;
 }
 
 function canvasToDataUrl(
@@ -66,7 +76,7 @@ function canvasToDataUrl(
   }
   ctx.clearRect(0, 0, width, height);
   draw(ctx);
-  return canvas.toDataURL("image/png");
+  return dataUrlAndRelease(canvas);
 }
 
 function sanitizeLayerId(id: string): string {
@@ -191,7 +201,7 @@ export async function createLayeredSvgBlobFromMap({
         );
         overlayLayers.push({
           id: "routes",
-          dataUrl: routesCanvas.toDataURL("image/png"),
+          dataUrl: dataUrlAndRelease(routesCanvas),
         });
       }
     }
@@ -215,7 +225,7 @@ export async function createLayeredSvgBlobFromMap({
           );
           overlayLayers.push({
             id: "route-endpoints",
-            dataUrl: endpointsCanvas.toDataURL("image/png"),
+            dataUrl: dataUrlAndRelease(endpointsCanvas),
           });
         }
       }
@@ -239,7 +249,7 @@ export async function createLayeredSvgBlobFromMap({
         );
         overlayLayers.push({
           id: "markers",
-          dataUrl: markersCanvas.toDataURL("image/png"),
+          dataUrl: dataUrlAndRelease(markersCanvas),
         });
       }
     }

@@ -144,9 +144,14 @@ export default function PreviewPanel() {
     };
   }, [mapRef]);
 
+  // The ghost layer is only visible while the map is being moved
+  // (editor-light.css), so it only copies frames then: one copy when
+  // editing starts, then one per rendered frame. Must run inside the
+  // "render" event: the map has no preserveDrawingBuffer (MapPreview.tsx),
+  // so its canvas is only readable while the frame is being drawn.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || !isEditing) return;
 
     const syncGhostCanvas = () => {
       const ghost = ghostCanvasRef.current;
@@ -165,10 +170,11 @@ export default function PreviewPanel() {
     };
 
     map.on("render", syncGhostCanvas);
+    map.triggerRepaint();
     return () => {
       map.off("render", syncGhostCanvas);
     };
-  }, [mapRef]);
+  }, [mapRef, isEditing]);
 
   useEffect(() => {
     if (!isMarkerEditorActive) {

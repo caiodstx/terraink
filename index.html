@@ -31,16 +31,10 @@
       href="/assets/apple-touch-icon.png"
     />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- LCP image for the landing hero — preloaded so the browser fetches
-         it before React parses/mounts and requests it the normal way.
-         Harmless no-op on routes that don't use it (/crear, /pedido/*). -->
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/examples/gijon-midnight_blue.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
+    <!-- route-preloads: scripts/prerender-landing.mjs swaps this comment
+         for per-route hints — the hero image preload in dist/index.html
+         ("/") and the editor chunk modulepreloads in dist/app-shell.html
+         (/crear). Must stay in <head>. -->
     <title>Tu ciudad en un póster de mapa personalizado | Mapagrama</title>
 
     <!-- Primary SEO -->

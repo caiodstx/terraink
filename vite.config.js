@@ -40,6 +40,9 @@ export default defineConfig({
     "import.meta.env.VITE_APP_VERSION": JSON.stringify(appVersion),
   },
   build: {
+    // dist/.vite/manifest.json: read (then deleted) by
+    // scripts/prerender-landing.mjs to find the editor's chunks.
+    manifest: true,
     // maplibre-gl is distributed as a large prebundled module and remains a
     // single chunk even with manual chunking.
     chunkSizeWarningLimit: 1100,

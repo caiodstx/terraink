@@ -110,7 +110,9 @@ const { render } = await import(join(ROOT, "dist-ssr", "entry-server.js"));
 const landingHtml = render();
 
 // LCP image of the landing hero: preloaded so the browser fetches it
-// before the CSS and the entry chunk are parsed.
+// before the CSS and the entry chunk are parsed. Do not preload the
+// heading font (Newsreader, 132 KB) here as well: on a slow 4G phone it
+// competes with the hero image and pushed LCP back by ~0.6 s.
 const heroPreload = `<link rel="preload" as="image" href="${HERO_IMAGE}" type="image/webp" fetchpriority="high">`;
 const landingDoc = builtHtml
   .replace(ROUTE_PRELOADS_MARKER, heroPreload)

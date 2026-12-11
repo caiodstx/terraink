@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { AppProviders } from "@/core/AppProviders";
 import AppShell from "@/shared/ui/AppShell";
+import "@/styles/editor-fonts.css";
 
 // The /crear editor, kept in its own module so App.tsx can load it with
 // React.lazy: everything under AppShell (MapLibre, ~1 MB) then ships in

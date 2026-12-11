@@ -246,11 +246,9 @@ function pageHtml(city) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
-    />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta name="theme-color" content="#fbf8f3" />
 
@@ -407,11 +405,9 @@ function giftPageHtml(gift) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
-    />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta name="theme-color" content="#fbf8f3" />
 
@@ -559,11 +555,9 @@ function stylePageHtml(style) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
-    />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta name="theme-color" content="#fbf8f3" />
 
@@ -697,11 +691,9 @@ function shippingReturnsPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=2" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
-    />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fbf8f3" />
 
     <script type="application/ld+json">

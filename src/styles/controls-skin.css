@@ -1,0 +1,130 @@
+/* The light editorial skin and motion of the shared controls and modal
+   (see controls.css): moved here from editor-polish.css and
+   editor-light.css, which keep the editor-only rules. Loaded after
+   landing.css, where those two sheets used to come. */
+
+:root {
+  --ed-canvas: #f3efe7;
+  --ed-surface: #fbf9f5;
+  --ed-card: #ffffff;
+  --ed-hair: #e4ddd2;
+  --ed-hair-strong: #d6cdbf;
+  --ed-ink: #1c1917;
+  --ed-ink-2: #57534e;
+  --ed-muted: #8c857b;
+  --ed-brass: #9a7438;
+  --ed-brass-soft: #f3ead8;
+  --ed-radius: 4px;
+  --ed-shadow-poster: 0 1px 2px rgba(28, 25, 23, 0.08), 0 14px 36px rgba(28, 25, 23, 0.16);
+}
+
+/* Override the old global hover nudge (translateY(-1px) + brightness on
+   every button, including on touch where :hover sticks after a tap). */
+button:not(:disabled):hover {
+  transform: none;
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* Press feedback. `scale` (not `transform`) so it composes with any
+   transform a button already has. */
+.picker-modal button:not(:disabled):active {
+  scale: 0.97;
+}
+
+.picker-modal button {
+  transition:
+    scale var(--dur-press) var(--ease-out),
+    opacity var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+
+/* Modal entrance: rise + fade instead of popping in. */
+.picker-modal {
+  animation: editor-modal-in var(--dur-layout) var(--ease-move);
+}
+
+.picker-modal-backdrop {
+  animation: editor-fade-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes editor-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes editor-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.picker-modal-backdrop {
+  background: rgba(28, 25, 23, 0.38);
+  backdrop-filter: blur(2px);
+}
+
+.picker-modal {
+  background: var(--ed-surface);
+  color: var(--ed-ink);
+  border: 1px solid var(--ed-hair);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.22);
+}
+
+/* Quiet scrollbars (no white native bars). */
+.picker-modal * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ed-hair-strong) transparent;
+}
+
+.picker-modal *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.picker-modal *::-webkit-scrollbar-thumb {
+  background: var(--ed-hair-strong);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.picker-modal *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.picker-modal *::-webkit-scrollbar-button {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picker-modal,
+  .picker-modal *,
+  .picker-modal-backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .picker-modal button:not(:disabled):active {
+    scale: none;
+  }
+}

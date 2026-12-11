@@ -1,0 +1,17 @@
+/* Stylesheets of the /crear editor, imported by src/EditorRoute.tsx so
+   they ship with the editor's lazy chunk and the landing doesn't download
+   them. Same order as when they were all in index.css; they load after
+   the entry's base.css, legal.css and landing.css. editor-light.css must
+   stay last. */
+@import "./layout.css";
+@import "./forms.css";
+@import "./preview.css";
+@import "./info.css";
+@import "./footer.css";
+@import "./updates.css";
+@import "./export.css";
+@import "./ads.css";
+@import "./mobile.css";
+@import "./desktop.css";
+@import "./editor-polish.css";
+@import "./editor-light.css";

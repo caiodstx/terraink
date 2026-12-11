@@ -6,6 +6,7 @@ import {
   RESTORE_DESIGN_PATH,
   hasSavedDesign,
 } from "@/features/poster/infrastructure/savedDesign";
+import "@/styles/order-pages.css";
 
 const FALLBACK_CONTACT = "contacto@mapagrama.com";
 

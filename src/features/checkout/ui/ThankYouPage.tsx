@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { CONTACT_EMAIL } from "@/core/config";
 import { useOrderReference } from "../application/useOrderReference";
+import "@/styles/order-pages.css";
 
 const FALLBACK_CONTACT = "contacto@mapagrama.com";
 

@@ -6,7 +6,8 @@
    cache /fonts/ forever. Only the subsets a page uses are downloaded
    (unicode-range).
    Bebas Neue (a poster font) is no longer loaded on every page: the
-   editor loads it itself (src/styles/editor-fonts.css). */
+   editor loads it on demand like the other poster fonts
+   (core/fonts/googleFontsAdapter.ts). */
 /* Instrument Sans normal latin-ext */
 @font-face {
   font-family: "Instrument Sans";
@@ -105,6 +106,9 @@
   --dur-layout: 320ms;
   --brass: #ab8a21;
   --brass-light: #7d5d1c;
+
+  /* The site has a light theme only: native controls and scrollbars too. */
+  color-scheme: light;
 }
 
 *,

@@ -1,7 +1,0 @@
-/* Loaded only with the editor (imported by src/EditorRoute.tsx).
-   Bebas Neue is a poster font. The editor asks Google Fonts for poster fonts
-   on demand (core/fonts/googleFontsAdapter.ts), but that request uses the
-   font picker's value "Bebas neue", which Google rejects (400): it only
-   rendered because base.css used to import Bebas Neue on every page. Kept
-   here so that keeps working, without the landing paying for it. */
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");

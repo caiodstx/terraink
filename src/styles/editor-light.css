@@ -10,19 +10,8 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --ed-canvas: #f3efe7;
-  --ed-surface: #fbf9f5;
-  --ed-card: #ffffff;
-  --ed-hair: #e4ddd2;
-  --ed-hair-strong: #d6cdbf;
-  --ed-ink: #1c1917;
-  --ed-ink-2: #57534e;
-  --ed-muted: #8c857b;
-  --ed-brass: #9a7438;
-  --ed-brass-soft: #f3ead8;
-  --ed-radius: 4px;
-  --ed-shadow-poster: 0 1px 2px rgba(28, 25, 23, 0.08), 0 14px 36px rgba(28, 25, 23, 0.16);
-
+  /* The --ed-* palette itself is in controls-skin.css (entry chunk):
+     the shared modal uses it on every route. */
   --ink: var(--ed-ink);
   --panel: var(--ed-surface);
   --line: var(--ed-hair);
@@ -48,33 +37,28 @@ body,
 }
 
 /* Quiet scrollbars everywhere in the editor (no white native bars). */
-.app-shell *,
-.picker-modal * {
+.app-shell * {
   scrollbar-width: thin;
   scrollbar-color: var(--ed-hair-strong) transparent;
 }
 
-.app-shell *::-webkit-scrollbar,
-.picker-modal *::-webkit-scrollbar {
+.app-shell *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-.app-shell *::-webkit-scrollbar-thumb,
-.picker-modal *::-webkit-scrollbar-thumb {
+.app-shell *::-webkit-scrollbar-thumb {
   background: var(--ed-hair-strong);
   border-radius: 8px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
-.app-shell *::-webkit-scrollbar-track,
-.picker-modal *::-webkit-scrollbar-track {
+.app-shell *::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.app-shell *::-webkit-scrollbar-button,
-.picker-modal *::-webkit-scrollbar-button {
+.app-shell *::-webkit-scrollbar-button {
   display: none;
 }
 
@@ -361,19 +345,6 @@ button.export-fab-trigger-desktop svg {
 /* ══════════════════════════════════════════════════════════════
    Buy modal
    ═══════════════════════════════════════════════════════════════ */
-
-.picker-modal-backdrop {
-  background: rgba(28, 25, 23, 0.38);
-  backdrop-filter: blur(2px);
-}
-
-.picker-modal {
-  background: var(--ed-surface);
-  color: var(--ed-ink);
-  border: 1px solid var(--ed-hair);
-  border-radius: 6px;
-  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.22);
-}
 
 .picker-modal-header {
   border-bottom: 1px solid var(--ed-hair);

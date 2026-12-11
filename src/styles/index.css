@@ -1,16 +1,13 @@
+/* Stylesheets of the entry chunk, so on every route: what the landing
+   ("/", pre-rendered) needs, plus the form controls and the modal shell
+   that every route shares (controls.css, then its light skin after
+   landing.css, the order the editor sheets used to give them). Each
+   other route brings its own sheets with its lazy chunk: editor.css
+   (/crear, from EditorRoute.tsx), order-pages.css (/pedido/*) and
+   review.css (/opinion). Vite waits for a chunk's CSS before it
+   renders the route, so they never paint unstyled. */
 @import "./base.css";
-@import "./layout.css";
-@import "./forms.css";
-@import "./preview.css";
-@import "./info.css";
-@import "./footer.css";
-@import "./updates.css";
-@import "./export.css";
-@import "./ads.css";
+@import "./controls.css";
 @import "./legal.css";
 @import "./landing.css";
-@import "./mobile.css";
-@import "./desktop.css";
-@import "./editor-polish.css";
-@import "./order-pages.css";
-@import "./editor-light.css";
+@import "./controls-skin.css";

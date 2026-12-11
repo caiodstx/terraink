@@ -1,0 +1,110 @@
+/* Base look of the form controls and the modal shell, shared by every
+   route: the landing's e-mail form and colour swatches and the legal
+   modal use them as much as the editor does. Moved here from forms.css
+   (same rules, same order) so the landing no longer needs the editor's
+   stylesheet. The editor's own refinements stay in its sheets, which
+   load after this one. */
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1f1914;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  width: 100%;
+  margin-top: 4px;
+  border: 1px solid rgba(88, 76, 64, 0.26);
+  border-radius: 10px;
+  background: rgba(241, 237, 233, 0.84);
+  padding: 9px 10px;
+  color: #100c09;
+  outline: none;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+input::placeholder {
+  color: #655b51;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus {
+  border-color: rgba(122, 100, 77, 0.82);
+  box-shadow: 0 0 0 3px rgba(148, 124, 101, 0.12);
+}
+
+.picker-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+  background: rgba(250, 247, 244, 0.74);
+  backdrop-filter: blur(3px);
+}
+
+.picker-modal {
+  width: min(560px, 100%);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(88, 76, 64, 0.42);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(242, 239, 236, 0.98);
+}
+
+.picker-modal--wide {
+  width: min(960px, 94vw);
+  box-shadow: 0 28px 52px rgba(28, 25, 23, 0.303);
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #c4ac94, #ab9075);
+  color: #080603;
+}
+
+@media (max-width: 760px) {
+  .picker-modal-backdrop {
+    padding: 8px;
+  }
+
+  .picker-modal {
+    max-height: 92vh;
+    padding: 10px;
+  }
+}

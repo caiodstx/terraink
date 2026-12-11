@@ -256,25 +256,11 @@
 
 /* ── Motion system ── */
 
-/* Override the old global hover nudge (translateY(-1px) + brightness on
-   every button, including on touch where :hover sticks after a tap). */
-button:not(:disabled):hover {
-  transform: none;
-  filter: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  button:not(:disabled):hover {
-    filter: brightness(1.05);
-  }
-}
-
 /* Press feedback. `scale` (not `transform`) so it composes with any
    transform a button already has. */
 /* Scoped to the editor and its modals: the landing has its own
    transform-based press rules and the two must not stack. */
-.app-shell button:not(:disabled):active,
-.picker-modal button:not(:disabled):active {
+.app-shell button:not(:disabled):active {
   scale: 0.97;
 }
 
@@ -284,8 +270,7 @@ button:not(:disabled):hover {
   scale: 0.98;
 }
 
-.app-shell button,
-.picker-modal button {
+.app-shell button {
   transition:
     scale var(--dur-press) var(--ease-out),
     opacity var(--dur-hover) var(--ease-out),
@@ -302,47 +287,14 @@ button:not(:disabled):hover {
     transform var(--dur-base) var(--ease-out);
 }
 
-/* Modal entrance: rise + fade instead of popping in. */
-.picker-modal {
-  animation: editor-modal-in var(--dur-layout) var(--ease-move);
-}
-
-.picker-modal-backdrop {
-  animation: editor-fade-in var(--dur-base) var(--ease-out);
-}
-
-@keyframes editor-modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes editor-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .app-shell *,
-  .picker-modal,
-  .picker-modal *,
-  .picker-modal-backdrop {
+  .app-shell * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 
-  .app-shell button:not(:disabled):active,
-  .picker-modal button:not(:disabled):active {
+  .app-shell button:not(:disabled):active {
     scale: none;
   }
 }

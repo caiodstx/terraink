@@ -13,6 +13,7 @@ import { CITIES } from "@/data/cities";
 import { GIFT_INTENTS } from "@/data/giftIntents";
 import { REVIEWS } from "@/data/reviews";
 import { STYLES } from "@/data/styles";
+import { exampleAvifSrcSet, LANDING_CARD_SIZES } from "@/shared/utils/exampleImage";
 
 const WALL_PHOTOS = [
   { image: "hero-valencia", city: "Valencia", detail: "Marco negro" },
@@ -281,6 +282,11 @@ export default function LandingPage() {
                       router (scripts/generate-city-pages.mjs). */}
                   <a href={`/estilo/${slug}/`} className="lp-style-media">
                     <picture>
+                      <source
+                        type="image/avif"
+                        srcSet={exampleAvifSrcSet(`/assets/examples/gijon-${themeId}`)}
+                        sizes={LANDING_CARD_SIZES}
+                      />
                       <source srcSet={`/assets/examples/gijon-${themeId}.webp`} type="image/webp" />
                       <img
                         src={`/assets/examples/gijon-${themeId}.jpg`}
@@ -329,6 +335,11 @@ export default function LandingPage() {
                 >
                   <div className="lp-wall-img">
                     <picture>
+                      <source
+                        type="image/avif"
+                        srcSet={exampleAvifSrcSet(`/assets/examples/mockups/${image}`)}
+                        sizes={LANDING_CARD_SIZES}
+                      />
                       <source srcSet={`/assets/examples/mockups/${image}.webp`} type="image/webp" />
                       <img
                         src={`/assets/examples/mockups/${image}.jpg`}

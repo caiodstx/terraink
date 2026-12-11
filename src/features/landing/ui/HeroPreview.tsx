@@ -4,6 +4,7 @@ import { trackEvent } from "@/core/analytics";
 import { STYLES } from "@/data/styles";
 import { FRAME_TEXTURE_URL } from "@/features/checkout/domain/frameAssets";
 import type { FrameColor } from "@/features/checkout/domain/types";
+import { exampleAvifSrcSet, HERO_IMAGE_SIZES } from "@/shared/utils/exampleImage";
 import SegmentedControl from "./SegmentedControl";
 
 // Background + main-road colour of each featured theme (from
@@ -37,11 +38,36 @@ const FRAME_CAPTION: Record<FrameChoice, string> = {
 
 export const DEFAULT_HERO_THEME = "midnight_blue";
 
-const imageFor = (themeId: string) => `/assets/examples/gijon-${themeId}.webp`;
+const imageBase = (themeId: string) => `/assets/examples/gijon-${themeId}`;
 
+// AVIF in three widths (the hero is 290 CSS px at most), WebP for browsers
+// without AVIF. scripts/prerender-landing.mjs preloads the default theme
+// with this same srcset and sizes.
+function HeroSource({ themeId }: { themeId: string }) {
+  return <source type="image/avif" srcSet={exampleAvifSrcSet(imageBase(themeId))} sizes={HERO_IMAGE_SIZES} />;
+}
+
+const preloaded = new Set<string>();
+
+// Warms the cache on hover/focus so the swatch click swaps at once. A hidden
+// <picture> (images still load under display:none) lets the browser pick
+// the same format and width it will pick for the visible one; new Image()
+// can only take one format.
 function preload(themeId: string) {
-  const img = new Image();
-  img.src = imageFor(themeId);
+  if (preloaded.has(themeId)) return;
+  preloaded.add(themeId);
+  const picture = document.createElement("picture");
+  picture.hidden = true;
+  const source = document.createElement("source");
+  source.type = "image/avif";
+  source.srcset = exampleAvifSrcSet(imageBase(themeId));
+  source.sizes = HERO_IMAGE_SIZES;
+  const img = document.createElement("img");
+  img.alt = "";
+  img.onload = img.onerror = () => picture.remove();
+  img.src = `${imageBase(themeId)}.webp`;
+  picture.append(source, img);
+  document.body.append(picture);
 }
 
 // The same Gijón map rendered in each of the 8 featured styles, so the
@@ -77,27 +103,31 @@ export default function HeroPreview() {
         >
           <div className="lp-hero-poster">
             {previousThemeId && previousThemeId !== themeId ? (
-              <img
-                key={`prev-${previousThemeId}`}
-                className="lp-hero-img is-under"
-                src={imageFor(previousThemeId)}
-                alt=""
-                aria-hidden="true"
-              />
+              <picture key={`prev-${previousThemeId}`}>
+                <HeroSource themeId={previousThemeId} />
+                <img
+                  className="lp-hero-img is-under"
+                  src={`${imageBase(previousThemeId)}.webp`}
+                  alt=""
+                  aria-hidden="true"
+                />
+              </picture>
             ) : null}
-            <img
-              key={themeId}
-              className={`lp-hero-img${loadedThemeId === themeId ? " is-loaded" : ""}`}
-              src={imageFor(themeId)}
-              width={900}
-              height={1200}
-              // React 18 doesn't know fetchPriority; pass the raw attribute.
-              {...{ fetchpriority: "high" }}
-              alt={`Póster de mapa de Gijón en estilo ${style.name}`}
-              onLoad={() => {
-                setLoadedThemeId(themeId);
-              }}
-            />
+            <picture key={themeId}>
+              <HeroSource themeId={themeId} />
+              <img
+                className={`lp-hero-img${loadedThemeId === themeId ? " is-loaded" : ""}`}
+                src={`${imageBase(themeId)}.webp`}
+                width={900}
+                height={1200}
+                // React 18 doesn't know fetchPriority; pass the raw attribute.
+                {...{ fetchpriority: "high" }}
+                alt={`Póster de mapa de Gijón en estilo ${style.name}`}
+                onLoad={() => {
+                  setLoadedThemeId(themeId);
+                }}
+              />
+            </picture>
           </div>
         </div>
       </div>

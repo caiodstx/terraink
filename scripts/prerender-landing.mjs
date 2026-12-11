@@ -22,6 +22,7 @@
 import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { exampleAvifSrcSet, HERO_IMAGE_SIZES } from "../src/shared/utils/exampleImage.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -32,7 +33,8 @@ const manifestPath = join(manifestDir, "manifest.json");
 
 const EDITOR_ENTRY = "src/EditorRoute.tsx";
 const EDITOR_CHUNK_NAME = "EditorRoute";
-const HERO_IMAGE = "/assets/examples/gijon-midnight_blue.webp";
+// Default hero theme (DEFAULT_HERO_THEME in HeroPreview.tsx).
+const HERO_IMAGE = "/assets/examples/gijon-midnight_blue";
 // Placeholder comment in index.html, early in <head>, swapped per file.
 const ROUTE_PRELOADS_MARKER = /<!-- route-preloads:[\s\S]*?-->/;
 
@@ -113,7 +115,10 @@ const landingHtml = render();
 // before the CSS and the entry chunk are parsed. Do not preload the
 // heading font (Newsreader, 132 KB) here as well: on a slow 4G phone it
 // competes with the hero image and pushed LCP back by ~0.6 s.
-const heroPreload = `<link rel="preload" as="image" href="${HERO_IMAGE}" type="image/webp" fetchpriority="high">`;
+// Same srcset and sizes as the hero's AVIF <source>, or the browser would
+// fetch the image twice. Browsers without AVIF skip it (type) and still
+// get the WebP from the <picture>, unpreloaded.
+const heroPreload = `<link rel="preload" as="image" type="image/avif" imagesrcset="${exampleAvifSrcSet(HERO_IMAGE)}" imagesizes="${HERO_IMAGE_SIZES}" fetchpriority="high">`;
 const landingDoc = builtHtml
   .replace(ROUTE_PRELOADS_MARKER, heroPreload)
   .replace('<div id="root"></div>', `<div id="root">${landingHtml}</div>`);

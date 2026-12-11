@@ -14,6 +14,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { CITIES } from "../src/data/cities.ts";
 import { GIFT_INTENTS } from "../src/data/giftIntents.ts";
 import { STYLES } from "../src/data/styles.ts";
+import EXAMPLE_IMAGE_SIZES from "../src/data/exampleImages.json" with { type: "json" };
+import { exampleAvifSrcSet, SEO_PREVIEW_SIZES } from "../src/shared/utils/exampleImage.ts";
 
 const SITE_URL = "https://mapagrama.com";
 // The only 3 cities with a real poster-in-a-room photo (Smartmockups, shot
@@ -94,6 +96,25 @@ const jsonLd = (data) =>
 // Product + AggregateOffer: 2 lámina variants + 6 framed (2 sizes × 3
 // frames) = 8 offers, 29–89 €. No aggregateRating/review on purpose: only
 // add one once there are real, collected reviews (meta 01's /opinion).
+// The poster preview of an SEO page: AVIF in three widths, WebP, then the
+// JPEG. On a phone it starts inside the first screen and is usually the
+// LCP element, so it is not lazy: lazy waited for layout and the image
+// finished ~0.8 s later on a slow 4G phone. No fetchpriority="high" either:
+// it sits below the heading, and over HTTP/2 that would put it ahead of
+// the stylesheet and the fonts.
+// `name` is a key of src/data/exampleImages.json (scripts/process-examples.mjs),
+// which also gives the width/height attributes.
+function previewPicture(name, alt) {
+  const size = EXAMPLE_IMAGE_SIZES[name];
+  if (!size) throw new Error(`${name}: not in src/data/exampleImages.json — run bun run process:examples`);
+  const base = `/assets/examples/${name}`;
+  return `<picture>
+        <source type="image/avif" srcset="${exampleAvifSrcSet(base)}" sizes="${SEO_PREVIEW_SIZES}" />
+        <source type="image/webp" srcset="${base}.webp" />
+        <img src="${base}.jpg" alt="${alt}" width="${size[0]}" height="${size[1]}" />
+      </picture>`;
+}
+
 function productJsonLd({ name, description, url, image }) {
   return jsonLd({
     "@context": "https://schema.org",
@@ -217,10 +238,7 @@ function pageHtml(city) {
       : `${SITE_URL}/assets/banner.jpg`;
 
   const previewBlock = city.hasExample
-    ? `<picture>
-        <source srcset="/assets/examples/${city.slug}.webp" type="image/webp" />
-        <img src="/assets/examples/${city.slug}.jpg" alt="Póster de mapa de ${city.name}" loading="lazy" />
-      </picture>`
+    ? previewPicture(city.slug, `Póster de mapa de ${city.name}`)
     : "";
 
   const otherCities = CITIES.filter((c) => c.slug !== city.slug);
@@ -470,7 +488,7 @@ function giftPageHtml(gift) {
       </section>
 
       <div class="seo-preview">
-        <img src="/assets/examples/mockups/${gift.mockupSlug}.jpg" alt="${gift.title}" loading="lazy" />
+        ${previewPicture(`mockups/${gift.mockupSlug}`, gift.title)}
       </div>
 
       <section class="seo-why">
@@ -617,7 +635,7 @@ function stylePageHtml(style) {
       </section>
 
       <div class="seo-preview">
-        <img src="${ogImage}" alt="${style.title}" loading="lazy" />
+        ${previewPicture(`gijon-${style.themeId}`, style.title)}
       </div>
 
       <section class="seo-why">

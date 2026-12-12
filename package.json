@@ -6,7 +6,7 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "bunx --bun vite --host",
-    "build": "bun run scripts/generate-city-pages.mjs && bunx --bun vite build && bun run build:ssr && bun run prerender:landing",
+    "build": "bun run scripts/generate-city-pages.mjs && bunx --bun vite build && bun run build:ssr && bun run prerender:landing && bun run scripts/precompress.mjs",
     "build:ssr": "bunx --bun vite build --ssr src/entry-server.tsx --outDir dist-ssr",
     "prerender:landing": "bun run scripts/prerender-landing.mjs",
     "preview": "bunx --bun vite preview --host",

@@ -20,7 +20,25 @@ llega, dónde se queda y cuántos compran?* Eso lo responde Umami. Cuando
 migres a la VPS, OpenTelemetry en la API (Hono) es el siguiente paso
 natural.
 
-## 1-3. Cómo está montado en el NAS (2026-12-10)
+## 0. Desde el 2026-12-15: Umami Cloud
+
+La analítica está en **Umami Cloud** (plan Hobby). El panel se abre en
+https://cloud.umami.is. El Umami propio del NAS (apartados 1-3 y 7) queda
+como histórico del 10 al 15 de diciembre.
+
+- La web sigue cargando el tracker desde su propio dominio. La etiqueta es
+  `<script src="/u/script.js" data-website-id="817cd6af-…" data-host-url="/u">`,
+  y el nginx de entrada (`mapagrama-api/nginx/locations.conf`) reenvía
+  `/u/script.js` a `cloud.umami.is` y `/u/api/send` a `gateway.umami.is`.
+  Así los bloqueadores que filtran `umami.is` no se comen las visitas.
+- La IP del visitante viaja en `X-Forwarded-For`, tomada de
+  `CF-Connecting-IP`. Sin ella, todas las visitas saldrían con la IP del NAS.
+- El servicio `frontend` lleva `UMAMI_WEBSITE_ID`, `UMAMI_SCRIPT_URL=/u/script.js`
+  y `UMAMI_HOST_URL=/u`. En el NAS, la plantilla `nginx.conf` se monta desde
+  el repo, así que no hace falta reconstruir la imagen para cambiarla.
+- Volcado final del Umami propio: `stacks/mapagrama-analytics/final/umami-final-2026-12-15.sql.gz`.
+
+## 1-3. Cómo estaba montado en el NAS (2026-12-10, sustituido)
 
 - Stack `mapagrama-analytics` en `/zettos/pool/1/homelab/stacks/`: el
   `docker-compose.yml` de este directorio adaptado (Umami **3.5.1** fijado,
@@ -146,6 +164,11 @@ nuestros propios servidores, que no utiliza cookies ni almacena datos
 personales". Hecho: la política de privacidad lo nombra desde el
 2026-12-10 (`legal/privacy.md` en R2; la versión anterior está en
 `legal/archive/`).
+
+**Actualizada el 2026-12-15 por el paso a Umami Cloud:** nombra a Umami
+Cloud y a Umami Software como encargado, con los datos en la UE, y explica
+que la IP se recibe pero no se guarda. La versión del 10/12 está en
+`legal/archive/privacy-2026-12-10.md`.
 
 ## Cuando migres a la VPS
 

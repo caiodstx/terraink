@@ -10,6 +10,16 @@ export async function fetchCatalog(): Promise<CatalogResponse> {
   return res.json();
 }
 
+/** "Avísame cuando vuelva" on a sold-out frame. */
+export async function createStockAlert(variantId: string, email: string): Promise<void> {
+  const res = await fetchAdapter.post(`${API_BASE_URL}/stock-alerts`, JSON.stringify({ variantId, email }), {
+    headers: { "Content-Type": "application/json" },
+  });
+  if (!res.ok) {
+    throw new Error(`No se pudo guardar el aviso (${res.status}).`);
+  }
+}
+
 export interface UploadDesignResult {
   designId: string;
   format: string;

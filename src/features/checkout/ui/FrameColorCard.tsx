@@ -13,15 +13,17 @@ export const FRAME_COLOR_SWATCH: Record<FrameColor, string> = {
 interface FrameColorCardProps {
   frameColor: FrameColor;
   isSelected: boolean;
+  soldOut?: boolean;
   onClick: () => void;
 }
 
 export default function FrameColorCard({
   frameColor,
   isSelected,
+  soldOut = false,
   onClick,
 }: FrameColorCardProps) {
-  const className = ["buy-modal-frame-card", isSelected ? "is-selected" : ""]
+  const className = ["buy-modal-frame-card", isSelected ? "is-selected" : "", soldOut ? "is-sold-out" : ""]
     .filter(Boolean)
     .join(" ");
 
@@ -31,7 +33,7 @@ export default function FrameColorCard({
       className={className}
       onClick={onClick}
       aria-pressed={isSelected}
-      aria-label={FRAME_COLOR_LABEL[frameColor]}
+      aria-label={soldOut ? `${FRAME_COLOR_LABEL[frameColor]}, agotado` : FRAME_COLOR_LABEL[frameColor]}
     >
       <span
         className="buy-modal-frame-card-swatch"
@@ -40,6 +42,7 @@ export default function FrameColorCard({
           backgroundImage: `url(${FRAME_SELECTOR_URL[frameColor]})`,
         }}
       />
+      {soldOut ? <span className="buy-modal-frame-card-tag">Agotado</span> : null}
       <p className="buy-modal-frame-card-name">{FRAME_COLOR_LABEL[frameColor]}</p>
     </button>
   );

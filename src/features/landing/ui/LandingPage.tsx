@@ -46,7 +46,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "¿Qué tamaños y acabados hay?",
     answer:
-      "Póster de 30×40 o 50×70 cm en papel mate de 200 g/m², sin marco o enmarcado en madera natural, negro o dorado.",
+      "Póster de 30×40 o 50×70 cm en papel mate de 200 g/m², sin marco o enmarcado en madera natural o negro.",
   },
   {
     question: "¿Viene listo para colgar?",
@@ -152,7 +152,7 @@ function QualityFigure() {
         <circle cx="72" cy="70" r="2.5" fill="#9A733A" />
         <polyline points="72,70 370,70" fill="none" stroke="#9A733A" strokeWidth="0.9" />
         <text x="380" y="68" fontWeight="600">Marco de madera natural</text>
-        <text x="380" y="84" fill="#6E6459" fontSize="10.5">o negro / dorado</text>
+        <text x="380" y="84" fill="#6E6459" fontSize="10.5">o aluminio negro</text>
         <circle cx="150" cy="110" r="2.5" fill="#9A733A" />
         <polyline points="150,110 370,145" fill="none" stroke="#9A733A" strokeWidth="0.9" />
         <text x="380" y="143" fontWeight="600">Frontal transparente</text>
@@ -382,7 +382,7 @@ export default function LandingPage() {
                 </div>
                 <div>
                   <dt>Marcos</dt>
-                  <dd>Madera natural, negro o dorado</dd>
+                  <dd>Madera natural o negro</dd>
                 </div>
                 <div>
                   <dt>Producción</dt>

@@ -1,4 +1,4 @@
-import type { FrameColor, PosterKind } from "./types";
+import type { CatalogVariant, FrameColor, PosterKind } from "./types";
 
 // Mirrors mapagrama-api/src/catalog.ts's key scheme (poster-{size} /
 // framed-{size}-{frameColor} / digital-{size}). Kept in sync by hand — no shared package
@@ -23,4 +23,8 @@ export function resolveVariantId(
   if (kind === "digital") return `digital-${size}`;
   if (!frameColor) return null;
   return `framed-${size}-${frameColor}`;
+}
+
+export function isSoldOut(variants: CatalogVariant[], variantId: string | null): boolean {
+  return variants.find((variant) => variant.id === variantId)?.soldOut === true;
 }

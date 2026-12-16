@@ -112,7 +112,7 @@ export default function PricingSection() {
             </ul>
             <p className="lp-note">
               {finish === "framed"
-                ? "Marco de madera natural, negro o dorado, al mismo precio. Llega montado."
+                ? "Marco de madera natural o negro, al mismo precio. Llega montado."
                 : "Papel mate de 200 g/m², listo para enmarcar en un marco estándar."}
             </p>
             <p className="lp-note lp-note--digital">

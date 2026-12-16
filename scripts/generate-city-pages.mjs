@@ -68,7 +68,7 @@ const HOW_STEPS = [
 const COMMON_FAQS = [
   {
     q: "¿Qué tamaños y acabados hay?",
-    a: "Dos tamaños: 30×40 cm y 50×70 cm. Puedes pedir solo la lámina (29 € o 44 €) o enmarcada en madera natural, negro o dorado (59 € o 89 €). Los tres marcos cuestan lo mismo.",
+    a: "Dos tamaños: 30×40 cm y 50×70 cm. Puedes pedir solo la lámina (29 € o 44 €) o enmarcada en madera natural o negro (59 € o 89 €). Los dos marcos cuestan lo mismo.",
   },
   {
     q: "¿En qué papel se imprime?",
@@ -216,7 +216,7 @@ function nearestCities(city, count = 6) {
     .map(({ c }) => c);
 }
 
-const PRICE_NOTE = `<p class="seo-pricing-note">Envío a España incluido · Marco en madera natural, negro o dorado, mismo precio</p>`;
+const PRICE_NOTE = `<p class="seo-pricing-note">Envío a España incluido · Marco en madera natural o negro, mismo precio</p>`;
 
 function pageHtml(city) {
   const title = `Póster de mapa de ${city.name} personalizado | Mapagrama`;

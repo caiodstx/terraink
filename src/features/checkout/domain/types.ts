@@ -10,6 +10,8 @@ export interface CatalogVariant {
   frameColor?: FrameColor;
   /** Older APIs don't send it: treat a missing kind as "print". */
   kind?: "print" | "digital";
+  /** Gelato has none left: shown, but can't be bought. Older APIs don't send it. */
+  soldOut?: boolean;
 }
 
 export interface CatalogResponse {

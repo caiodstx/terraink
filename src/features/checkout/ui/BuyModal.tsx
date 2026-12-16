@@ -8,12 +8,15 @@ import { trackEvent } from "@/core/services";
 import { useCatalog } from "../application/useCatalog";
 import { useCheckout } from "../application/useCheckout";
 import { useDesignThumbnail } from "../application/useDesignThumbnail";
-import { resolveVariantId } from "../domain/variantResolver";
+import { isSoldOut, resolveVariantId } from "../domain/variantResolver";
 import FrameColorCard from "./FrameColorCard";
+import StockAlertForm from "./StockAlertForm";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
+import { FRAME_COLOR_LABEL } from "../domain/frameAssets";
 import type { FrameColor, PosterKind } from "../domain/types";
 
 const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "gold"];
+
 const SECOND_CITY_DISCOUNT = 0.2;
 // Fallback if the API doesn't send it yet (mapagrama-api/src/catalog.ts).
 const DEFAULT_DIGITAL_ADDON_CENTS = 500;
@@ -93,6 +96,9 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
     [variants, variantId],
   );
 
+  const soldOut = isSoldOut(variants, variantId);
+  const sizeLabel = SIZE_OPTIONS.find((opt) => opt.layoutId === state.form.layout)?.label ?? "";
+
   // The three frames cost the same, so "Enmarcado" shows one price.
   const framedVariantId = resolveVariantId(state.form.layout, "framed", "natural-wood");
 
@@ -127,6 +133,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
 
   const canBuy =
     Boolean(selectedVariant) &&
+    !soldOut &&
     !isProcessing &&
     (isDigital || !secondCityEnabled || Boolean(secondCity)) &&
     (!needsConsent || digitalConsent);
@@ -202,7 +209,9 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
       >
         {isProcessing
           ? "Preparando el pago…"
-          : selectedVariant
+          : soldOut
+            ? "Marco agotado"
+            : selectedVariant
             ? `Finalizar compra · ${priceFormatter.format(totalPriceCents / 100)} →`
             : "Finalizar compra"}
       </button>
@@ -345,10 +354,18 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                     key={color}
                     frameColor={color}
                     isSelected={frameColor === color}
+                    soldOut={isSoldOut(variants, resolveVariantId(state.form.layout, "framed", color))}
                     onClick={() => setFrameColor(color)}
                   />
                 ))}
               </div>
+              {soldOut && variantId ? (
+                <StockAlertForm
+                  key={variantId}
+                  variantId={variantId}
+                  productName={`marco ${FRAME_COLOR_LABEL[frameColor].toLowerCase()} de ${sizeLabel}`}
+                />
+              ) : null}
             </section>
           ) : null}
 

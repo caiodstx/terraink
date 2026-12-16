@@ -47,10 +47,9 @@ export function drawPosterText(
     ? `"${fontFamily}", "IBM Plex Mono", monospace`
     : '"IBM Plex Mono", monospace';
 
-  const dimScale = Math.max(
-    0.45,
-    Math.min(width, height) / TEXT_DIMENSION_REFERENCE_PX,
-  );
+  // No minimum: the low-res previews must keep the print file's proportions,
+  // or long titles get cut off at the edges (tests/posterText.test.ts).
+  const dimScale = Math.min(width, height) / TEXT_DIMENSION_REFERENCE_PX;
   const attributionFontSize = ATTRIBUTION_FONT_BASE_PX * dimScale;
 
   if (showPosterText) {

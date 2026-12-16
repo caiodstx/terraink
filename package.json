@@ -11,6 +11,7 @@
     "prerender:landing": "bun run scripts/prerender-landing.mjs",
     "preview": "bunx --bun vite preview --host",
     "typecheck": "tsc --noEmit",
+    "test": "bun test",
     "showcase:grid": "node scripts/combine-showcase-grid.mjs",
     "seo:cities": "bun run scripts/generate-city-pages.mjs",
     "render:cities": "bun run scripts/render-city-posters.mjs",

@@ -5,6 +5,17 @@
 import { parseHex } from "@/shared/utils/color";
 export const TEXT_DIMENSION_REFERENCE_PX = 3600;
 
+/** Title and body fonts when the buyer hasn't picked one, and the fallback
+ *  when they have. Self-hosted in styles/poster-fonts.css and loaded before
+ *  exporting by core/fonts/posterFonts.ts. */
+export function titleFontStack(fontFamily?: string): string {
+  return `${fontFamily ? `"${fontFamily}", ` : ""}"Arimo", sans-serif`;
+}
+
+export function bodyFontStack(fontFamily?: string): string {
+  return `${fontFamily ? `"${fontFamily}", ` : ""}"IBM Plex Mono", monospace`;
+}
+
 export const TEXT_CITY_Y_RATIO = 0.845;
 export const TEXT_DIVIDER_Y_RATIO = 0.875;
 export const TEXT_COUNTRY_Y_RATIO = 0.9;

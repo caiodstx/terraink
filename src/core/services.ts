@@ -24,6 +24,8 @@ export const reverseGeocodeCoordinates = nominatim.reverseGeocode;
 export const ensureGoogleFont =
   googleFontsAdapter.ensureFont.bind(googleFontsAdapter);
 
+export { ensurePosterFonts } from "@/core/fonts/posterFonts";
+
 /* ── Poster compositing ── */
 
 export { compositeExport } from "@/features/poster/infrastructure/renderer";

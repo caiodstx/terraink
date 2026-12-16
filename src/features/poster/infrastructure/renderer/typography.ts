@@ -17,6 +17,8 @@ import {
   DEDICATION_FONT_BASE_PX,
   ATTRIBUTION_FONT_BASE_PX,
   isLatinScript,
+  titleFontStack,
+  bodyFontStack,
   formatCityLabel,
   computeCityFontScale,
   computeAttributionColor,
@@ -40,12 +42,8 @@ export function drawPosterText(
   const landColor = theme.map?.land || "#808080";
   const creditsColor = computeAttributionColor(textColor, landColor, showOverlay);
   const creditsAlpha = showOverlay ? 0.55 : 0.9;
-  const titleFontFamily = fontFamily
-    ? `"${fontFamily}", "Space Grotesk", sans-serif`
-    : '"Space Grotesk", sans-serif';
-  const bodyFontFamily = fontFamily
-    ? `"${fontFamily}", "IBM Plex Mono", monospace`
-    : '"IBM Plex Mono", monospace';
+  const titleFontFamily = titleFontStack(fontFamily);
+  const bodyFontFamily = bodyFontStack(fontFamily);
 
   // No minimum: the low-res previews must keep the print file's proportions,
   // or long titles get cut off at the edges (tests/posterText.test.ts).

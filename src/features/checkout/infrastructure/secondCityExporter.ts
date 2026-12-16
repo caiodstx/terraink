@@ -5,7 +5,7 @@ import { createOffscreenContainer, waitForMapIdle } from "@/features/export/infr
 import { compositeExport } from "@/features/poster/infrastructure/renderer";
 import { resolveCanvasSize } from "@/features/poster/infrastructure/renderer/canvas";
 import { distanceToZoom } from "@/features/map/application/useMapSync";
-import { createPngBlob } from "@/core/services";
+import { createPngBlob, ensurePosterFonts } from "@/core/services";
 import { CM_PER_INCH, DEFAULT_CONTAINER_PX } from "@/core/config";
 import { releaseCanvas } from "@/shared/utils/canvas";
 
@@ -84,6 +84,10 @@ export async function exportSecondCityPoster(
     offscreenContainer.remove();
   }
 
+  await ensurePosterFonts(
+    params.fontFamily,
+    `${target.city} ${target.country} ${params.dedicationText ?? ""}`,
+  );
   const { canvas } = await compositeExport(mapCanvas, {
     theme: params.theme,
     center: { lat: target.lat, lon: target.lon },

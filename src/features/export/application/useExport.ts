@@ -8,7 +8,7 @@ import { compositeExport } from "@/features/poster/infrastructure/renderer";
 import { resolveCanvasSize } from "@/features/poster/infrastructure/renderer/canvas";
 import { releaseCanvas } from "@/shared/utils/canvas";
 import { getAllMarkerIcons } from "@/features/markers/infrastructure/iconRegistry";
-import { ensureGoogleFont } from "@/core/services";
+import { ensurePosterFonts } from "@/core/services";
 import {
   createPngBlob,
   createPdfBlobFromCanvas,
@@ -151,10 +151,12 @@ export function useExport() {
       dispatch({ type: "SET_EXPORT_STATUS", exporting: true });
 
       try {
-        // Ensure font is loaded before compositing text
-        if (form.showPosterText && form.fontFamily.trim()) {
-          await ensureGoogleFont(form.fontFamily.trim());
-        }
+        // Ensure the fonts are loaded before compositing text (the OSM
+        // attribution is drawn even without poster text)
+        await ensurePosterFonts(
+          form.fontFamily.trim(),
+          `${form.displayCity || form.location} ${form.displayCountry} ${form.dedicationText}`,
+        );
 
         const widthCm = Number(form.width) || DEFAULT_POSTER_WIDTH_CM;
         const heightCm = Number(form.height) || DEFAULT_POSTER_HEIGHT_CM;

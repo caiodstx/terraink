@@ -76,7 +76,7 @@ export interface FontOption {
 }
 
 export const FONT_OPTIONS: FontOption[] = [
-  { value: "", label: "Default (Space Grotesk)" },
+  { value: "", label: "Arimo (por defecto)" },
   { value: "Montserrat", label: "Montserrat" },
   { value: "Playfair Display", label: "Playfair Display" },
   { value: "Oswald", label: "Oswald" },

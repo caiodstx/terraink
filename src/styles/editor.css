@@ -3,6 +3,7 @@
    them. Same order as when they were all in index.css; they load after
    the entry's base.css, legal.css and landing.css. editor-light.css must
    stay last. */
+@import "./poster-fonts.css";
 @import "./layout.css";
 @import "./forms.css";
 @import "./preview.css";

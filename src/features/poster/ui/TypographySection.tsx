@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import { ensureGoogleFont } from "@/core/services";
 import type { PosterForm } from "@/features/poster/application/posterReducer";
 import type { FontOption } from "@/core/config";
+import { titleFontStack } from "@/features/poster/domain/textLayout";
 import {
   PLACEHOLDER_EXAMPLE_CITY,
   PLACEHOLDER_EXAMPLE_COUNTRY,
@@ -114,9 +115,7 @@ export default function TypographySection({
                 key={fontOption.value || "default"}
                 value={fontOption.value}
                 style={{
-                  fontFamily: fontOption.value
-                    ? `"${fontOption.value}", "Space Grotesk", sans-serif`
-                    : `"Space Grotesk", sans-serif`,
+                  fontFamily: titleFontStack(fontOption.value),
                 }}
               >
                 {fontOption.label}

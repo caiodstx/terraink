@@ -15,6 +15,8 @@ import {
   COORDS_FONT_BASE_PX,
   DEDICATION_FONT_BASE_PX,
   ATTRIBUTION_FONT_BASE_PX,
+  titleFontStack,
+  bodyFontStack,
   formatCityLabel,
   computeCityFontScale,
   computeAttributionColor,
@@ -54,12 +56,8 @@ export default function PosterTextOverlay({
 }: PosterTextOverlayProps) {
   const toCqMin = (px: number) => (px / TEXT_DIMENSION_REFERENCE_PX) * 100;
 
-  const titleFont = fontFamily
-    ? `"${fontFamily}", "Space Grotesk", sans-serif`
-    : '"Space Grotesk", sans-serif';
-  const bodyFont = fontFamily
-    ? `"${fontFamily}", "IBM Plex Mono", monospace`
-    : '"IBM Plex Mono", monospace';
+  const titleFont = titleFontStack(fontFamily);
+  const bodyFont = bodyFontStack(fontFamily);
 
   const cityLabel = formatCityLabel(city);
   const cityFontSize = `${toCqMin(CITY_FONT_BASE_PX) * computeCityFontScale(city)}cqmin`;

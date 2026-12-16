@@ -8,7 +8,9 @@ import { trackEvent } from "@/core/services";
 import { useCatalog } from "../application/useCatalog";
 import { useCheckout } from "../application/useCheckout";
 import { useDesignThumbnail } from "../application/useDesignThumbnail";
+import { useShippingEstimate } from "../application/useShippingEstimate";
 import { isSoldOut, resolveVariantId } from "../domain/variantResolver";
+import DeliveryEstimate from "./DeliveryEstimate";
 import FrameColorCard from "./FrameColorCard";
 import StockAlertForm from "./StockAlertForm";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
@@ -112,6 +114,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   const addonCents = digitalAddonCents ?? DEFAULT_DIGITAL_ADDON_CENTS;
   const hasSecondCity = !isDigital && secondCityEnabled && Boolean(secondCity);
   const hasAddon = !isDigital && digitalAddon;
+  const shippingEstimate = useShippingEstimate(open && !isDigital && !soldOut ? variantId : null, hasSecondCity);
   const totalPriceCents =
     (selectedVariant?.priceCents ?? 0) +
     (hasSecondCity ? secondCityPriceCents ?? 0 : 0) +
@@ -466,6 +469,8 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               )}
             </div>
           ) : null}
+
+          <DeliveryEstimate estimate={shippingEstimate} />
 
           {isLoading ? <p className="buy-modal-status">Cargando precios…</p> : null}
           {catalogError ? <p className="buy-modal-error">{catalogError}</p> : null}

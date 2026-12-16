@@ -41,7 +41,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "¿Cuánto tarda en llegar?",
     answer:
-      "Se imprime bajo pedido en España o la UE en cuanto se confirma el pago. Cuando sale de imprenta te mandamos por correo el enlace de seguimiento y la fecha estimada de entrega.",
+      "Se imprime bajo pedido en España o la UE en cuanto se confirma el pago. Antes de pagar ves la fecha estimada del envío normal, que va incluido, y puedes elegir el exprés por 4,95 € si llega antes. Cuando sale de imprenta te mandamos por correo el enlace de seguimiento.",
   },
   {
     question: "¿Qué tamaños y acabados hay?",

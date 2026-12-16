@@ -1,11 +1,21 @@
 import { fetchAdapter } from "@/core/http/fetchAdapter";
 import { API_BASE_URL } from "@/core/config";
-import type { CatalogResponse } from "../domain/types";
+import type { CatalogResponse, ShippingEstimate } from "../domain/types";
 
 export async function fetchCatalog(): Promise<CatalogResponse> {
   const res = await fetchAdapter.get(`${API_BASE_URL}/catalog`);
   if (!res.ok) {
     throw new Error(`No se pudo cargar el catálogo (${res.status}).`);
+  }
+  return res.json();
+}
+
+/** Delivery dates for a printed product; `second`: with a second city. */
+export async function fetchShippingEstimate(variantId: string, second: boolean): Promise<ShippingEstimate> {
+  const query = new URLSearchParams({ variantId, ...(second ? { second: "1" } : {}) });
+  const res = await fetchAdapter.get(`${API_BASE_URL}/shipping-estimate?${query}`);
+  if (!res.ok) {
+    throw new Error(`No se pudieron cargar los plazos (${res.status}).`);
   }
   return res.json();
 }

@@ -1825,6 +1825,43 @@ p.buy-modal-stock-alert {
   text-decoration: underline;
 }
 
+.buy-modal-delivery {
+  padding: 12px 14px;
+  border: 1px solid rgba(31, 24, 18, 0.14);
+  border-radius: var(--ed-radius, 10px);
+  color: rgba(31, 24, 18, 0.9);
+}
+
+.buy-modal-delivery h4 {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+}
+
+.buy-modal-delivery dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.buy-modal-delivery dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.buy-modal-delivery dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.buy-modal-delivery p {
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  color: rgba(31, 24, 18, 0.65);
+}
+
 .buy-modal-second-city-search {
   position: relative;
 }

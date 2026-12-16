@@ -76,7 +76,7 @@ const COMMON_FAQS = [
   },
   {
     q: "¿Cuánto cuesta el envío y cuándo llega?",
-    a: "El envío a España va incluido en el precio. Lo imprimimos bajo pedido y, en cuanto sale de imprenta, te mandamos por correo el número de seguimiento y la fecha estimada de entrega.",
+    a: "El envío normal a España va incluido en el precio. Si quieres recibirlo antes, puedes elegir el exprés por 4,95 € cuando esté disponible. Ves las fechas estimadas antes de pagar y, en cuanto sale de imprenta, te mandamos por correo el número de seguimiento.",
   },
   {
     q: "¿Puedo devolverlo?",
@@ -753,7 +753,7 @@ function shippingReturnsPageHtml() {
           </div>
           <div class="seo-why-card">
             <strong>Plazos y seguimiento</strong>
-            <p>Enviamos a direcciones de España y el envío va incluido en el precio. En cuanto tu póster sale de imprenta te mandamos un correo con el número de seguimiento y la fecha estimada de entrega que da el transportista.</p>
+            <p>Enviamos a direcciones de España y el envío normal va incluido en el precio. Cuando está disponible, puedes elegir el exprés por 4,95 € en la página de pago. Ves las fechas estimadas de los dos antes de pagar. En cuanto tu póster sale de imprenta te mandamos un correo con el número de seguimiento y la fecha estimada de entrega que da el transportista.</p>
           </div>
         </div>
       </section>

@@ -19,3 +19,10 @@ export interface CatalogResponse {
   /** Price of "+ archivo digital" on a printed order. */
   digitalAddonCents?: number;
 }
+
+/** "entre el 28 y el 31 de diciembre", or null when there is no date to give. */
+export interface ShippingEstimate {
+  normal: string | null;
+  express: string | null;
+  expressCents: number;
+}

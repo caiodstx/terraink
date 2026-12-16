@@ -1789,7 +1789,7 @@ p.buy-modal-stock-alert {
   gap: 8px;
 }
 
-.buy-modal-stock-alert-fields input {
+.buy-modal-stock-alert .buy-modal-stock-alert-fields input[type="email"] {
   flex: 1;
   min-width: 0;
   margin: 0;

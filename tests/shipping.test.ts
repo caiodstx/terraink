@@ -14,14 +14,14 @@ test("shows both dates, the price of express and where to choose", () => {
   expect(html).toContain(normal);
   expect(html).toContain(express);
   expect(html.replace(/\s/g, " ")).toContain("4,95 €");
-  expect(html).toContain("página de pago");
+  expect(html).toContain("al pagar");
 });
 
 test("express isn't mentioned when it can't be bought", () => {
   const html = render({ normal, express: null, expressCents: 495 });
   expect(html).toContain(normal);
   expect(html).not.toContain("exprés");
-  expect(html).not.toContain("página de pago");
+  expect(html).not.toContain("al pagar");
 });
 
 test("no dates, no block: nothing is promised", () => {

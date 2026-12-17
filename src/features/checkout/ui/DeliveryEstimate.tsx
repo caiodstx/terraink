@@ -10,17 +10,16 @@ export default function DeliveryEstimate({ estimate }: { estimate: ShippingEstim
       <h4>Entrega estimada</h4>
       <dl>
         <div>
-          <dt>Envío normal · incluido</dt>
+          <dt>Normal · incluido</dt>
           <dd>{estimate.normal}</dd>
         </div>
         {estimate.express ? (
           <div>
-            <dt>Envío exprés · +{priceFormatter.format(estimate.expressCents / 100)}</dt>
+            <dt>Exprés · +{priceFormatter.format(estimate.expressCents / 100)} al pagar</dt>
             <dd>{estimate.express}</dd>
           </div>
         ) : null}
       </dl>
-      {estimate.express ? <p>Eliges el envío en la página de pago.</p> : null}
     </section>
   );
 }

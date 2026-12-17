@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import PickerModal from "@/shared/ui/PickerModal";
+import { ExpandIcon } from "@/shared/ui/Icons";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { useFormHandlers } from "@/features/poster/application/useFormHandlers";
 import { useLocationAutocomplete } from "@/features/location/application/useLocationAutocomplete";
@@ -12,10 +13,12 @@ import { useShippingEstimate } from "../application/useShippingEstimate";
 import { isSoldOut, resolveVariantId } from "../domain/variantResolver";
 import { initialPosterKind } from "../domain/initialKind";
 import DeliveryEstimate from "./DeliveryEstimate";
-import GiftDeadlineNotice from "./GiftDeadlineNotice";
+import DigitalAlternative from "./DigitalAlternative";
 import FrameColorCard from "./FrameColorCard";
 import StockAlertForm from "./StockAlertForm";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
+import PosterLightbox from "./PosterLightbox";
+import PreviewViewToggle from "./PreviewViewToggle";
 import { FRAME_COLOR_LABEL } from "../domain/frameAssets";
 import { posterPixelSize } from "@/features/export/domain/posterSize";
 import type { FrameColor, PosterKind } from "../domain/types";
@@ -65,6 +68,8 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   const [kind, setKind] = useState<PosterKind>(() => initialPosterKind(window.location.search));
   const [frameColor, setFrameColor] = useState<FrameColor>("natural-wood");
   const [viewMode, setViewMode] = useState<PreviewViewMode>("front");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
   // "+ archivo digital" on a print, and the express consent that any
   // digital delivery needs (art. 103.m LGDCU, checked again by the API).
   const [digitalAddon, setDigitalAddon] = useState(false);
@@ -180,12 +185,31 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
     }
   }
 
+  // Nothing to add to a frame that can't be bought.
+  const offersExtras = !isDigital && !soldOut;
+
+  const preview = {
+    thumbnailUrl,
+    kind,
+    frameColor,
+    viewMode,
+    size: { width: Number(state.form.width) || 30, height: Number(state.form.height) || 40 },
+  };
+
+  function openLightbox() {
+    trackEvent("poster_preview_enlarged", { view: viewMode });
+    setLightboxOpen(true);
+  }
+
   const summary = (
     <div className="buy-modal-summary">
       <div className="buy-modal-summary-row">
         <div className="buy-modal-summary-label">
           <strong>Total</strong>
           <span>{isDigital ? "IVA incluido · sin envío" : "IVA y envío incluidos"}</span>
+          {!isDigital && shippingEstimate?.normal ? (
+            <span className="buy-modal-summary-delivery">Llega {shippingEstimate.normal}</span>
+          ) : null}
         </div>
         <span className="buy-modal-summary-price">
           {selectedVariant ? priceFormatter.format(totalPriceCents / 100) : "—"}
@@ -233,38 +257,35 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
     <PickerModal open={open} title="Comprar póster" onClose={onClose} wide footer={summary}>
       <div className="buy-modal-layout">
         <div className="buy-modal-preview-col">
-          <PosterFramePreview
-            thumbnailUrl={thumbnailUrl}
-            kind={kind}
-            frameColor={frameColor}
-            viewMode={viewMode}
-          />
-
-          <div className="buy-modal-view-toggle" role="group" aria-label="Modo de vista previa">
-            <button
-              type="button"
-              className={viewMode === "front" ? "is-selected" : ""}
-              onClick={() => setViewMode("front")}
-              aria-pressed={viewMode === "front"}
-            >
-              Vista frontal
-            </button>
-            <button
-              type="button"
-              className={viewMode === "wall" ? "is-selected" : ""}
-              onClick={() => setViewMode("wall")}
-              aria-pressed={viewMode === "wall"}
-            >
-              Vista en pared
-            </button>
-          </div>
-
+          <button type="button" className="poster-preview-open" onClick={openLightbox} aria-label="Ver el póster en grande">
+            <PosterFramePreview {...preview} />
+            <span className="poster-preview-expand" aria-hidden="true">
+              <ExpandIcon />
+            </span>
+          </button>
+          <PreviewViewToggle viewMode={viewMode} onChange={setViewMode} />
           <p className="buy-modal-print-info">
             {isDigital
               ? `Archivo PNG de ${digitalPixels} (300 ppp), sin marca de agua. Para imprimirlo en casa, en una copistería o donde prefieras.`
-              : "Impresión de alta calidad en papel mate premium de 200g/m²."}
+              : "Impresión de alta calidad en papel mate premium de 200\u00a0g/m²."}
           </p>
         </div>
+
+        {!isDigital ? (
+          <div className="buy-modal-delivery-col">
+            <DeliveryEstimate estimate={shippingEstimate} />
+            {digitalPrice ? (
+              <DigitalAlternative
+                estimate={shippingEstimate}
+                digitalPrice={digitalPrice}
+                onChooseDigital={(fromGiftNotice) => {
+                  if (fromGiftNotice) trackEvent("gift_deadline_digital_clicked", { layout: state.form.layout });
+                  selectKind("digital");
+                }}
+              />
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="buy-modal-options-col">
           <section className="buy-modal-step">
@@ -330,21 +351,14 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                 ) : null}
               </button>
             </div>
-            {/* Secondary on purpose: a slim row under the two printed
-                options, not a third card competing with them. */}
-            {digitalPrice ? (
-              <button
-                type="button"
-                className={`buy-modal-digital-card${isDigital ? " is-selected" : ""}`}
-                onClick={() => selectKind("digital")}
-                aria-pressed={isDigital}
-              >
+            {isDigital ? (
+              <div className="buy-modal-digital-card is-selected">
                 <span className="buy-modal-digital-text">
-                  <strong>¿Prefieres imprimirlo tú? Solo el archivo digital</strong>
-                  <span>PNG a 300 ppp, sin marca de agua · descarga al momento</span>
+                  <strong>Has elegido solo el archivo digital</strong>
+                  <span>PNG a 300 ppp, sin marca de agua. Lo imprimes tú.</span>
                 </span>
                 <span className="buy-modal-card-price">{digitalPrice}</span>
-              </button>
+              </div>
             ) : null}
           </section>
 
@@ -375,40 +389,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
             </section>
           ) : null}
 
-          {!isDigital && offersAddon ? (
-            <label className="buy-modal-second-city-toggle buy-modal-addon-toggle">
-              <input
-                type="checkbox"
-                className="buy-modal-checkbox"
-                checked={digitalAddon}
-                onChange={handleToggleAddon}
-              />
-              <span className="buy-modal-checkbox-box" aria-hidden="true" />
-              <span className="buy-modal-second-city-text">
-                Añadir también el archivo digital · +{priceFormatter.format(addonCents / 100)}
-                <small>PNG a 300 ppp para imprimir más copias. Te llega cuando el póster sale de imprenta.</small>
-              </span>
-            </label>
-          ) : null}
-
-          {needsConsent ? (
-            <label className="buy-modal-second-city-toggle buy-modal-consent">
-              <input
-                type="checkbox"
-                className="buy-modal-checkbox"
-                checked={digitalConsent}
-                onChange={() => setDigitalConsent((value) => !value)}
-              />
-              <span className="buy-modal-checkbox-box" aria-hidden="true" />
-              <span className="buy-modal-consent-text">
-                {isDigital
-                  ? "Quiero descargar el archivo nada más pagar y entiendo que, por eso, pierdo el derecho de desistimiento de 14 días."
-                  : "Quiero recibir el archivo digital al salir de imprenta y entiendo que, una vez enviado, pierdo el derecho de desistimiento sobre él."}
-              </span>
-            </label>
-          ) : null}
-
-          {!isDigital ? (
+          {offersExtras ? (
             <label className="buy-modal-second-city-toggle">
               <input
                 type="checkbox"
@@ -419,18 +400,13 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               <span className="buy-modal-checkbox-box" aria-hidden="true" />
               <span className="buy-modal-second-city-text">
                 Añadir una segunda ciudad
-                <small>
-                  Otro póster igual, con un 20% de descuento
-                  {secondCityPriceCents !== null
-                    ? ` · ${priceFormatter.format(secondCityPriceCents / 100)}`
-                    : ""}
-                </small>
+                {secondCityPriceCents !== null ? ` · +${priceFormatter.format(secondCityPriceCents / 100)}` : ""}
+                <small>Otro póster igual, con un 20 % de descuento.</small>
               </span>
             </label>
-
           ) : null}
 
-          {!isDigital && secondCityEnabled ? (
+          {offersExtras && secondCityEnabled ? (
             <div className="buy-modal-second-city">
               {secondCity ? (
                 <div className="buy-modal-second-city-chip">
@@ -473,16 +449,37 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
             </div>
           ) : null}
 
-          <DeliveryEstimate estimate={shippingEstimate} />
-          {digitalPrice ? (
-            <GiftDeadlineNotice
-              estimate={shippingEstimate}
-              digitalPrice={digitalPrice}
-              onChooseDigital={() => {
-                trackEvent("gift_deadline_digital_clicked", { layout: state.form.layout });
-                selectKind("digital");
-              }}
-            />
+          {offersExtras && offersAddon ? (
+            <label className="buy-modal-second-city-toggle buy-modal-addon-toggle">
+              <input
+                type="checkbox"
+                className="buy-modal-checkbox"
+                checked={digitalAddon}
+                onChange={handleToggleAddon}
+              />
+              <span className="buy-modal-checkbox-box" aria-hidden="true" />
+              <span className="buy-modal-second-city-text">
+                Añadir el archivo digital · +{priceFormatter.format(addonCents / 100)}
+                <small>PNG a 300 ppp. Te llega cuando el póster sale de imprenta.</small>
+              </span>
+            </label>
+          ) : null}
+
+          {needsConsent ? (
+            <label className="buy-modal-second-city-toggle buy-modal-consent">
+              <input
+                type="checkbox"
+                className="buy-modal-checkbox"
+                checked={digitalConsent}
+                onChange={() => setDigitalConsent((value) => !value)}
+              />
+              <span className="buy-modal-checkbox-box" aria-hidden="true" />
+              <span className="buy-modal-consent-text">
+                {isDigital
+                  ? "Quiero descargar el archivo nada más pagar y entiendo que, por eso, pierdo el derecho de desistimiento de 14 días."
+                  : "Quiero recibir el archivo digital al salir de imprenta y entiendo que, una vez enviado, pierdo el derecho de desistimiento sobre él."}
+              </span>
+            </label>
           ) : null}
 
           {isLoading ? <p className="buy-modal-status">Cargando precios…</p> : null}
@@ -490,6 +487,9 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
           {purchaseError ? <p className="buy-modal-error">{purchaseError}</p> : null}
         </div>
       </div>
+      {lightboxOpen ? (
+        <PosterLightbox {...preview} onChangeView={setViewMode} onClose={closeLightbox} />
+      ) : null}
     </PickerModal>
   );
 }

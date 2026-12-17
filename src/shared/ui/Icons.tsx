@@ -38,4 +38,5 @@ export { BsPinMap as MarkersIcon } from "react-icons/bs";
 export { FaRoute as RouteIcon } from "react-icons/fa6";
 export { FiChevronDown as ChevronDownIcon } from "react-icons/fi";
 export { FiX as CloseIcon } from "react-icons/fi";
+export { FiMaximize2 as ExpandIcon } from "react-icons/fi";
 export { FiSearch as SearchIcon } from "react-icons/fi";

@@ -1,45 +1,77 @@
+import type { CSSProperties } from "react";
+import { FRAME_PROFILE, posterInRoom, ROOM } from "../domain/posterPreview";
 import type { FrameColor, PosterKind } from "../domain/types";
-import { FRAME_TEXTURE_URL } from "../domain/frameAssets";
 
 export type PreviewViewMode = "front" | "wall";
 
-interface PosterFramePreviewProps {
+export interface PosterFramePreviewProps {
   thumbnailUrl: string | null;
   kind: PosterKind;
   frameColor: FrameColor;
   viewMode: PreviewViewMode;
+  /** Size of the poster in centimetres. */
+  size: { width: number; height: number };
 }
 
-// Live preview for BuyModal — the real design (useDesignThumbnail's export,
-// same pipeline as the purchase file, just low-res) shown large, with a
-// realistic frame composited via border-image (mitered corners from an
-// actual texture asset, not a flat CSS border/gradient — see
-// domain/frameAssets.ts for where to swap in real photography later).
+/**
+ * The customer's design, framed or not, on its own or hanging in the room.
+ * Fills its container, so the purchase window and the full-screen view
+ * share it. Everything is sized from the poster's real centimetres.
+ */
 export default function PosterFramePreview({
   thumbnailUrl,
   kind,
   frameColor,
   viewMode,
+  size,
 }: PosterFramePreviewProps) {
-  const isFramed = kind === "framed";
-  const textureUrl = FRAME_TEXTURE_URL[frameColor];
+  const frame = kind === "framed" ? FRAME_PROFILE[frameColor] : null;
+  const inRoom = viewMode === "wall";
 
+  const poster = (
+    <div
+      className={`mockup-poster${frame ? " is-framed" : ""}`}
+      style={
+        {
+          "--ratio": size.width / size.height,
+          ...(frame
+            ? {
+                "--frame-image": `url(${frame.image})`,
+                "--frame-slice": frame.bandPx,
+                "--frame-width": frame.bandCm / size.width,
+                "--frame-color": frame.color,
+              }
+            : {}),
+          ...(inRoom ? posterInRoom(ROOM, size) : {}),
+        } as CSSProperties
+      }
+    >
+      {thumbnailUrl ? (
+        <img src={thumbnailUrl} alt="Tu diseño" draggable={false} />
+      ) : (
+        <span className="mockup-loading">Generando vista previa…</span>
+      )}
+      <span className="mockup-poster-edge" aria-hidden="true" />
+    </div>
+  );
+
+  if (!inRoom) return <div className="mockup-stage">{poster}</div>;
   return (
-    <div className={`poster-preview-stage${viewMode === "wall" ? " is-wall" : ""}`}>
+    <div className="mockup-stage is-wall">
       <div
-        className={`poster-preview-frame${isFramed ? " is-framed" : ""}`}
+        className="mockup-room"
         style={
-          isFramed
-            ? ({ "--frame-texture": `url(${textureUrl})` } as React.CSSProperties)
-            : undefined
+          {
+            "--room-ratio": ROOM.width / ROOM.height,
+            "--poster-x": ROOM.posterX,
+            "--poster-y": ROOM.posterY,
+            backgroundImage: `url(${ROOM.image})`,
+          } as CSSProperties
         }
       >
-        {thumbnailUrl ? (
-          <img src={thumbnailUrl} alt="Vista previa de tu diseño" />
-        ) : (
-          <span className="poster-preview-loading">Generando vista previa…</span>
-        )}
+        {poster}
       </div>
+      <span className="mockup-note">Tamaño aproximado</span>
     </div>
   );
 }

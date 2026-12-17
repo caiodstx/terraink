@@ -1,14 +1,6 @@
 import type { FrameColor } from "../domain/types";
-import { FRAME_SELECTOR_URL, FRAME_COLOR_LABEL } from "../domain/frameAssets";
-
-// Kept for external callers that only need the flat swatch color (none
-// currently do, but cheap to keep) — the card itself now shows a real
-// corner crop of the texture instead.
-export const FRAME_COLOR_SWATCH: Record<FrameColor, string> = {
-  "natural-wood": "#c9a26b",
-  black: "#1a1a1a",
-  gold: "#c9a227",
-};
+import { FRAME_COLOR_LABEL } from "../domain/frameAssets";
+import { FRAME_PROFILE } from "../domain/posterPreview";
 
 interface FrameColorCardProps {
   frameColor: FrameColor;
@@ -39,11 +31,11 @@ export default function FrameColorCard({
         className="buy-modal-frame-card-swatch"
         aria-hidden="true"
         style={{
-          backgroundImage: `url(${FRAME_SELECTOR_URL[frameColor]})`,
+          backgroundImage: `url(${FRAME_PROFILE[frameColor].image})`,
         }}
       />
+      <span className="buy-modal-frame-card-name">{FRAME_COLOR_LABEL[frameColor]}</span>
       {soldOut ? <span className="buy-modal-frame-card-tag">Agotado</span> : null}
-      <p className="buy-modal-frame-card-name">{FRAME_COLOR_LABEL[frameColor]}</p>
     </button>
   );
 }

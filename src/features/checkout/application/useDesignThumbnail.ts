@@ -11,19 +11,22 @@ export function useDesignThumbnail(enabled: boolean): string | null {
     if (!enabled) return undefined;
 
     let cancelled = false;
-    let objectUrl: string | null = null;
 
     void exportPoster("png", { quality: "thumbnail", download: false }).then((blob) => {
-      if (cancelled || !blob) return;
-      objectUrl = URL.createObjectURL(blob);
-      setUrl(objectUrl);
+      if (!cancelled && blob) setUrl(URL.createObjectURL(blob));
     });
 
     return () => {
       cancelled = true;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [enabled, exportPoster]);
+
+  // Each picture is kept until the next one replaces it: a resize or a turn
+  // of the phone makes a new one, which takes a few seconds.
+  useEffect(() => {
+    if (!url) return undefined;
+    return () => URL.revokeObjectURL(url);
+  }, [url]);
 
   return url;
 }

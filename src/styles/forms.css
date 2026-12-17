@@ -1982,7 +1982,7 @@ button.marker-info-btn:focus-visible {
   scroll-snap-type: x proximity;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
+  touch-action: pan-x pan-y;
   padding-top: 10px;
   padding-right: 16px;
   padding-bottom: 2px;
@@ -2944,7 +2944,7 @@ button.location-clear-btn:focus-visible {
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -2979,7 +2979,7 @@ button.location-clear-btn:focus-visible {
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }

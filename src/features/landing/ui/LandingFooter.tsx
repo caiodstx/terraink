@@ -42,6 +42,9 @@ export default function LandingFooter() {
             <a href="#estilos" className="lp-link lp-link--muted">Estilos</a>
             <a href="#precios" className="lp-link lp-link--muted">Precios</a>
             <a href="#preguntas" className="lp-link lp-link--muted">Preguntas</a>
+            <a href="/mapa/para-imprimir/" className="lp-link lp-link--muted">
+              Mapa para imprimir
+            </a>
             <a href="/envios-y-devoluciones/" className="lp-link lp-link--muted">
               Envíos y devoluciones
             </a>

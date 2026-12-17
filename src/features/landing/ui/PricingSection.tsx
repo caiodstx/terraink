@@ -118,11 +118,13 @@ export default function PricingSection() {
             <p className="lp-note lp-note--digital">
               ¿Prefieres imprimirlo tú? Llévate el archivo en alta resolución desde {DIGITAL_FROM}.{" "}
               <Link
-                to="/crear"
+                to="/crear?formato=digital"
                 onClick={() => trackEvent("landing_pricing_digital", { finish })}
               >
                 Diseñar el mío
               </Link>
+              {" · "}
+              <a href="/mapa/para-imprimir/">Cómo funciona</a>
             </p>
           </div>
         </div>

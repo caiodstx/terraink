@@ -115,7 +115,7 @@ function previewPicture(name, alt) {
       </picture>`;
 }
 
-function productJsonLd({ name, description, url, image }) {
+function productJsonLd({ name, description, url, image, digital = false }) {
   return jsonLd({
     "@context": "https://schema.org",
     "@type": "Product",
@@ -127,16 +127,21 @@ function productJsonLd({ name, description, url, image }) {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "EUR",
-      lowPrice: "29.00",
-      highPrice: "89.00",
-      offerCount: 8,
+      ...(digital
+        ? { lowPrice: "12.00", highPrice: "15.00", offerCount: 2 }
+        : { lowPrice: "29.00", highPrice: "89.00", offerCount: 8 }),
       availability: "https://schema.org/InStock",
       url,
-      shippingDetails: {
-        "@type": "OfferShippingDetails",
-        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" },
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "ES" },
-      },
+      // A file isn't shipped.
+      ...(digital
+        ? {}
+        : {
+            shippingDetails: {
+              "@type": "OfferShippingDetails",
+              shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" },
+              shippingDestination: { "@type": "DefinedRegion", addressCountry: "ES" },
+            },
+          }),
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "ES",
@@ -218,6 +223,17 @@ function nearestCities(city, count = 6) {
 
 const PRICE_NOTE = `<p class="seo-pricing-note">Envío a España incluido · Marco en madera natural o negro, mismo precio</p>`;
 
+// The digital file on its own (mapagrama-api/src/catalog.ts: digital-*). Under
+// /mapa/ so nginx, the Cloudflare rule and the purge script already cover it.
+const DOWNLOAD_PATH = "/mapa/para-imprimir/";
+const DOWNLOAD_EDITOR_URL = "/crear?formato=digital";
+const digitalNote = (linkText) =>
+  `<p class="seo-pricing-note">¿Prefieres imprimirlo tú? Puedes <a href="${DOWNLOAD_PATH}">${linkText}</a> desde 12 €.</p>`;
+
+const POPULAR_CITIES = ["madrid", "barcelona", "valencia", "sevilla", "bilbao", "malaga", "zaragoza", "gijon"]
+  .map((slug) => CITIES.find((c) => c.slug === slug))
+  .filter(Boolean);
+
 function pageHtml(city) {
   const title = `Póster de mapa de ${city.name} personalizado | Mapagrama`;
   const description = `Crea tu propio póster de mapa de ${city.name}, ${city.region} — ${city.blurb}. Elige colores, capas y texto en un editor en vivo. Impreso y enviado desde España, desde 29€.`;
@@ -248,6 +264,10 @@ function pageHtml(city) {
       q: `¿Puedo centrar el mapa en mi barrio de ${city.name}?`,
       a: `Sí. El editor se abre ya centrado en ${city.name}; desde ahí puedes acercar, mover el mapa o buscar una dirección concreta para que salga tu calle, y marcarla con un punto.`,
     },
+    {
+      q: `¿Puedo descargar el mapa de ${city.name} para imprimirlo yo?`,
+      a: "Sí. Al comprar, elige el archivo digital: un PNG a 300 ppp y sin marca de agua que te llega por correo al pagar. Cuesta 12 € en 30×40 cm y 15 € en 50×70 cm.",
+    },
     ...COMMON_FAQS,
   ];
 
@@ -264,7 +284,7 @@ function pageHtml(city) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -360,6 +380,7 @@ function pageHtml(city) {
           ).join("\n          ")}
         </ul>
         ${PRICE_NOTE}
+        ${digitalNote(`descargar el mapa de ${city.name}`)}
         <a href="${editorUrl}" class="seo-hero-cta">Empieza a diseñar</a>
       </section>
 
@@ -395,6 +416,26 @@ function pageHtml(city) {
 `;
 }
 
+// Only on /regalo-navidad/. True all year round: no dates of a given year.
+function christmasLateSection() {
+  return `
+      <section class="seo-why">
+        <h2>¿Y si ya no llega para Navidad?</h2>
+        <p class="seo-why-lead">Antes de pagar ves la fecha estimada de entrega, con envío normal y con exprés cuando está disponible. Si no llega a tiempo, tienes dos opciones.</p>
+        <div class="seo-why-grid">
+          <div class="seo-why-card">
+            <strong>Descárgalo e imprímelo tú</strong>
+            <p>El archivo digital te llega por correo al pagar, desde 12 €. Lo imprimes en casa o en una copistería, sin esperar al envío. <a href="${DOWNLOAD_PATH}">Cómo funciona el mapa para imprimir</a></p>
+          </div>
+          <div class="seo-why-card">
+            <strong>Déjalo para Reyes</strong>
+            <p>Mira si la fecha estimada cae antes del 6 de enero y pídelo impreso o enmarcado, con el envío a España incluido.</p>
+          </div>
+        </div>
+      </section>
+`;
+}
+
 function giftPageHtml(gift) {
   const canonical = `${SITE_URL}/${gift.slug}/`;
   const ogImage = `${SITE_URL}/assets/examples/mockups/${gift.mockupSlug}.jpg`;
@@ -402,13 +443,10 @@ function giftPageHtml(gift) {
   const faqs = [
     {
       q: "¿Llega a tiempo para regalarlo?",
-      a: "Lo imprimimos bajo pedido, así que conviene pedirlo con margen. En cuanto sale de imprenta te mandamos por correo el número de seguimiento y la fecha estimada de entrega.",
+      a: "Lo imprimimos bajo pedido, así que conviene pedirlo con margen. Ves la fecha estimada de entrega antes de pagar y, en cuanto sale de imprenta, te mandamos por correo el número de seguimiento.",
     },
     ...COMMON_FAQS,
   ];
-  const popularCities = ["madrid", "barcelona", "valencia", "sevilla", "bilbao", "malaga", "zaragoza", "gijon"]
-    .map((slug) => CITIES.find((c) => c.slug === slug))
-    .filter(Boolean);
 
   return `<!doctype html>
 <html lang="es">
@@ -423,7 +461,7 @@ function giftPageHtml(gift) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -490,7 +528,7 @@ function giftPageHtml(gift) {
       <div class="seo-preview">
         ${previewPicture(`mockups/${gift.mockupSlug}`, gift.title)}
       </div>
-
+${gift.slug === "regalo-navidad" ? christmasLateSection() : ""}
       <section class="seo-why">
         <h2>Por qué Mapagrama</h2>
         <div class="seo-why-grid">
@@ -511,6 +549,7 @@ function giftPageHtml(gift) {
           ).join("\n          ")}
         </ul>
         ${PRICE_NOTE}
+        ${digitalNote("descargar el archivo")}
         <a href="/crear" class="seo-hero-cta">Empieza a diseñar</a>
       </section>
 
@@ -520,7 +559,7 @@ function giftPageHtml(gift) {
 
       ${relatedSection(
         "Empieza por una ciudad",
-        popularCities.map((c) => ({ href: `/mapa/${c.slug}/`, label: `Mapa de ${c.name}` })),
+        POPULAR_CITIES.map((c) => ({ href: `/mapa/${c.slug}/`, label: `Mapa de ${c.name}` })),
       )}
 
       <nav class="seo-cities-nav">
@@ -573,7 +612,7 @@ function stylePageHtml(style) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -678,6 +717,200 @@ function stylePageHtml(style) {
 `;
 }
 
+// "Mapa de tu ciudad para descargar e imprimir": the digital file on its own,
+// for people who search for a map to print themselves. Pixel sizes are those
+// of src/features/export/domain/posterSize.ts.
+function downloadPageHtml() {
+  const canonical = `${SITE_URL}${DOWNLOAD_PATH}`;
+  const title = "Mapa de tu ciudad para descargar e imprimir | Mapagrama";
+  const description =
+    "Diseña un mapa de ciudad personalizado y descárgalo para imprimirlo tú: PNG a 300 ppp, sin marca de agua, en 30×40 o 50×70 cm. Desde 12 €.";
+  const ogImage = `${SITE_URL}/assets/examples/barcelona.jpg`;
+  const sizes = [
+    { label: "Archivo 30×40 cm", pixels: "3543 × 4724 px", price: "12 €" },
+    { label: "Archivo 50×70 cm", pixels: "5906 × 8268 px", price: "15 €" },
+  ];
+  const steps = [
+    {
+      title: "Diseña el mapa",
+      body: "Busca tu ciudad, tu pueblo o una dirección. Elige los colores, encuadra el mapa y escribe el texto.",
+    },
+    {
+      title: "Elige el archivo digital",
+      body: "Al comprar, elige el tamaño y marca «Solo el archivo digital». Pagas en la página segura de Stripe.",
+    },
+    {
+      title: "Descárgalo e imprímelo",
+      body: "Te mandamos el enlace por correo al pagar. Sirve durante 30 días.",
+    },
+  ];
+  const printing = [
+    {
+      title: "En una copistería",
+      body: "Lleva el archivo en el móvil o en un USB y pide que lo impriman al 100&nbsp;%, en papel mate de unos 200&nbsp;g/m². El 30×40 sale en una hoja A2 recortada. El 50×70 necesita una A1 o un rollo.",
+    },
+    {
+      title: "En una web de impresión",
+      body: "Elige un póster de 30×40 o 50×70 cm y sube el PNG. El archivo tiene justo esas medidas.",
+    },
+    {
+      title: "En casa",
+      body: "Usa el archivo de 30×40. En una hoja A3 sale casi a tamaño real, con una franja blanca arriba y abajo. En A4 queda en unos 21×28 cm.",
+    },
+  ];
+  const faqs = [
+    {
+      q: "¿Qué recibo exactamente?",
+      a: "Una imagen PNG a 300 ppp con tu diseño, en el tamaño que elijas y sin marca de agua. Solo lleva, en letra pequeña, el crédito a OpenStreetMap, de donde salen los datos del mapa.",
+    },
+    {
+      q: "¿Cuándo me llega?",
+      a: "Al confirmarse el pago te mandamos un correo con el enlace de descarga, que dura 30 días. Si caduca, escríbenos y te mandamos uno nuevo.",
+    },
+    {
+      q: "¿Puedo cambiar el tamaño después de comprarlo?",
+      a: "Puedes imprimir el archivo más pequeño sin perder calidad. Para imprimirlo más grande, elige el de 50×70 cm: el de 30×40 perdería nitidez al ampliarlo.",
+    },
+    {
+      q: "¿Puedo hacer un mapa de mi pueblo?",
+      a: "Sí. Sirve cualquier ciudad, pueblo o dirección que esté en OpenStreetMap. Ves el resultado en el editor antes de pagar.",
+    },
+    {
+      q: "¿Puedo regalarlo o venderlo?",
+      a: "Puedes imprimirlo para ti o para regalarlo. No puedes revender el archivo ni usarlo con fines comerciales.",
+    },
+    {
+      q: "¿Y si prefiero que lo imprimáis vosotros?",
+      a: "Lo imprimimos en papel mate de 200 g/m² desde 29 €, o enmarcado desde 59 €, con el envío a España incluido. Puedes añadir el archivo digital por 5 € más: en ese caso te llega cuando el póster sale de imprenta.",
+    },
+    {
+      q: "¿Puedo devolverlo?",
+      a: "No, una vez entregado el archivo: te pedimos que lo aceptes antes de pagar. Si no se abre o tiene un fallo, escríbenos y lo solucionamos.",
+    },
+  ];
+  const cards = (items) =>
+    items
+      .map(
+        (item) => `<div class="seo-why-card">
+            <strong>${item.title}</strong>
+            <p>${item.body}</p>
+          </div>`,
+      )
+      .join("\n          ");
+
+  return `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <title>${title}</title>
+
+    <meta name="description" content="${description}" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Mapagrama" />
+    <link rel="canonical" href="${canonical}" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
+    <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta name="theme-color" content="#fbf8f3" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mapagrama" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:image" content="${ogImage}" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${description}" />
+    <meta name="twitter:image" content="${ogImage}" />
+
+    ${jsonLd({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Mapagrama", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Mapa para imprimir", item: canonical },
+      ],
+    })}
+    ${productJsonLd({ name: "Mapa de ciudad personalizado para imprimir (archivo digital)", description, url: canonical, image: ogImage, digital: true })}
+    ${faqJsonLd(faqs)}
+  </head>
+  <body>
+    <div class="seo-page">
+      <header class="seo-header">
+        <a href="/" class="seo-brand">
+          <img src="/assets/logo.svg" alt="" />
+          <span>Mapagrama</span>
+        </a>
+        <a href="${DOWNLOAD_EDITOR_URL}" class="seo-nav-cta">Crear mi mapa</a>
+      </header>
+
+      <section class="seo-hero">
+        <h1>Mapa de tu ciudad para descargar e imprimir</h1>
+        <p>Diseña un mapa de ciudad personalizado, con tus colores y tu texto, y llévate el archivo en alta resolución. Te llega por correo al pagar y lo imprimes donde quieras.</p>
+        <a href="${DOWNLOAD_EDITOR_URL}" class="seo-hero-cta">Diseñar mi mapa</a>
+        <p class="seo-hero-note">Desde 12 € · PNG a 300 ppp, sin marca de agua · Ves el diseño antes de pagar</p>
+      </section>
+
+      <div class="seo-preview">
+        ${previewPicture("barcelona", "Mapa de Barcelona diseñado en Mapagrama")}
+      </div>
+
+      <section class="seo-pricing">
+        <h2>Tamaños y precios</h2>
+        <ul class="seo-pricing-list">
+          ${sizes
+            .map(
+              (size) =>
+                `<li><span>${size.label}<small>${size.pixels}</small></span><span>${size.price}</span></li>`,
+            )
+            .join("\n          ")}
+        </ul>
+        <p class="seo-pricing-note">Son medidas exactas a 300 ppp, la resolución habitual en imprenta.</p>
+      </section>
+
+      <section class="seo-steps">
+        <h2>Cómo funciona</h2>
+        <ol class="seo-steps-list">
+          ${steps
+            .map(
+              (step) => `<li>
+            <strong>${step.title}</strong>
+            <p>${step.body}</p>
+          </li>`,
+            )
+            .join("\n          ")}
+        </ol>
+      </section>
+
+      <section class="seo-why">
+        <h2>Dónde imprimirlo</h2>
+        <div class="seo-why-grid">
+          ${cards(printing)}
+        </div>
+      </section>
+
+      ${faqSection(faqs)}
+
+      ${relatedSection(
+        "Empieza por una ciudad",
+        POPULAR_CITIES.map((c) => ({ href: `/mapa/${c.slug}/`, label: `Mapa de ${c.name}` })),
+      )}
+
+      <footer class="seo-footer">
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="/envios-y-devoluciones/">Envíos y devoluciones</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
+`;
+}
+
 // Real, static, non-modal shipping/returns page — Pinterest's merchant
 // review rejected the catalog for "return policy unclear/hard to find" and
 // "missing brand contact info". The actual content already existed
@@ -709,7 +942,7 @@ function shippingReturnsPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=3" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fbf8f3" />
@@ -815,6 +1048,10 @@ for (const city of CITIES) {
   console.log(`generated ${dir}/index.html`);
 }
 
+mkdirSync(`public${DOWNLOAD_PATH}`, { recursive: true });
+writeFileSync(`public${DOWNLOAD_PATH}index.html`, downloadPageHtml());
+console.log(`generated public${DOWNLOAD_PATH}index.html`);
+
 mkdirSync("public/envios-y-devoluciones", { recursive: true });
 writeFileSync("public/envios-y-devoluciones/index.html", shippingReturnsPageHtml());
 console.log("generated public/envios-y-devoluciones/index.html");
@@ -837,6 +1074,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
   { loc: SITE_URL, priority: "1.0" },
   { loc: `${SITE_URL}/crear`, priority: "0.8" },
+  { loc: `${SITE_URL}${DOWNLOAD_PATH}`, priority: "0.7" },
   ...CITIES.map((c) => ({ loc: `${SITE_URL}/mapa/${c.slug}/`, priority: "0.7" })),
   ...GIFT_INTENTS.map((g) => ({ loc: `${SITE_URL}/${g.slug}/`, priority: "0.7" })),
   ...STYLES.map((s) => ({ loc: `${SITE_URL}/estilo/${s.slug}/`, priority: "0.7" })),

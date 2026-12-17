@@ -56,7 +56,7 @@ export const GIFT_INTENTS: GiftIntent[] = [
     description:
       "Un póster con el mapa de la ciudad que más significa para quien lo recibe: un regalo de Navidad personal que diseñas en unos minutos. Envío a España incluido.",
     pitch:
-      "La ciudad donde creció, la de su primer piso o el pueblo de los veranos. Diseñas el mapa en unos minutos, eliges tamaño y marco, y lo imprimimos bajo pedido. Pídelo con margen: la fecha estimada de entrega te llega por correo en cuanto sale de imprenta.",
+      "La ciudad donde creció, la de su primer piso o el pueblo de los veranos. Diseñas el mapa en unos minutos, eliges tamaño y marco, y lo imprimimos bajo pedido. Antes de pagar ves la fecha estimada de entrega.",
     mockupSlug: "madrid",
     teaser: "La ciudad que más le importa, en su pared.",
   },

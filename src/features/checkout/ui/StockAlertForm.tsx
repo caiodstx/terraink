@@ -62,7 +62,7 @@ export default function StockAlertForm({ variantId, productName }: StockAlertFor
         </p>
       ) : null}
       <p className="buy-modal-stock-alert-note">
-        Solo lo usamos para este aviso y después lo borramos.{" "}
+        Solo lo usamos para este aviso.{" "}
         <button type="button" onClick={() => openLegalDoc("privacy")}>
           Política de privacidad
         </button>

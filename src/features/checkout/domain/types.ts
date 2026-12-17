@@ -25,4 +25,7 @@ export interface ShippingEstimate {
   normal: string | null;
   express: string | null;
   expressCents: number;
+  /** Last day of each estimate, YYYY-MM-DD. Older APIs don't send them. */
+  normalBy?: string | null;
+  expressBy?: string | null;
 }

@@ -10,7 +10,9 @@ import { useCheckout } from "../application/useCheckout";
 import { useDesignThumbnail } from "../application/useDesignThumbnail";
 import { useShippingEstimate } from "../application/useShippingEstimate";
 import { isSoldOut, resolveVariantId } from "../domain/variantResolver";
+import { initialPosterKind } from "../domain/initialKind";
 import DeliveryEstimate from "./DeliveryEstimate";
+import GiftDeadlineNotice from "./GiftDeadlineNotice";
 import FrameColorCard from "./FrameColorCard";
 import StockAlertForm from "./StockAlertForm";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
@@ -60,7 +62,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   // ~49% net margin) — preselected as the default rather than making
   // people opt into the better option. Data point, not guesswork: revisit
   // once real per-variant conversion numbers exist (funnel:report).
-  const [kind, setKind] = useState<PosterKind>("framed");
+  const [kind, setKind] = useState<PosterKind>(() => initialPosterKind(window.location.search));
   const [frameColor, setFrameColor] = useState<FrameColor>("natural-wood");
   const [viewMode, setViewMode] = useState<PreviewViewMode>("front");
   // "+ archivo digital" on a print, and the express consent that any
@@ -472,6 +474,16 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
           ) : null}
 
           <DeliveryEstimate estimate={shippingEstimate} />
+          {digitalPrice ? (
+            <GiftDeadlineNotice
+              estimate={shippingEstimate}
+              digitalPrice={digitalPrice}
+              onChooseDigital={() => {
+                trackEvent("gift_deadline_digital_clicked", { layout: state.form.layout });
+                selectKind("digital");
+              }}
+            />
+          ) : null}
 
           {isLoading ? <p className="buy-modal-status">Cargando precios…</p> : null}
           {catalogError ? <p className="buy-modal-error">{catalogError}</p> : null}

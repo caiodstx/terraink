@@ -47,10 +47,10 @@ export function applyPreviewWatermark(canvas: HTMLCanvasElement): void {
   ctx.font = `700 ${fontSize}px sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  // White with a dark outline: one of the two shows on any theme.
+  // The fill shows on dark themes and the outline on light ones.
   ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
-  ctx.strokeStyle = "rgba(0, 0, 0, 0.18)";
-  ctx.lineWidth = Math.max(1, width * 0.0015);
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.5)";
+  ctx.lineWidth = Math.max(1, width * 0.0018);
 
   const textWidth = ctx.measureText(WATERMARK_TEXT).width;
   for (const { x, y } of planWatermark({ width, height, textWidth, fontSize })) {

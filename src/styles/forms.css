@@ -1203,6 +1203,7 @@ button.picker-modal-close:focus-visible {
 
 .picker-modal-body {
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: block;
   padding-right: 3px;
 }

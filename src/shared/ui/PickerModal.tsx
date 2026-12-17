@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { usePageScrollLock } from "@/shared/hooks/usePageScrollLock";
 import { CloseIcon } from "./Icons";
 
 interface PickerModalProps {
@@ -32,6 +33,8 @@ export default function PickerModal({
   hideFooter = false,
   footer,
 }: PickerModalProps) {
+  usePageScrollLock(open);
+
   useEffect(() => {
     if (!open) {
       return undefined;

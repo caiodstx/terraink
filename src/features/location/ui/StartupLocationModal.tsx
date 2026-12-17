@@ -14,6 +14,7 @@ import {
   readCityDeepLink,
   requestCurrentPositionWithRetry,
 } from "@/features/location/infrastructure";
+import { usePageScrollLock } from "@/shared/hooks/usePageScrollLock";
 import { MyLocationIcon } from "@/shared/ui/Icons";
 import { usePosterDispatch } from "@/features/poster/ui/PosterContext";
 import { useLocationAutocomplete } from "@/features/location/application/useLocationAutocomplete";
@@ -44,6 +45,7 @@ export default function StartupLocationModal({
   // location, so asking again here would just override it back to Madrid
   // the moment the user confirms an empty input.
   const [isOpen, setIsOpen] = useState(() => !readCityDeepLink() && !isRestoringDesign());
+  usePageScrollLock(isOpen);
   const [isClosing, setIsClosing] = useState(false);
   const [locationInput, setLocationInput] = useState("");
   const [isInputFocused, setIsInputFocused] = useState(false);

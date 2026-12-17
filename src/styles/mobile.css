@@ -746,6 +746,7 @@
 
   .mobile-drawer-sheet.is-expanded {
     height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
   }
 
   @keyframes sheet-slidein {

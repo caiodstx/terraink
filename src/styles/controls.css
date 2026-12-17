@@ -54,11 +54,14 @@ select:focus {
   padding: 14px;
   background: rgba(250, 247, 244, 0.74);
   backdrop-filter: blur(3px);
+  touch-action: none;
 }
 
 .picker-modal {
   width: min(560px, 100%);
-  max-height: 86vh;
+  /* 100% is the backdrop, which ends where the browser's bars begin; vh
+     counts the screen as if they were not there. */
+  max-height: min(86vh, 100%);
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(88, 76, 64, 0.42);
@@ -100,11 +103,11 @@ button[type="submit"] {
 
 @media (max-width: 760px) {
   .picker-modal-backdrop {
-    padding: 8px;
+    padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px));
   }
 
   .picker-modal {
-    max-height: 92vh;
+    max-height: 100%;
     padding: 10px;
   }
 }

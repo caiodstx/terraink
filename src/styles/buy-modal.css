@@ -4,7 +4,13 @@
 
 .picker-modal--wide {
   width: min(1040px, 96vw);
-  max-height: 94vh;
+  /* Fixed: the window must not move when a choice adds or removes a box. */
+  height: min(94vh, 872px);
+  max-height: 100%;
+}
+
+.picker-modal--wide .picker-modal-body {
+  flex: 1;
 }
 
 .buy-modal-layout {
@@ -474,6 +480,10 @@ p.buy-modal-trust {
 }
 
 @media (max-width: 760px) {
+  .picker-modal--wide {
+    height: 100%;
+  }
+
   /* Same order as the decision: what it looks like, what to choose, when
      it arrives. The arrival date also stays in the footer. */
   .buy-modal-layout {

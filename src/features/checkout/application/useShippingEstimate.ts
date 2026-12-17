@@ -7,15 +7,21 @@ export function useShippingEstimate(variantId: string | null, second: boolean): 
   const [estimate, setEstimate] = useState<ShippingEstimate | null>(null);
 
   useEffect(() => {
-    setEstimate(null);
-    if (!variantId) return;
+    if (!variantId) {
+      setEstimate(null);
+      return;
+    }
+    // The previous dates stay until the new ones arrive: taking them away
+    // made the purchase window shrink and grow on every change of frame.
     let cancelled = false;
     fetchShippingEstimate(variantId, second)
       .then((data) => {
         if (!cancelled) setEstimate(data);
       })
       // Only informative: the purchase works the same without dates.
-      .catch(() => {});
+      .catch(() => {
+        if (!cancelled) setEstimate(null);
+      });
     return () => {
       cancelled = true;
     };

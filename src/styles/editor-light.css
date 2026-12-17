@@ -347,6 +347,7 @@ button.export-fab-trigger-desktop svg {
    ═══════════════════════════════════════════════════════════════ */
 
 .picker-modal-header {
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--ed-hair);
 }
 
@@ -355,10 +356,33 @@ button.export-fab-trigger-desktop svg {
 }
 
 button.picker-modal-close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
   background: transparent;
-  border: 1px solid var(--ed-hair);
+  border: 0;
+  box-shadow: none;
   color: var(--ed-ink-2);
   border-radius: var(--ed-radius);
+}
+
+button.picker-modal-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+button.picker-modal-close:not(:disabled):hover,
+button.picker-modal-close:focus-visible {
+  background: var(--ed-canvas);
+  color: var(--ed-ink);
+}
+
+@media (pointer: coarse) {
+  button.picker-modal-close {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .buy-modal-preview-col .poster-frame-preview,

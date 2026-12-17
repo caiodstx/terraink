@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { CloseIcon } from "./Icons";
 
 interface PickerModalProps {
   open: boolean;
@@ -75,7 +76,7 @@ export default function PickerModal({
             onClick={onClose}
             aria-label={`Cerrar ${title}`}
           >
-            x
+            <CloseIcon aria-hidden="true" />
           </button>
         </div>
 

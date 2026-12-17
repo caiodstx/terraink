@@ -18,6 +18,37 @@ export async function compositeExport(
   mapCanvas: HTMLCanvasElement,
   options: ExportOptions,
 ): Promise<{ canvas: HTMLCanvasElement; size: CanvasSize }> {
+  const width = mapCanvas.width;
+  const height = mapCanvas.height;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Este navegador no puede dibujar el póster.");
+
+  ctx.drawImage(mapCanvas, 0, 0);
+  await drawOverlays(ctx, width, height, options);
+
+  const size: CanvasSize = {
+    width,
+    height,
+    requestedWidth: width,
+    requestedHeight: height,
+    downscaleFactor: 1,
+  };
+
+  return { canvas, size };
+}
+
+/** Everything that goes on top of the map, for a width×height poster. */
+export async function drawOverlays(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  options: ExportOptions,
+): Promise<void> {
   const {
     theme,
     center,
@@ -39,25 +70,12 @@ export async function compositeExport(
     routes = [],
   } = options;
 
-  const width = mapCanvas.width;
-  const height = mapCanvas.height;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Este navegador no puede dibujar el póster.");
-
-  // 1. Draw map snapshot
-  ctx.drawImage(mapCanvas, 0, 0);
-
-  // 2. Gradient fades
+  // 1. Gradient fades
   if (showOverlay) {
     applyFades(ctx, width, height, theme.ui.bg);
   }
 
-  // 3. Routes (below markers)
+  // 2. Routes (below markers)
   if (routes.length > 0 && markerProjection) {
     drawRoutesOnCanvas(
       ctx,
@@ -69,7 +87,7 @@ export async function compositeExport(
     );
   }
 
-  // 4. Route endpoint markers (between route lines and user markers)
+  // 3. Route endpoint markers (between route lines and user markers)
   if (routes.length > 0 && markerIcons.length > 0 && markerProjection) {
     const endpointItems = routeEndpointMarkerItems(routes);
     if (endpointItems.length > 0) {
@@ -85,7 +103,7 @@ export async function compositeExport(
     }
   }
 
-  // 5. User markers
+  // 4. User markers
   if (markers.length > 0 && markerIcons.length > 0 && markerProjection) {
     await drawMarkersOnCanvas(
       ctx,
@@ -98,7 +116,7 @@ export async function compositeExport(
     );
   }
 
-  // 6. Poster text
+  // 5. Poster text
   drawPosterText(
     ctx,
     width,
@@ -113,16 +131,6 @@ export async function compositeExport(
     includeCredits,
     dedicationText,
   );
-
-  const size: CanvasSize = {
-    width,
-    height,
-    requestedWidth: width,
-    requestedHeight: height,
-    downscaleFactor: 1,
-  };
-
-  return { canvas, size };
 }
 
 export { resolveCanvasSize } from "./canvas";

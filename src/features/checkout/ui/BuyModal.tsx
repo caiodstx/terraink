@@ -15,6 +15,7 @@ import FrameColorCard from "./FrameColorCard";
 import StockAlertForm from "./StockAlertForm";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
 import { FRAME_COLOR_LABEL } from "../domain/frameAssets";
+import { posterPixelSize } from "@/features/export/domain/posterSize";
 import type { FrameColor, PosterKind } from "../domain/types";
 
 const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "gold"];
@@ -22,8 +23,6 @@ const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "gold"];
 const SECOND_CITY_DISCOUNT = 0.2;
 // Fallback if the API doesn't send it yet (mapagrama-api/src/catalog.ts).
 const DEFAULT_DIGITAL_ADDON_CENTS = 500;
-const PURCHASE_DPI = 300;
-const CM_PER_INCH = 2.54;
 
 // Only what can actually be bought. The disabled "70×100 · Próximamente"
 // card and the canvas waitlist were removed: at the moment of paying,
@@ -130,9 +129,9 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   const offersAddon = digitalPrice !== null;
   const needsConsent = isDigital || hasAddon;
 
-  // Same file the print shop gets: the poster size at 300 ppp.
-  const pixelSize = (cm: string) => Math.round(((Number(cm) || 0) / CM_PER_INCH) * PURCHASE_DPI);
-  const digitalPixels = `${pixelSize(state.form.width)} × ${pixelSize(state.form.height)} px`;
+  // Same file the print shop gets.
+  const filePixels = posterPixelSize(Number(state.form.width) || 0, Number(state.form.height) || 0);
+  const digitalPixels = `${filePixels.width} × ${filePixels.height} px`;
 
   const canBuy =
     Boolean(selectedVariant) &&
@@ -211,15 +210,17 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
         }
       >
         {isProcessing
-          ? "Preparando el pago…"
+          ? "Preparando tu póster…"
           : soldOut
             ? "Marco agotado"
             : selectedVariant
             ? `Finalizar compra · ${priceFormatter.format(totalPriceCents / 100)} →`
             : "Finalizar compra"}
       </button>
-      <p className="buy-modal-trust">
-        {isDigital
+      <p className="buy-modal-trust" role="status">
+        {isProcessing
+          ? "Lo generamos a 300 ppp. En el móvil puede tardar un minuto: no cierres esta página."
+          : isDigital
           ? "Pago seguro con Stripe · Descarga al momento, sin marca de agua"
           : "Pago seguro con Stripe · Reimpresión gratis si llega dañado"}
       </p>

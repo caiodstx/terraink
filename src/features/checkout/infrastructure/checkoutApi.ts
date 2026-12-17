@@ -35,10 +35,16 @@ export interface UploadDesignResult {
   format: string;
 }
 
+/** A 300 dpi poster can take a minute or more on a slow phone connection. */
+const UPLOAD_TIMEOUT_MS = 5 * 60_000;
+
 export async function uploadDesign(blob: Blob): Promise<UploadDesignResult> {
-  const res = await fetchAdapter.post(`${API_BASE_URL}/designs`, blob, {
-    headers: { "Content-Type": "image/png" },
-  });
+  const res = await fetchAdapter.post(
+    `${API_BASE_URL}/designs`,
+    blob,
+    { headers: { "Content-Type": "image/png" } },
+    UPLOAD_TIMEOUT_MS,
+  );
   if (!res.ok) {
     throw new Error(`No se pudo subir el diseño (${res.status}).`);
   }

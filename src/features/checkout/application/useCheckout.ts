@@ -9,6 +9,7 @@ import {
   createCheckoutSession,
   type DigitalOptions,
 } from "../infrastructure/checkoutApi";
+import { PRINT_SIZE_ERROR } from "@/features/export/infrastructure/posterFileExporter";
 import { toThumbnailJpeg } from "@/features/export/infrastructure/thumbnail";
 import { exportSecondCityPoster, type SecondCityTarget } from "../infrastructure/secondCityExporter";
 import type { CatalogVariant } from "../domain/types";
@@ -27,9 +28,16 @@ export function useCheckout() {
       // So /pedido/cancelado can bring them back to this exact design.
       saveDesign(state);
       try {
-        const blob = await exportPoster("png", { quality: "purchase", download: false });
+        const sellsFile = variant.kind === "digital" || Boolean(digital.digitalAddon);
+        const blob = await exportPoster("png", {
+          quality: "purchase",
+          download: false,
+          requirePrintSize: sellsFile,
+        });
         if (!blob) {
-          throw new Error("No se pudo generar el archivo del póster.");
+          throw new Error(
+            sellsFile ? PRINT_SIZE_ERROR : "No se pudo generar el archivo del póster.",
+          );
         }
 
         const { designId, format } = await uploadDesign(blob);
@@ -65,6 +73,7 @@ export function useCheckout() {
             heightCm: Number(form.height),
             fontFamily: form.fontFamily.trim(),
             showPosterText: form.showPosterText,
+            showOverlay: form.showMarkers,
             dedicationText: form.dedicationText.trim(),
             includeCredits: form.includeCredits,
           });

@@ -12,6 +12,12 @@ const EXPORT_MAP_TIMEOUT_MS = 15_000;
  * Rejects if tiles don't settle within the timeout.
  */
 export function waitForMapIdle(map: MaplibreMap): Promise<void> {
+  if (map.loaded() && !map.isMoving()) return Promise.resolve();
+  return waitForNextIdle(map);
+}
+
+/** Same, for a map that was just created or moved: never takes the previous frame. */
+export function waitForNextIdle(map: MaplibreMap): Promise<void> {
   return new Promise<void>((resolve, reject) => {
     let settled = false;
     const timeout = window.setTimeout(() => {
@@ -20,19 +26,12 @@ export function waitForMapIdle(map: MaplibreMap): Promise<void> {
       reject(new Error("El mapa ha tardado demasiado en cargar. Inténtalo de nuevo."));
     }, EXPORT_MAP_TIMEOUT_MS);
 
-    const finish = () => {
+    map.once("idle", () => {
       if (settled) return;
       settled = true;
       window.clearTimeout(timeout);
       resolve();
-    };
-
-    if (map.loaded() && !map.isMoving()) {
-      finish();
-      return;
-    }
-
-    map.once("idle", finish);
+    });
   });
 }
 

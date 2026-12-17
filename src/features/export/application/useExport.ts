@@ -2,7 +2,10 @@ import { useCallback, useMemo } from "react";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { localStorageCache } from "@/core/cache/localStorageCache";
 import type { ExportFormat } from "@/features/export/domain/types";
-import { captureMapAsCanvas } from "@/features/export/infrastructure/mapExporter";
+import { captureMapAsCanvas, readPosterView } from "@/features/export/infrastructure/mapExporter";
+import { exportPosterFile } from "@/features/export/infrastructure/posterFileExporter";
+import { waitForMapIdle } from "@/features/export/infrastructure/exportUtils";
+import { PRINT_DPI } from "@/features/export/domain/posterSize";
 import { applyPreviewWatermark } from "@/features/export/infrastructure/previewWatermark";
 import { compositeExport } from "@/features/poster/infrastructure/renderer";
 import { resolveCanvasSize } from "@/features/poster/infrastructure/renderer/canvas";
@@ -24,10 +27,9 @@ import {
 import { trackEvent, setUserProperty } from "@/core/services";
 
 // Free preview / in-modal thumbnail: low enough that it's useless as a
-// print file, still clear enough to judge the design. Purchases always
-// render at full 300dpi.
+// print file, still clear enough to judge the design. Purchases render at
+// PRINT_DPI (see posterFileExporter.ts).
 const LOW_DPI = 72;
-const PURCHASE_DPI = 300;
 
 export type ExportQuality = "purchase" | "preview" | "thumbnail" | "email-preview";
 
@@ -48,6 +50,8 @@ export interface ExportRunOptions {
    * watermark, so leaking its R2 URL would be a free full-quality download.
    */
   quality?: ExportQuality;
+  /** Purchase of the file itself: fail rather than return one below 300dpi. */
+  requirePrintSize?: boolean;
 }
 
 const EXPORT_COUNT_STORAGE_KEY = "mapagrama.poster.count";
@@ -160,7 +164,7 @@ export function useExport() {
 
         const widthCm = Number(form.width) || DEFAULT_POSTER_WIDTH_CM;
         const heightCm = Number(form.height) || DEFAULT_POSTER_HEIGHT_CM;
-        const dpi = quality === "purchase" ? PURCHASE_DPI : LOW_DPI;
+        const dpi = quality === "purchase" ? PRINT_DPI : LOW_DPI;
         const widthInches = widthCm / CM_PER_INCH;
         const heightInches = heightCm / CM_PER_INCH;
 
@@ -230,17 +234,7 @@ export function useExport() {
           return svgBlob;
         }
 
-        // 1. Capture map at full export resolution
-        const {
-          canvas: mapCanvas,
-          markerProjection,
-          markerScaleX,
-          markerScaleY,
-          markerSizeScale,
-        } = await captureMapAsCanvas(map, size.width, size.height);
-
-        // 2. Composite fades + text
-        const { canvas } = await compositeExport(mapCanvas, {
+        const overlay = {
           theme: effectiveTheme,
           center: { lat, lon },
           widthInches,
@@ -256,11 +250,44 @@ export function useExport() {
           markerIcons: hasVisibleOverlays
             ? getAllMarkerIcons(state.customMarkerIcons)
             : [],
+          routes: visibleRoutes,
+        };
+
+        // The file that gets printed or sold, at its full size
+        if (quality === "purchase" && effectiveFormat === "png") {
+          await waitForMapIdle(map);
+          const posterBlob = await exportPosterFile(
+            readPosterView(map),
+            { width: widthCm, height: heightCm },
+            overlay,
+            { requirePrintSize: options?.requirePrintSize },
+          );
+          if (shouldDownload) {
+            await triggerDownloadBlob(
+              posterBlob,
+              createPosterFilename(form.displayCity || form.location, form.theme, "png"),
+            );
+          }
+          dispatch({ type: "SET_EXPORT_STATUS", exporting: false });
+          return posterBlob;
+        }
+
+        // 1. Capture the map at the size of the preview
+        const {
+          canvas: mapCanvas,
+          markerProjection,
+          markerScaleX,
+          markerScaleY,
+          markerSizeScale,
+        } = await captureMapAsCanvas(map, size.width, size.height);
+
+        // 2. Composite fades + text
+        const { canvas } = await compositeExport(mapCanvas, {
+          ...overlay,
           markerProjection: hasVisibleOverlays ? markerProjection : undefined,
           markerScaleX: hasVisibleOverlays ? markerScaleX : undefined,
           markerScaleY: hasVisibleOverlays ? markerScaleY : undefined,
           markerSizeScale: hasVisibleOverlays ? markerSizeScale : undefined,
-          routes: visibleRoutes,
         });
         releaseCanvas(mapCanvas);
 
@@ -279,7 +306,7 @@ export function useExport() {
         if (effectiveFormat === "pdf") {
           blob = createPdfBlobFromCanvas(canvas, { widthCm, heightCm });
         } else {
-          blob = await createPngBlob(canvas, dpi);
+          blob = await createPngBlob(canvas, dpi * size.downscaleFactor);
         }
         releaseCanvas(canvas);
         if (shouldDownload) {

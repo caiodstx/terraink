@@ -76,7 +76,7 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
 ## Flujo de compra (a construir)
 
 1. Cliente diseña en el editor (fork terraink) → clic "Comprar".
-2. Frontend genera el export final (SVG/PDF a 300dpi del tamaño elegido)
+2. Frontend genera el export final (PNG a 300dpi reales del tamaño elegido, dibujado por trozos: `posterFileExporter.ts`)
    en el navegador.
 3. `POST /api/designs` → sube el fichero a R2, devuelve `designId`.
 4. `POST /api/checkout` con `designId` + variante (tamaño/papel/marco) →

@@ -1,6 +1,7 @@
 import maplibregl from "maplibre-gl";
 import type { Map as MaplibreMap } from "maplibre-gl";
 import type { MarkerProjectionInput } from "@/features/markers/domain/types";
+import type { PosterView } from "../domain/types";
 import {
   waitForMapIdle,
   createOffscreenContainer,
@@ -26,34 +27,45 @@ export async function captureMapAsCanvas(
 ): Promise<CapturedMapResult> {
   await waitForMapIdle(map);
 
-  const {
-    center,
-    zoom,
-    pitch,
-    bearing,
-    style,
-    renderWidth,
-    renderHeight,
-    pixelRatio,
-    markerProjection,
-    markerScaleX,
-    markerScaleY,
-    markerSizeScale,
-  } = resolveExportRenderParams(map, exportWidth, exportHeight);
+  const { markerProjection, markerScaleX, markerScaleY, markerSizeScale } =
+    resolveExportRenderParams(map, exportWidth, exportHeight);
+  const canvas = await captureViewAsCanvas(readPosterView(map), exportWidth, exportHeight);
+  return { canvas, markerProjection, markerScaleX, markerScaleY, markerSizeScale };
+}
 
-  const offscreenContainer = createOffscreenContainer(renderWidth, renderHeight);
+/** What the live map shows, ready to be drawn again at any size. */
+export function readPosterView(map: MaplibreMap): PosterView {
+  const { center, zoom, bearing, style, renderWidth, renderHeight, markerSizeScale } =
+    resolveExportRenderParams(map, 1, 1);
+  return {
+    style,
+    center: { lat: center.lat, lon: center.lng },
+    zoom,
+    bearing,
+    width: renderWidth,
+    height: renderHeight,
+    overlaySizeScale: markerSizeScale,
+  };
+}
+
+/** Draws a view on a single canvas with a hidden map. */
+export async function captureViewAsCanvas(
+  view: PosterView,
+  exportWidth: number,
+  exportHeight: number,
+): Promise<HTMLCanvasElement> {
+  const offscreenContainer = createOffscreenContainer(view.width, view.height);
   document.body.appendChild(offscreenContainer);
 
   const exportMap = new maplibregl.Map({
     container: offscreenContainer,
-    style,
-    center: [center.lng, center.lat],
-    zoom,
-    pitch,
-    bearing,
+    style: view.style,
+    center: view.center,
+    zoom: view.zoom,
+    bearing: view.bearing,
     interactive: false,
     attributionControl: false,
-    pixelRatio,
+    pixelRatio: Math.max(exportWidth / view.width, exportHeight / view.height, 1),
     canvasContextAttributes: { preserveDrawingBuffer: true },
   });
 
@@ -73,7 +85,7 @@ export async function captureMapAsCanvas(
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(glCanvas, 0, 0, exportWidth, exportHeight);
 
-    return { canvas: exportCanvas, markerProjection, markerScaleX, markerScaleY, markerSizeScale };
+    return exportCanvas;
   } finally {
     exportMap.remove();
     offscreenContainer.remove();

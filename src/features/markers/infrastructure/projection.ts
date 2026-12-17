@@ -41,3 +41,23 @@ export function projectMarkerToCanvas(
     y: input.canvasHeight / 2 + rotatedY,
   };
 }
+
+/** The reverse: coordinates of a point of the canvas. */
+export function unprojectFromCanvas(
+  x: number,
+  y: number,
+  input: MarkerProjectionInput,
+): { lat: number; lon: number } {
+  const center = latLonToWorld(input.centerLat, input.centerLon, input.zoom);
+  const rotatedX = x - input.canvasWidth / 2;
+  const rotatedY = y - input.canvasHeight / 2;
+
+  const angle = (input.bearingDeg * Math.PI) / 180;
+  const worldX = center.x + rotatedX * Math.cos(angle) - rotatedY * Math.sin(angle);
+  const worldY = center.y + rotatedX * Math.sin(angle) + rotatedY * Math.cos(angle);
+
+  return {
+    lat: (Math.atan(Math.sinh(Math.PI * (1 - (2 * worldY) / center.worldSize))) * 180) / Math.PI,
+    lon: (worldX / center.worldSize) * 360 - 180,
+  };
+}

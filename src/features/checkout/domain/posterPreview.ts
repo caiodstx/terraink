@@ -10,17 +10,20 @@ export interface RoomScene {
   /** Where the centre of the poster hangs, 0-1 of the photo. */
   posterX: number;
   posterY: number;
+  /** Height kept in the middle when the photo is cropped: a bit under the poster, to show the furniture. */
+  viewY: number;
 }
 
-// The lamp is taken as 48 cm tall. To change the room: the photo, its size,
-// how wide the wall is and where the poster hangs.
+// Cropped from a picture where the wall, floor to ceiling, is taken as 2.5 m
+// tall; that makes the sideboard 1.5 m wide. The 50x70 hangs 15 cm above it.
 export const ROOM: RoomScene = {
-  image: "/assets/mockups/wall.jpg",
-  width: 1100,
-  height: 1375,
-  widthCm: 143,
-  posterX: 0.54,
-  posterY: 0.4,
+  image: "/assets/mockups/room.webp",
+  width: 1311,
+  height: 1639,
+  widthCm: 175,
+  posterX: 0.529,
+  posterY: 0.534,
+  viewY: 0.585,
 };
 
 const percent = (value: number) => `${Number((value * 100).toFixed(3))}%`;

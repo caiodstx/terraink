@@ -64,7 +64,7 @@ export default function PosterFramePreview({
           {
             "--room-ratio": ROOM.width / ROOM.height,
             "--poster-x": ROOM.posterX,
-            "--poster-y": ROOM.posterY,
+            "--view-y": ROOM.viewY,
             backgroundImage: `url(${ROOM.image})`,
           } as CSSProperties
         }

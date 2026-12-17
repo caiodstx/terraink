@@ -4,7 +4,7 @@ import { FRAME_PROFILE, posterInRoom, ROOM } from "../src/features/checkout/doma
 import { FIT, zoomAt } from "../src/features/checkout/domain/zoom";
 
 test("in the room, the poster keeps its real size against the wall", () => {
-  const room = { image: "", width: 1000, height: 2000, widthCm: 200, posterX: 0.5, posterY: 0.4 };
+  const room = { image: "", width: 1000, height: 2000, widthCm: 200, posterX: 0.5, posterY: 0.4, viewY: 0.4 };
   expect(posterInRoom(room, { width: 50, height: 70 })).toEqual({ left: "50%", top: "40%", width: "25%" });
   expect(posterInRoom(room, { width: 30, height: 40 }).width).toBe("15%");
 });

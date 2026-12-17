@@ -180,14 +180,14 @@
   box-shadow: inset 0.8cqw 0.9cqw 1.4cqw rgba(28, 25, 23, 0.26);
 }
 
-/* The photo covers the stage and slides until the poster is centred, as
-   far as its edges allow. */
+/* The photo covers the stage and slides until the poster is in the middle,
+   as far as its edges allow. */
 .mockup-room {
   --w: max(100cqw, 100cqh * var(--room-ratio));
   --h: calc(var(--w) / var(--room-ratio));
   position: absolute;
   left: clamp(100cqw - var(--w), 50cqw - var(--w) * var(--poster-x), 0px);
-  top: clamp(100cqh - var(--h), 50cqh - var(--h) * var(--poster-y), 0px);
+  top: clamp(100cqh - var(--h), 50cqh - var(--h) * var(--view-y), 0px);
   width: var(--w);
   height: var(--h);
   background-size: 100% 100%;

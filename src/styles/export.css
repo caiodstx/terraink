@@ -275,3 +275,62 @@
   width: 16px;
   height: 16px;
 }
+
+/* Owner mode only (core/ownerMode.ts): the Etsy file panel. */
+.owner-panel {
+  position: fixed;
+  top: 84px;
+  right: 18px;
+  z-index: 120;
+  width: 240px;
+  padding: 14px 16px;
+  border: 1px solid rgba(74, 62, 50, 0.3);
+  border-radius: 14px;
+  background: #fffaf3;
+  color: #231e1a;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.16);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.owner-panel__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a4a2a;
+}
+
+.owner-panel__info {
+  margin: 4px 0 10px;
+}
+
+.owner-panel__button {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: #231e1a;
+  color: #fffaf3;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.owner-panel__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.owner-panel__message {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.owner-panel__exit {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6b6058;
+}

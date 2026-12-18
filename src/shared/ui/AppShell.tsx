@@ -14,6 +14,7 @@ import StartupLocationModal from "@/features/location/ui/StartupLocationModal";
 import { CheckIcon } from "@/shared/ui/Icons";
 import { useSessionAnalytics } from "@/features/export/application/useSessionAnalytics";
 import { usePageScrollLock } from "@/shared/hooks/usePageScrollLock";
+import { applyOwnerKeyFromUrl } from "@/core/ownerMode";
 
 const SettingsPanel = lazy(() => import("@/features/poster/ui/SettingsPanel"));
 const AnnouncementModal = lazy(
@@ -23,6 +24,7 @@ const ExportFab = lazy(() => import("@/features/export/ui/ExportFab"));
 const BuyFab = lazy(() => import("@/features/checkout/ui/BuyFab"));
 const BuyModal = lazy(() => import("@/features/checkout/ui/BuyModal"));
 const DesktopLocationBar = lazy(() => import("@/shared/ui/DesktopLocationBar"));
+const OwnerEtsyPanel = lazy(() => import("@/features/export/ui/OwnerEtsyPanel"));
 const DevExportBridge = import.meta.env.DEV
   ? lazy(() => import("@/features/export/ui/DevExportBridge"))
   : null;
@@ -89,6 +91,11 @@ export default function AppShell() {
   const [desktopLocationRowVisible, setDesktopLocationRowVisible] =
     useState(true);
   const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
+  const [isOwner, setIsOwner] = useState(false);
+
+  useEffect(() => {
+    void applyOwnerKeyFromUrl().then(setIsOwner);
+  }, []);
 
   useEffect(() => {
     const preload = () => {
@@ -278,6 +285,11 @@ export default function AppShell() {
       {isBuyModalOpen ? (
         <Suspense fallback={null}>
           <BuyModal open onClose={() => setIsBuyModalOpen(false)} />
+        </Suspense>
+      ) : null}
+      {isOwner && !isMobileViewport ? (
+        <Suspense fallback={null}>
+          <OwnerEtsyPanel />
         </Suspense>
       ) : null}
       {DevExportBridge ? (

@@ -23,9 +23,13 @@ import {
   setUserProperty as setZarazProperty,
 } from "./zarazAnalytics";
 
+import { isOwnerBrowser } from "@/core/ownerMode";
+
 export type { AnalyticsParams };
 
 export function trackEvent(name: string, params?: AnalyticsParams): void {
+  // The shop owner making Etsy files is not a customer (core/ownerMode.ts).
+  if (isOwnerBrowser()) return;
   trackUmamiEvent(name, params);
   trackZarazEvent(name, params);
 }

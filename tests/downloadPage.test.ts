@@ -43,6 +43,24 @@ test("every city page offers the file, links to the download page and is in the 
 test("the Christmas page offers the file to whoever is out of time", () => {
   const html = read("/regalo-navidad/");
   expect(html).toContain(`href="${PAGE}"`);
-  expect(html).toContain("Reyes");
-  expect(read("/regalo-boda/")).not.toContain("Reyes");
+  expect(html).toContain("¿Y si ya no llega para Navidad?");
+  expect(html).toContain('href="/regalo-reyes/"');
+  expect(read("/regalo-boda/")).not.toContain("¿Y si ya no llega para Navidad?");
+});
+
+test("the Reyes page gives the ways to make the 6th and is in the sitemap", () => {
+  const html = read("/regalo-reyes/");
+  expect(html).toContain("¿Llega para el 6 de enero?");
+  expect(html).toContain(`href="${PAGE}"`);
+  expect(html).toContain('href="/regalo-en-camino/"');
+  jsonLd(html);
+  expect(read("/regalo-boda/")).not.toContain("¿Llega para el 6 de enero?");
+  expect(readFileSync("public/sitemap.xml", "utf8")).toContain("<loc>https://mapagrama.com/regalo-reyes/</loc>");
+});
+
+test("the printable card is kept out of search", () => {
+  const html = read("/regalo-en-camino/");
+  expect(html).toContain('content="noindex, follow"');
+  expect(html).toContain("window.print()");
+  expect(readFileSync("public/sitemap.xml", "utf8")).not.toContain("regalo-en-camino");
 });

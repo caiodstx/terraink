@@ -13,6 +13,8 @@ export interface GiftIntent {
   // here than the map detail itself, since the pitch is "as a gift".
   mockupSlug: "madrid" | "barcelona" | "gijon";
   teaser: string;
+  /** false: kept out of the landing's grid (seasonal pages). */
+  onLanding?: boolean;
 }
 
 export const GIFT_INTENTS: GiftIntent[] = [
@@ -59,6 +61,18 @@ export const GIFT_INTENTS: GiftIntent[] = [
       "La ciudad donde creció, la de su primer piso o el pueblo de los veranos. Diseñas el mapa en unos minutos, eliges tamaño y marco, y lo imprimimos bajo pedido. Antes de pagar ves la fecha estimada de entrega.",
     mockupSlug: "madrid",
     teaser: "La ciudad que más le importa, en su pared.",
+  },
+  {
+    slug: "regalo-reyes",
+    title: "Un regalo de Reyes que se queda en la pared",
+    metaTitle: "Regalo de Reyes original: póster de mapa personalizado | Mapagrama",
+    description:
+      "El mapa de la ciudad que más significa para quien lo recibe: un regalo de Reyes personal que diseñas en unos minutos. Envío exprés o archivo digital si vas justo de tiempo.",
+    pitch:
+      "La ciudad donde creció, el pueblo de los veranos o el barrio de su primera casa. Diseñas el mapa en unos minutos y, antes de pagar, ves la fecha estimada de entrega con envío normal y con exprés. Si no llega a tiempo, el archivo digital te llega al momento.",
+    mockupSlug: "barcelona",
+    teaser: "Para el 6 de enero, aunque vayas justo.",
+    onLanding: false,
   },
   {
     slug: "regalo-boda",

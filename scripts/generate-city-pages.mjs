@@ -429,7 +429,36 @@ function christmasLateSection() {
           </div>
           <div class="seo-why-card">
             <strong>Déjalo para Reyes</strong>
-            <p>Mira si la fecha estimada cae antes del 6 de enero y pídelo impreso o enmarcado, con el envío a España incluido.</p>
+            <p>Mira si la fecha estimada cae antes del 6 de enero y pídelo impreso o enmarcado, con el envío a España incluido. <a href="/regalo-reyes/">Regalo de Reyes</a></p>
+          </div>
+        </div>
+      </section>
+`;
+}
+
+// A printable card for whoever gives the poster before it arrives. Linked
+// from the thank-you page and /regalo-reyes/. Under /regalo-…/ so nginx
+// caches it like the gift pages; not in the sitemap (noindex).
+const GIFT_CARD_PATH = "/regalo-en-camino/";
+
+// Only on /regalo-reyes/. True every year: no dates of a given year.
+function reyesSection() {
+  return `
+      <section class="seo-why">
+        <h2>¿Llega para el 6 de enero?</h2>
+        <p class="seo-why-lead">Lo imprimimos bajo pedido, así que depende del día en que lo pidas. Antes de pagar lo sabes, y si vas justo tienes otras dos salidas.</p>
+        <div class="seo-why-grid">
+          <div class="seo-why-card">
+            <strong>Mira la fecha antes de pagar</strong>
+            <p>Al elegir tamaño y marco ves la fecha estimada de entrega con el envío normal, que va incluido, y con el exprés por 4,95 €, cuando está disponible.</p>
+          </div>
+          <div class="seo-why-card">
+            <strong>Si vas justo, el archivo</strong>
+            <p>El archivo digital te llega por correo al pagar, desde 12 €. Lo imprimes en casa o en una copistería. <a href="${DOWNLOAD_PATH}">Cómo funciona el mapa para imprimir</a></p>
+          </div>
+          <div class="seo-why-card">
+            <strong>Una tarjeta para el día 6</strong>
+            <p>Si el póster aún está en camino, imprime nuestra tarjeta, escribe para quién es y déjala con los regalos. <a href="${GIFT_CARD_PATH}">Tarjeta para imprimir</a></p>
           </div>
         </div>
       </section>
@@ -528,7 +557,7 @@ function giftPageHtml(gift) {
       <div class="seo-preview">
         ${previewPicture(`mockups/${gift.mockupSlug}`, gift.title)}
       </div>
-${gift.slug === "regalo-navidad" ? christmasLateSection() : ""}
+${gift.slug === "regalo-navidad" ? christmasLateSection() : ""}${gift.slug === "regalo-reyes" ? reyesSection() : ""}
       <section class="seo-why">
         <h2>Por qué Mapagrama</h2>
         <div class="seo-why-grid">
@@ -1047,6 +1076,108 @@ for (const city of CITIES) {
   writeFileSync(`${dir}/index.html`, pageHtml(city));
   console.log(`generated ${dir}/index.html`);
 }
+
+function giftCardPageHtml() {
+  return `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <title>Tarjeta para imprimir: tu regalo está en camino | Mapagrama</title>
+    <meta name="description" content="Una tarjeta para imprimir y regalar mientras tu póster de mapa llega a casa." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="${SITE_URL}${GIFT_CARD_PATH}" />
+    <meta name="theme-color" content="#fbf8f3" />
+    <style>
+      @font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url("/fonts/instrument-sans-v4-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url("/fonts/newsreader-500-v26-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/newsreader-v26-latin-italic.woff2") format("woff2"); }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f4eee5; color: #1c1917; font-family: "Instrument Sans", system-ui, sans-serif; }
+      .gc-screen { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+      .gc-brand { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-weight: 600; letter-spacing: 0.04em; }
+      .gc-brand img { width: 22px; height: 22px; }
+      .gc-screen h1 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: clamp(28px, 5vw, 38px); line-height: 1.1; margin: 28px 0 10px; }
+      .gc-screen > p { color: #57534e; line-height: 1.55; margin: 0 0 20px; max-width: 60ch; }
+      .gc-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 28px; }
+      .gc-print { appearance: none; border: 0; border-radius: 999px; background: #1c1917; color: #fbf8f3; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1; padding: 14px 22px; cursor: pointer; }
+      .gc-actions a { color: #1c1917; }
+      .gc-sheet { display: flex; justify-content: center; }
+      .gc-card { position: relative; width: 210mm; height: 148mm; max-width: 100%; aspect-ratio: 210 / 148; height: auto; background: #fff; box-shadow: 0 18px 40px rgba(28, 25, 23, 0.14); display: grid; grid-template-columns: 40% 60%; overflow: hidden; }
+      .gc-art { background: #fbf8f3; border-right: 0.3mm solid #e7e0d6; display: flex; align-items: center; justify-content: center; }
+      .gc-art svg { width: 86%; height: auto; }
+      .gc-text { padding: 9% 8% 7%; display: flex; flex-direction: column; }
+      .gc-kicker { font-size: clamp(8px, 1.6vw, 10.5px); letter-spacing: 0.28em; text-transform: uppercase; color: #9a7438; font-weight: 600; margin: 0; }
+      .gc-title { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: clamp(20px, 4.4vw, 32px); line-height: 1.05; margin: 0.6em 0 0.55em; }
+      .gc-body { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: clamp(11px, 2.1vw, 15px); line-height: 1.5; color: #44403c; margin: 0; }
+      .gc-line { display: inline-block; min-width: 55%; border-bottom: 0.3mm solid #a8a29e; }
+      .gc-message { margin-top: 1.6em; display: grid; gap: 1.9em; }
+      .gc-message i { display: block; border-bottom: 0.3mm solid #d6d3d1; }
+      .gc-fields { margin-top: auto; display: grid; gap: 1.1em; font-size: clamp(9px, 1.7vw, 12px); color: #57534e; }
+      .gc-fields span { display: flex; align-items: flex-end; gap: 0.6em; }
+      .gc-fields span::after { content: ""; flex: 1; border-bottom: 0.3mm solid #a8a29e; height: 1.2em; }
+      .gc-foot { margin: 1.4em 0 0; font-size: clamp(7px, 1.3vw, 9px); color: #a8a29e; letter-spacing: 0.06em; }
+      .gc-cut { display: none; }
+      @page { size: A4 portrait; margin: 0; }
+      @media print {
+        body { background: #fff; }
+        .gc-screen > :not(.gc-sheet) { display: none; }
+        .gc-screen { padding: 0; max-width: none; }
+        .gc-sheet { height: 297mm; align-items: center; }
+        .gc-card { width: 210mm; height: 148mm; max-width: none; box-shadow: none; outline: 0.2mm dashed #d6d3d1; }
+        .gc-art { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="gc-screen">
+      <a href="/" class="gc-brand"><img src="/assets/logo.svg" alt="" /> Mapagrama</a>
+      <h1>Tu regalo está en camino</h1>
+      <p>Si el póster todavía no ha llegado el día que lo regalas, imprime esta tarjeta en un A4, recórtala por la línea de puntos y escribe a mano para quién es. Sirve con cualquier póster de Mapagrama.</p>
+      <div class="gc-actions">
+        <button type="button" class="gc-print" onclick="window.print()">Imprimir la tarjeta</button>
+        <a href="/crear">Diseñar un póster</a>
+      </div>
+      <div class="gc-sheet">
+        <section class="gc-card" aria-label="Tarjeta de regalo">
+          <div class="gc-art" aria-hidden="true">
+            <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="160" height="220" fill="#fff" stroke="#1c1917" stroke-width="1.2" />
+              <g stroke="#a8a29e" stroke-width="0.9" fill="none">
+                <path d="M30 70 L170 58 M30 110 L170 122 M30 160 L170 148 M30 200 L170 206" />
+                <path d="M58 30 L52 230 M100 30 L108 230 M142 30 L136 230" />
+              </g>
+              <g stroke="#9a7438" stroke-width="2" fill="none">
+                <path d="M30 140 Q95 112 170 88" />
+                <path d="M78 30 Q92 130 120 230" />
+              </g>
+              <path d="M100 98 c-9 0 -16 7 -16 16 c0 11 13 23 15.4 25.2 c.3 .3 .9 .3 1.2 0 C103 137 116 125 116 114 c0-9-7-16-16-16 Z" fill="#9a7438" />
+              <circle cx="100" cy="114" r="6" fill="#fff" />
+            </svg>
+          </div>
+          <div class="gc-text">
+            <p class="gc-kicker">Mapagrama</p>
+            <h2 class="gc-title">Tu regalo<br />está en camino</h2>
+            <p class="gc-body">Un póster con el mapa de <span class="gc-line">&nbsp;</span>, hecho a medida para ti. Llegará en unos días.</p>
+            <div class="gc-message" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="gc-fields">
+              <span>Para</span>
+              <span>De</span>
+            </div>
+            <p class="gc-foot">mapagrama.com</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+`;
+}
+
+mkdirSync(`public${GIFT_CARD_PATH}`, { recursive: true });
+writeFileSync(`public${GIFT_CARD_PATH}index.html`, giftCardPageHtml());
+console.log(`generated public${GIFT_CARD_PATH}index.html`);
 
 mkdirSync(`public${DOWNLOAD_PATH}`, { recursive: true });
 writeFileSync(`public${DOWNLOAD_PATH}index.html`, downloadPageHtml());

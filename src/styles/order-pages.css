@@ -227,3 +227,8 @@ html:has(.order-page) #root {
 .order-page-download {
   margin: 4px 0 22px;
 }
+
+.order-page-inline-link {
+  color: #231e1a;
+  text-underline-offset: 2px;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import EmailCaptureBanner from "./EmailCaptureBanner";
 import FaqList, { type FaqItem } from "./FaqList";
@@ -9,6 +9,8 @@ import ReviewsSection from "./ReviewsSection";
 import StickyMobileCta from "./StickyMobileCta";
 import { useReveal } from "./useReveal";
 import { trackEvent } from "@/core/analytics";
+import { fetchShippingEstimate } from "@/features/checkout/infrastructure/checkoutApi";
+import { reyesBanner } from "../domain/reyesBanner";
 import { preloadEditorOnIntent } from "@/editorPreload";
 import { CITIES } from "@/data/cities";
 import { GIFT_INTENTS } from "@/data/giftIntents";
@@ -188,12 +190,37 @@ export default function LandingPage() {
 
   useEffect(() => preloadEditorOnIntent(), []);
 
+  // Gelato's dates change every day and the HTML is cached at the edge, so
+  // the Reyes line is worked out in the browser, after the first paint.
+  const [reyes, setReyes] = useState<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetchShippingEstimate("poster-30x40", false)
+      .then((estimate) => {
+        // sv-SE writes dates as YYYY-MM-DD.
+        const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+        if (!cancelled) setReyes(reyesBanner(today, estimate));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <div className="landing-page" ref={rootRef}>
-      <p className="lp-topbar">
-        Impreso bajo pedido en España y la UE <span aria-hidden="true">·</span> Envío incluido{" "}
-        <span aria-hidden="true">·</span> Vista previa gratis, sin registro
-      </p>
+      {reyes ? (
+        <p className="lp-topbar lp-topbar--season">
+          <a href="/regalo-reyes/" onClick={() => trackEvent("reyes_banner_click")}>
+            {reyes} <span className="lp-topbar-more">Ver opciones →</span>
+          </a>
+        </p>
+      ) : (
+        <p className="lp-topbar">
+          Impreso bajo pedido en España y la UE <span aria-hidden="true">·</span> Envío incluido{" "}
+          <span aria-hidden="true">·</span> Vista previa gratis, sin registro
+        </p>
+      )}
 
       <header className="lp-header">
         <div className="lp-wrap lp-header-row">
@@ -412,7 +439,7 @@ export default function LandingPage() {
               <p>Un lugar compartido dice más que cualquier tarjeta.</p>
             </div>
             <div className="lp-gifts-grid" data-reveal>
-              {GIFT_INTENTS.map(({ slug, title, teaser }) => (
+              {GIFT_INTENTS.filter((gift) => gift.onLanding !== false).map(({ slug, title, teaser }) => (
                 <a key={slug} href={`/${slug}/`} className="lp-gift-card">
                   <h3>{title}</h3>
                   <p>{teaser}</p>

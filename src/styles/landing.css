@@ -234,6 +234,17 @@ html:has(.landing-page) #root {
   text-align: center;
 }
 
+.lp-topbar--season a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lp-topbar-more {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .lp-header {
   position: sticky;
   top: 0;

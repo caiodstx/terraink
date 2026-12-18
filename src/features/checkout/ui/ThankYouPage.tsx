@@ -92,6 +92,15 @@ export default function ThankYouPage() {
           ))}
         </ol>
 
+        {!isDigital ? (
+          <p className="order-page-ref">
+            ¿Es un regalo y no llega a tiempo?{" "}
+            <a href="/regalo-en-camino/" className="order-page-inline-link">
+              Imprime una tarjeta para entregarlo ese día
+            </a>
+          </p>
+        ) : null}
+
         <div className="order-page-actions">
           <Link to="/crear" className={isDigital ? "order-page-link" : "order-page-cta"}>
             Diseñar otro póster

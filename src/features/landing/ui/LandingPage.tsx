@@ -489,6 +489,7 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
+              <a href="/mapa/">Ver todas por comunidad</a>
             </details>
           </div>
         </section>

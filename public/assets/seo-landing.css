@@ -512,3 +512,94 @@ summary:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* /mapa/: city index */
+.seo-hero .seo-kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+.seo-city-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (min-width: 760px) {
+  .seo-city-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.seo-city-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.seo-city-card picture {
+  display: block;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 32px -20px rgba(35, 30, 26, 0.3);
+}
+/* Some older examples are A-size (taller than 3:4): fit them whole in a
+   3:4 frame so every caption in a row lines up, without cropping text. */
+.seo-city-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+.seo-regions h2 {
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+  margin: 0 0 24px;
+}
+.seo-regions-grid {
+  columns: 3 220px;
+  column-gap: 32px;
+}
+.seo-region {
+  break-inside: avoid;
+  margin: 0 0 22px;
+  scroll-margin-top: 24px;
+}
+.seo-region h3 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.seo-region ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.seo-region li {
+  margin: 0;
+  line-height: 1.9;
+}
+.seo-region a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+.seo-cities-nav a {
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .seo-region a:hover,
+  .seo-city-card:hover span {
+    color: var(--brass-dark);
+    border-color: var(--brass);
+  }
+}

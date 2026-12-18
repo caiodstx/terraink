@@ -226,6 +226,14 @@ const PRICE_NOTE = `<p class="seo-pricing-note">Envío a España incluido · Mar
 // The digital file on its own (mapagrama-api/src/catalog.ts: digital-*). Under
 // /mapa/ so nginx, the Cloudflare rule and the purge script already cover it.
 const DOWNLOAD_PATH = "/mapa/para-imprimir/";
+const CITY_INDEX_PATH = "/mapa/";
+const regionId = (region) =>
+  region
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 const DOWNLOAD_EDITOR_URL = "/crear?formato=digital";
 const digitalNote = (linkText) =>
   `<p class="seo-pricing-note">¿Prefieres imprimirlo tú? Puedes <a href="${DOWNLOAD_PATH}">${linkText}</a> desde 12 €.</p>`;
@@ -257,8 +265,11 @@ function pageHtml(city) {
     ? previewPicture(city.slug, `Póster de mapa de ${city.name}`)
     : "";
 
-  const otherCities = CITIES.filter((c) => c.slug !== city.slug);
   const nearby = nearestCities(city);
+  const nearbySlugs = new Set(nearby.map((c) => c.slug));
+  const sameRegion = CITIES.filter(
+    (c) => c.region === city.region && c.slug !== city.slug && !nearbySlugs.has(c.slug),
+  ).sort((a, b) => a.name.localeCompare(b.name, "es"));
   const faqs = [
     {
       q: `¿Puedo centrar el mapa en mi barrio de ${city.name}?`,
@@ -284,7 +295,7 @@ function pageHtml(city) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=5" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -324,7 +335,8 @@ function pageHtml(city) {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Mapagrama", "item": "${SITE_URL}/" },
-          { "@type": "ListItem", "position": 2, "name": "Mapa de ${city.name}", "item": "${canonical}" }
+          { "@type": "ListItem", "position": 2, "name": "Mapas de ciudades", "item": "${SITE_URL}${CITY_INDEX_PATH}" },
+          { "@type": "ListItem", "position": 3, "name": "Mapa de ${city.name}", "item": "${canonical}" }
         ]
       }
     </script>
@@ -342,7 +354,7 @@ function pageHtml(city) {
       </header>
 
       <section class="seo-hero">
-        <p class="seo-kicker">${city.region}</p>
+        <p class="seo-kicker"><a href="${CITY_INDEX_PATH}#${regionId(city.region)}">${city.region}</a></p>
         <h1>Póster de mapa de ${city.name}</h1>
         <p>
           Convierte ${city.name}, ${city.region}, en un póster de mapa
@@ -398,17 +410,21 @@ function pageHtml(city) {
         GIFT_INTENTS.map((g) => ({ href: `/${g.slug}/`, label: g.teaser })),
       )}
 
+${
+        sameRegion.length
+          ? relatedSection(
+              `Más mapas de ${city.region}`,
+              sameRegion.map((c) => ({ href: `/mapa/${c.slug}/`, label: `Mapa de ${c.name}` })),
+            )
+          : ""
+      }
+
       <nav class="seo-cities-nav">
-        <h2>Otras ciudades</h2>
-        <ul>
-          ${otherCities
-            .map((c) => `<li><a href="/mapa/${c.slug}/">Mapa de ${c.name}</a></li>`)
-            .join("\n          ")}
-        </ul>
+        <a href="${CITY_INDEX_PATH}">Ver las ${CITIES.length} ciudades por comunidad</a>
       </nav>
 
       <footer class="seo-footer">
-        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="${CITY_INDEX_PATH}">Mapas de ciudades</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -490,7 +506,7 @@ function giftPageHtml(gift) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=5" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -602,7 +618,7 @@ ${gift.slug === "regalo-navidad" ? christmasLateSection() : ""}${gift.slug === "
       </nav>
 
       <footer class="seo-footer">
-        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="${CITY_INDEX_PATH}">Mapas de ciudades</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -641,7 +657,7 @@ function stylePageHtml(style) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=5" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -738,7 +754,7 @@ function stylePageHtml(style) {
       </nav>
 
       <footer class="seo-footer">
-        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="${CITY_INDEX_PATH}">Mapas de ciudades</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -840,7 +856,7 @@ function downloadPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=5" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -932,7 +948,7 @@ function downloadPageHtml() {
       )}
 
       <footer class="seo-footer">
-        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="/envios-y-devoluciones/">Envíos y devoluciones</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="/envios-y-devoluciones/">Envíos y devoluciones</a> · <a href="${CITY_INDEX_PATH}">Mapas de ciudades</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -971,7 +987,7 @@ function shippingReturnsPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=4" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=5" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fbf8f3" />
@@ -1062,7 +1078,182 @@ function shippingReturnsPageHtml() {
           y
           <a href="https://designs.mapagrama.com/legal/withdrawal.md">Política de Desistimiento</a>.
         </p>
-        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="${CITY_INDEX_PATH}">Mapas de ciudades</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
+`;
+}
+
+// /mapa/: the index of every city page, grouped by region. Gives the city
+// pages a parent (breadcrumbs, "Ver las N ciudades") and targets the
+// generic searches ("mapas de ciudades personalizados") no single city
+// page can answer.
+function cityIndexPageHtml() {
+  const title = "Mapas de ciudades personalizados en póster | Mapagrama";
+  const description = `Elige tu ciudad entre las ${CITIES.length} de España con página propia, o cualquier pueblo o dirección, y diséñala en un póster de mapa personalizado. Impreso y enviado desde España, desde 29 €.`;
+  const canonical = `${SITE_URL}${CITY_INDEX_PATH}`;
+  const byName = (a, b) => a.name.localeCompare(b.name, "es");
+  const regions = [...new Set(CITIES.map((c) => c.region))]
+    .sort((a, b) => a.localeCompare(b, "es"))
+    .map((region) => ({ region, cities: CITIES.filter((c) => c.region === region).sort(byName) }));
+  const featured = POPULAR_CITIES.filter((c) => c.hasExample && EXAMPLE_IMAGE_SIZES[c.slug]);
+  const faqs = [
+    {
+      q: "¿Y si mi ciudad no está en la lista?",
+      a: "No pasa nada: el editor funciona con cualquier pueblo, barrio o dirección. Búscalo en el editor, encuadra el mapa y escribe el texto que quieras. La lista solo reúne las ciudades que tienen página propia.",
+    },
+    {
+      q: "¿Puedo hacer el mapa de un barrio o de una calle concreta?",
+      a: "Sí. Acerca el mapa hasta el barrio, busca la dirección y márcala con un punto. El texto del póster lo escribes tú: un nombre, una fecha o unas coordenadas.",
+    },
+    ...COMMON_FAQS,
+  ];
+  const editorUrl = "/crear";
+
+  return `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <title>${title}</title>
+
+    <meta name="description" content="${description}" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Mapagrama" />
+    <link rel="canonical" href="${canonical}" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=5" />
+    <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta name="theme-color" content="#fbf8f3" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mapagrama" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:image" content="${SITE_URL}/assets/banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${description}" />
+    <meta name="twitter:image" content="${SITE_URL}/assets/banner.jpg" />
+
+    ${jsonLd({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: title,
+      description,
+      url: canonical,
+      isPartOf: { "@type": "WebSite", name: "Mapagrama", url: SITE_URL },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: CITIES.length,
+        itemListElement: [...CITIES].sort(byName).map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: `Mapa de ${c.name}`,
+          url: `${SITE_URL}/mapa/${c.slug}/`,
+        })),
+      },
+    })}
+    ${jsonLd({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Mapagrama", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Mapas de ciudades", item: canonical },
+      ],
+    })}
+    ${faqJsonLd(faqs)}
+  </head>
+  <body>
+    <div class="seo-page">
+      <header class="seo-header">
+        <a href="/" class="seo-brand">
+          <img src="/assets/logo.svg" alt="" />
+          <span>Mapagrama</span>
+        </a>
+        <a href="${editorUrl}" class="seo-nav-cta">Crear mi mapa</a>
+      </header>
+
+      <section class="seo-hero">
+        <p class="seo-kicker">${CITIES.length} ciudades de España</p>
+        <h1>Mapas de ciudades personalizados</h1>
+        <p>
+          Cada mapa sale de los datos de OpenStreetMap y lo encuadras tú: la
+          ciudad entera, tu barrio o tu calle, con los colores y el texto que
+          quieras. Aquí están las ciudades con página propia, por comunidad.
+          Si la tuya no está, el editor funciona igual con cualquier pueblo o
+          dirección.
+        </p>
+        <a href="${editorUrl}" class="seo-hero-cta">Diseñar mi mapa</a>
+        <p class="seo-hero-note">Desde 29 € · Envío a España incluido · Ves el póster antes de pagar</p>
+      </section>
+
+      ${
+        featured.length
+          ? `<section class="seo-city-grid" aria-label="Algunos mapas de ciudades">
+        ${featured
+          .map((c) => {
+            const size = EXAMPLE_IMAGE_SIZES[c.slug];
+            const base = `/assets/examples/${c.slug}`;
+            return `<a href="/mapa/${c.slug}/" class="seo-city-card">
+          <picture>
+            <source type="image/avif" srcset="${exampleAvifSrcSet(base)}" sizes="(min-width: 760px) 170px, 44vw" />
+            <source type="image/webp" srcset="${base}.webp" />
+            <img src="${base}.jpg" alt="Póster de mapa de ${c.name}" width="${size[0]}" height="${size[1]}" loading="lazy" decoding="async" />
+          </picture>
+          <span>${c.name}</span>
+        </a>`;
+          })
+          .join("\n        ")}
+      </section>`
+          : ""
+      }
+
+      <section class="seo-regions" aria-labelledby="regiones-title">
+        <h2 id="regiones-title">Todas las ciudades, por comunidad</h2>
+        <div class="seo-regions-grid">
+          ${regions
+            .map(
+              ({ region, cities }) => `<div class="seo-region" id="${regionId(region)}">
+            <h3>${region}</h3>
+            <ul>
+              ${cities.map((c) => `<li><a href="/mapa/${c.slug}/">Mapa de ${c.name}</a></li>`).join("\n              ")}
+            </ul>
+          </div>`,
+            )
+            .join("\n          ")}
+        </div>
+      </section>
+
+      <section class="seo-pricing">
+        <h2>Precios</h2>
+        <ul class="seo-pricing-list">
+          ${PRICE_ROWS.map((row) => `<li><span>${row.label}</span><span>${row.price}</span></li>`).join("\n          ")}
+        </ul>
+        ${PRICE_NOTE}
+        ${digitalNote("descargar el mapa")}
+      </section>
+
+      ${stepsSection()}
+
+      ${faqSection(faqs)}
+
+      ${relatedSection(
+        "Ideas de regalo",
+        GIFT_INTENTS.map((g) => ({ href: `/${g.slug}/`, label: g.teaser })),
+      )}
+
+      <footer class="seo-footer">
+        <p>© Mapagrama · <a href="/">mapagrama.com</a> · <a href="${CITY_INDEX_PATH}">Mapas de ciudades</a> · <a href="https://github.com/caiodstx/terraink" rel="noreferrer">Código fuente (AGPL)</a></p>
       </footer>
     </div>
   </body>
@@ -1194,6 +1385,10 @@ for (const gift of GIFT_INTENTS) {
   console.log(`generated ${dir}/index.html`);
 }
 
+mkdirSync(`public${CITY_INDEX_PATH}`, { recursive: true });
+writeFileSync(`public${CITY_INDEX_PATH}index.html`, cityIndexPageHtml());
+console.log(`generated public${CITY_INDEX_PATH}index.html`);
+
 for (const style of STYLES) {
   const dir = `public/estilo/${style.slug}`;
   mkdirSync(dir, { recursive: true });
@@ -1205,6 +1400,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
   { loc: SITE_URL, priority: "1.0" },
   { loc: `${SITE_URL}/crear`, priority: "0.8" },
+  { loc: `${SITE_URL}${CITY_INDEX_PATH}`, priority: "0.8" },
   { loc: `${SITE_URL}${DOWNLOAD_PATH}`, priority: "0.7" },
   ...CITIES.map((c) => ({ loc: `${SITE_URL}/mapa/${c.slug}/`, priority: "0.7" })),
   ...GIFT_INTENTS.map((g) => ({ loc: `${SITE_URL}/${g.slug}/`, priority: "0.7" })),

@@ -63,6 +63,15 @@ for (const city of CITIES) {
       () => typeof window.mapagramaExportFullAsync === "function",
       { timeout: 20000 },
     );
+    // The bridge exists before the editor has applied the deep link: on a
+    // warm cache the export ran with the default Madrid text over the right
+    // map. Wait until the form holds this city, then for the map to settle.
+    await page.waitForFunction(
+      (name) => document.querySelector('input[name="displayCity"]')?.value === name,
+      { timeout: 20000 },
+      city.name,
+    );
+    await new Promise((r) => setTimeout(r, 3000));
 
     const dataUrl = await page.evaluate(async () => window.mapagramaExportFullAsync("png"));
     if (!dataUrl) throw new Error("no data returned");

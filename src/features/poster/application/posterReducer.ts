@@ -83,6 +83,8 @@ export type PosterAction =
       type: "SET_FORM_FIELDS";
       fields: Partial<PosterForm>;
       resetDisplayNameOverrides?: boolean;
+      /** The names in `fields` were chosen (a city link): the map's own lookup must not replace them. */
+      keepDisplayName?: boolean;
     }
   | { type: "SET_THEME"; themeId: string }
   | { type: "SET_LAYOUT"; layoutId: string; widthCm: string; heightCm: string }
@@ -165,9 +167,11 @@ export function posterReducer(
       return {
         ...state,
         form: { ...state.form, ...action.fields },
-        displayNameOverrides: action.resetDisplayNameOverrides
-          ? { city: false, country: false }
-          : state.displayNameOverrides,
+        displayNameOverrides: action.keepDisplayName
+          ? { city: true, country: true }
+          : action.resetDisplayNameOverrides
+            ? { city: false, country: false }
+            : state.displayNameOverrides,
       };
 
     case "SET_THEME":

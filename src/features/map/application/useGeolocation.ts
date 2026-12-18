@@ -31,9 +31,11 @@ export function useGeolocation(dispatch: React.Dispatch<PosterAction>) {
     const deepLink = readCityDeepLink();
     if (deepLink) {
       dispatch({ type: "SET_USER_LOCATION", location: null });
+      // keepDisplayName: the page said "Barakaldo"; without it the map's
+      // reverse lookup renamed it "Baracaldo" (Getxo -> "Guecho") within a second.
       dispatch({
         type: "SET_FORM_FIELDS",
-        resetDisplayNameOverrides: true,
+        keepDisplayName: true,
         fields: {
           location: `${deepLink.city}, ${deepLink.country}`,
           latitude: deepLink.lat.toFixed(6),

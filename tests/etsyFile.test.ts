@@ -1,6 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { ETSY_MAX_BYTES, encodeUnderLimit, setJpegDpi, etsyFilename } from "../src/features/export/domain/etsyFile";
-import { matchesKeyHash, readOwnerKeyParam } from "../src/core/ownerMode";
+import {
+  checkStoredOwnerKey,
+  enterOwnerKey,
+  hasOwnerFlag,
+  leaveOwnerMode,
+  matchesKeyHash,
+} from "../src/core/ownerMode";
 
 // A JPEG as a canvas writes it: SOI, then a JFIF APP0 segment with no density.
 function canvasJpeg(): Uint8Array {
@@ -60,9 +66,42 @@ describe("owner mode", () => {
     expect(await matchesKeyHash("", hash)).toBe(false);
   });
 
-  test("reads the key from ?dueno= and says what the clean address is", () => {
-    expect(readOwnerKeyParam("?dueno=abc&lat=1")).toEqual({ key: "abc", cleanSearch: "?lat=1" });
-    expect(readOwnerKeyParam("?dueno=abc")).toEqual({ key: "abc", cleanSearch: "" });
-    expect(readOwnerKeyParam("?lat=1")).toBeNull();
+  function fakeStorage() {
+    const data = new Map<string, string>();
+    return {
+      data,
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+      removeItem: (k: string) => void data.delete(k),
+    };
+  }
+
+  test("a wrong key stores nothing", async () => {
+    const store = fakeStorage();
+    expect(await enterOwnerKey(store, "otra", hash)).toBe(false);
+    expect(store.data.size).toBe(0);
+  });
+
+  test("the right key unlocks this browser and turns its stats off", async () => {
+    const store = fakeStorage();
+    expect(await enterOwnerKey(store, "prueba", hash)).toBe(true);
+    expect(await checkStoredOwnerKey(store, hash)).toBe(true);
+    expect(store.getItem("umami.disabled")).toBe("1");
+    expect(hasOwnerFlag(store)).toBe(true);
+  });
+
+  test("copying the hash from the public code into the browser does not unlock it", async () => {
+    const store = fakeStorage();
+    store.setItem("mapagrama.owner", hash);
+    expect(await checkStoredOwnerKey(store, hash)).toBe(false);
+    expect(store.getItem("mapagrama.owner")).toBeNull();
+  });
+
+  test("leaving owner mode forgets the key and turns stats back on", async () => {
+    const store = fakeStorage();
+    await enterOwnerKey(store, "prueba", hash);
+    leaveOwnerMode(store);
+    expect(store.data.size).toBe(0);
+    expect(await checkStoredOwnerKey(store, hash)).toBe(false);
   });
 });

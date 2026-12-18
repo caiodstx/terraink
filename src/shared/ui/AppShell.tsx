@@ -14,7 +14,7 @@ import StartupLocationModal from "@/features/location/ui/StartupLocationModal";
 import { CheckIcon } from "@/shared/ui/Icons";
 import { useSessionAnalytics } from "@/features/export/application/useSessionAnalytics";
 import { usePageScrollLock } from "@/shared/hooks/usePageScrollLock";
-import { applyOwnerKeyFromUrl } from "@/core/ownerMode";
+import { checkStoredOwnerKey, OWNER_LOGIN_HASH, ownerStorage } from "@/core/ownerMode";
 
 const SettingsPanel = lazy(() => import("@/features/poster/ui/SettingsPanel"));
 const AnnouncementModal = lazy(
@@ -91,10 +91,19 @@ export default function AppShell() {
   const [desktopLocationRowVisible, setDesktopLocationRowVisible] =
     useState(true);
   const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
-  const [isOwner, setIsOwner] = useState(false);
+  const [ownerView, setOwnerView] = useState<"off" | "login" | "on">("off");
 
+  // Owner mode (core/ownerMode.ts): /crear#tienda asks for the key.
   useEffect(() => {
-    void applyOwnerKeyFromUrl().then(setIsOwner);
+    const store = ownerStorage();
+    if (!store) return;
+    const check = () =>
+      void checkStoredOwnerKey(store).then((ok) =>
+        setOwnerView(ok ? "on" : window.location.hash === OWNER_LOGIN_HASH ? "login" : "off"),
+      );
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
   }, []);
 
   useEffect(() => {
@@ -287,9 +296,9 @@ export default function AppShell() {
           <BuyModal open onClose={() => setIsBuyModalOpen(false)} />
         </Suspense>
       ) : null}
-      {isOwner && !isMobileViewport ? (
+      {ownerView !== "off" && !isMobileViewport ? (
         <Suspense fallback={null}>
-          <OwnerEtsyPanel />
+          <OwnerEtsyPanel view={ownerView} onViewChange={setOwnerView} />
         </Suspense>
       ) : null}
       {DevExportBridge ? (

@@ -331,6 +331,23 @@
 .owner-panel__exit {
   display: inline-block;
   margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   font-size: 12px;
   color: #6b6058;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.owner-panel__key {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid #d8cfc4;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
 }

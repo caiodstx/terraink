@@ -1,13 +1,21 @@
 /**
  * Owner mode: the shop owner's own browser, used to make the files for
- * Etsy orders. Opening /crear?dueno=<key> once turns it on; the key lives
- * in the owner's password manager and only its hash is here (this code
- * is public). It is a convenience, not a lock: the full-size file is
- * drawn in the browser, and anyone can build this public code locally.
+ * Etsy orders. Opening /crear#tienda shows a key box; the key lives in
+ * the owner's password manager and never travels in an address, so it
+ * stays out of server, Cloudflare and analytics logs. The browser keeps
+ * the key itself and only its hash is here (this code is public), so
+ * copying the hash into localStorage does not unlock the panel.
+ *
+ * It is a convenience, not a lock: the full-size file is drawn in the
+ * browser, and anyone can build this public code locally.
  */
 export const OWNER_KEY_SHA256 = "3f14af0bed545439b5b32c1f283879fd8413d274c5b15b40adfe5a36f8ce1730";
 
 const STORAGE_KEY = "mapagrama.owner";
+const UMAMI_OFF = "umami.disabled";
+export const OWNER_LOGIN_HASH = "#tienda";
+
+type KeyStore = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 async function sha256Hex(text: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -19,16 +27,7 @@ export async function matchesKeyHash(key: string, hash: string): Promise<boolean
   return (await sha256Hex(key)) === hash;
 }
 
-export function readOwnerKeyParam(search: string): { key: string; cleanSearch: string } | null {
-  const params = new URLSearchParams(search);
-  const key = params.get("dueno");
-  if (key === null) return null;
-  params.delete("dueno");
-  const rest = params.toString();
-  return { key, cleanSearch: rest ? `?${rest}` : "" };
-}
-
-function storage(): Storage | null {
+export function ownerStorage(): KeyStore | null {
   try {
     return typeof window === "undefined" ? null : window.localStorage;
   } catch {
@@ -36,28 +35,35 @@ function storage(): Storage | null {
   }
 }
 
-export function isOwnerBrowser(): boolean {
-  return storage()?.getItem(STORAGE_KEY) === OWNER_KEY_SHA256;
+/** Checks the stored key; anything that is not the key is forgotten. */
+export async function checkStoredOwnerKey(store: KeyStore, hash = OWNER_KEY_SHA256): Promise<boolean> {
+  const stored = store.getItem(STORAGE_KEY);
+  if (stored === null) return false;
+  if (await matchesKeyHash(stored, hash)) return true;
+  leaveOwnerMode(store);
+  return false;
+}
+
+export async function enterOwnerKey(store: KeyStore, key: string, hash = OWNER_KEY_SHA256): Promise<boolean> {
+  if (!(await matchesKeyHash(key.trim(), hash))) return false;
+  store.setItem(STORAGE_KEY, key.trim());
+  store.setItem(UMAMI_OFF, "1");
+  return true;
+}
+
+export function leaveOwnerMode(store: KeyStore): void {
+  store.removeItem(STORAGE_KEY);
+  store.removeItem(UMAMI_OFF);
 }
 
 /**
- * Reads ?dueno= from the address. The right key turns owner mode on,
- * "salir" turns it off, and the key never stays in the address bar or
- * the history. Umami's own switch keeps the owner's visits out of the
- * stats too.
+ * Synchronous check for analytics. Faking it only hides the faker's own
+ * visits from the stats, so it does not need the key check.
  */
-export async function applyOwnerKeyFromUrl(): Promise<boolean> {
-  const found = readOwnerKeyParam(window.location.search);
-  const store = storage();
-  if (found && store) {
-    window.history.replaceState(null, "", window.location.pathname + found.cleanSearch + window.location.hash);
-    if (found.key === "salir") {
-      store.removeItem(STORAGE_KEY);
-      store.removeItem("umami.disabled");
-    } else if (await matchesKeyHash(found.key, OWNER_KEY_SHA256)) {
-      store.setItem(STORAGE_KEY, OWNER_KEY_SHA256);
-      store.setItem("umami.disabled", "1");
-    }
-  }
-  return isOwnerBrowser();
+export function hasOwnerFlag(store: KeyStore | null): boolean {
+  return store?.getItem(STORAGE_KEY) != null;
+}
+
+export function isOwnerBrowser(): boolean {
+  return hasOwnerFlag(ownerStorage());
 }

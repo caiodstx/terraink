@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { enterOwnerKey, leaveOwnerMode, ownerStorage } from "@/core/ownerMode";
 import { useExport } from "@/features/export/application/useExport";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { etsyFilename } from "@/features/export/domain/etsyFile";
@@ -6,11 +7,23 @@ import { posterPngToEtsyJpeg } from "@/features/export/infrastructure/etsyJpeg";
 import { triggerDownloadBlob } from "@/features/export/infrastructure/fileDownloader";
 
 /**
- * Only in the owner's browser (core/ownerMode.ts): makes the full-size
- * file for an Etsy order, as a JPEG under Etsy's 20 MB, without going
- * through checkout. Nothing is uploaded or recorded.
+ * Only in the owner's browser (core/ownerMode.ts): asks for the key, then
+ * makes the full-size file for an Etsy order, as a JPEG under Etsy's
+ * 20 MB, without going through checkout. Nothing is uploaded or recorded.
  */
-export default function OwnerEtsyPanel() {
+type OwnerView = "off" | "login" | "on";
+
+function dropLoginHash() {
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+
+export default function OwnerEtsyPanel({
+  view,
+  onViewChange,
+}: {
+  view: OwnerView;
+  onViewChange: (view: OwnerView) => void;
+}) {
   const { exportPoster } = useExport();
   const { state } = usePosterContext();
   const [busy, setBusy] = useState(false);
@@ -19,6 +32,60 @@ export default function OwnerEtsyPanel() {
   const width = Number(state.form.width);
   const height = Number(state.form.height);
   const place = state.form.displayCity || state.form.location || "";
+
+  const [key, setKey] = useState("");
+
+  const unlock = async (event: FormEvent) => {
+    event.preventDefault();
+    const store = ownerStorage();
+    if (store && (await enterOwnerKey(store, key))) {
+      setKey("");
+      setMessage("");
+      dropLoginHash();
+      onViewChange("on");
+    } else {
+      setMessage("Clave incorrecta.");
+    }
+  };
+
+  const leave = () => {
+    const store = ownerStorage();
+    if (store) leaveOwnerMode(store);
+    dropLoginHash();
+    onViewChange("off");
+  };
+
+  if (view === "login") {
+    return (
+      <aside className="owner-panel" aria-label="Modo tienda">
+        <p className="owner-panel__title">Modo tienda</p>
+        <form onSubmit={(e) => void unlock(e)}>
+          <input type="text" name="username" value="mapagrama-tienda" autoComplete="username" readOnly hidden />
+          <input
+            className="owner-panel__key"
+            type="password"
+            name="password"
+            autoComplete="current-password"
+            placeholder="Clave"
+            aria-label="Clave de la tienda"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+          />
+          <button type="submit" className="owner-panel__button">
+            Entrar
+          </button>
+        </form>
+        {message ? (
+          <p className="owner-panel__message" aria-live="polite">
+            {message}
+          </p>
+        ) : null}
+        <button type="button" className="owner-panel__exit" onClick={leave}>
+          Cerrar
+        </button>
+      </aside>
+    );
+  }
 
   const makeFile = async () => {
     setBusy(true);
@@ -51,9 +118,9 @@ export default function OwnerEtsyPanel() {
           {message}
         </p>
       ) : null}
-      <a className="owner-panel__exit" href="/crear?dueno=salir">
+      <button type="button" className="owner-panel__exit" onClick={leave}>
         Salir del modo tienda
-      </a>
+      </button>
     </aside>
   );
 }

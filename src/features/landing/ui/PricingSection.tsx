@@ -49,7 +49,7 @@ function SizeComparison() {
         <line x1="86" y1="278" x2="86" y2="286" stroke="#8C7F6E" strokeWidth="2" />
         <line x1="394" y1="278" x2="394" y2="286" stroke="#8C7F6E" strokeWidth="2" />
       </g>
-      <text x="240" y="303" textAnchor="middle" fontSize="10.5" fill="#8C7F6E">
+      <text x="240" y="303" textAnchor="middle" fontSize="10.5" fill="#75695A">
         Referencia: sofá de 200 cm de ancho
       </text>
     </svg>

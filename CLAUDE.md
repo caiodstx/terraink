@@ -37,9 +37,29 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
   - El borde de Cloudflare guarda el HTML y cada publicación lo purga: ver
     `docs/cloudflare-cache.md`. Analítica: `deploy/analytics/README.md`.
   - Tareas programadas que necesita la API: `backup:db` (cada día),
-    `emails:review` (cada día) y `alerts:check` (cada 15 min). Se montaron
-    en el cron del VPS y los repos no dicen si están en el NAS:
-    **comprobarlo allí**.
+    `emails:review` (cada día) y `alerts:check` (cada 15 min). En el NAS
+    las lanza el servicio `scheduler` del stack, con la misma imagen que
+    la API: al publicar la API hay que recrear los dos.
+  - nginx: el stack monta `mapagrama-api/nginx/locations.conf` dentro de su
+    propio `tunnel.conf` (no usa `reverse-proxy.conf`). Lo que
+    `locations.conf` necesite del nivel `http`, como la zona `uploads` del
+    límite de subidas, va también en `tunnel.conf`: si falta, nginx no
+    arranca. Después de tocarlos, `nginx -t` y recrear el contenedor.
+- **Reglas de cobro e impresión** (`mapagrama-api`, 2026-12-19; mandan sobre
+  las entradas fechadas de más abajo):
+  - Solo se imprime con `payment_status = paid`. Un pago diferido espera a
+    `checkout.session.async_payment_succeeded`. El webhook de Stripe
+    necesita activos ese evento, `async_payment_failed`, `completed` y
+    `expired`.
+  - Antes de crear un pedido en Gelato se busca por su referencia: un
+    reintento nunca imprime dos veces.
+  - `alerts:check` avisa una vez por cada pedido pagado que a los 15
+    minutos no está en Gelato (o, si es digital, sin enviar), además de
+    los fallos repetidos de webhooks.
+  - Un diseño de más de 29 días no se vende: R2 borra `pending/` a los 30.
+  - Correo de compra a medias: uno por cliente cada 30 días y ninguno si
+    compró en ese plazo.
+  - Subidas: solo PNG, y con límite por visitante en nginx.
   - Este repo es público: ni IP, ni usuario, ni claves del NAS aquí.
 - **DNS/dominio:** `mapagrama.com` migrado a Cloudflare (nameservers
   `jack`/`lily.ns.cloudflare.com`) el 2026-07-21. Registrador sigue siendo

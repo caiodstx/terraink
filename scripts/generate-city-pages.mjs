@@ -295,7 +295,7 @@ function pageHtml(city) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=6" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=7" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -506,7 +506,7 @@ function giftPageHtml(gift) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=6" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=7" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -657,7 +657,7 @@ function stylePageHtml(style) {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=6" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=7" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -856,7 +856,7 @@ function downloadPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=6" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=7" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -987,7 +987,7 @@ function shippingReturnsPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=6" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=7" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fbf8f3" />
@@ -1125,7 +1125,7 @@ function cityIndexPageHtml() {
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Mapagrama" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="stylesheet" href="/assets/seo-landing.css?v=6" />
+    <link rel="stylesheet" href="/assets/seo-landing.css?v=7" />
     <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-500-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -1299,7 +1299,7 @@ function giftCardPageHtml() {
       .gc-art { background: #fbf8f3; border-right: 0.3mm solid #e7e0d6; display: flex; align-items: center; justify-content: center; }
       .gc-art svg { width: 86%; height: auto; }
       .gc-text { padding: 9% 8% 7%; display: flex; flex-direction: column; }
-      .gc-kicker { font: 500 clamp(13px, 2.6vw, 17px)/1 "Newsreader", Georgia, serif; font-variation-settings: "opsz" 72; text-transform: lowercase; color: #9a7438; margin: 0; }
+      .gc-kicker { font: 500 clamp(13px, 2.6vw, 17px)/1 "Newsreader", Georgia, serif; font-variation-settings: "opsz" 72; text-transform: lowercase; color: #7e5c2c; margin: 0; }
       .gc-title { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: clamp(20px, 4.4vw, 32px); line-height: 1.05; margin: 0.6em 0 0.55em; }
       .gc-body { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: clamp(11px, 2.1vw, 15px); line-height: 1.5; color: #44403c; margin: 0; }
       .gc-line { display: inline-block; min-width: 55%; border-bottom: 0.3mm solid #a8a29e; }

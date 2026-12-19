@@ -222,7 +222,7 @@ html:has(.landing-page) #root {
     opacity: 1;
   }
   .lp-link--strong:hover {
-    color: var(--lp-brass);
+    color: var(--lp-brass-dark);
   }
 }
 
@@ -337,7 +337,7 @@ html:has(.landing-page) #root {
 }
 
 .lp-eyebrow {
-  color: var(--lp-brass);
+  color: var(--lp-brass-dark);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -610,7 +610,7 @@ html:has(.landing-page) #root {
 }
 
 .lp-step-num {
-  color: var(--lp-brass);
+  color: var(--lp-brass-dark);
   font-family: var(--lp-serif);
   font-size: 22px;
   line-height: 1.1;
@@ -1006,7 +1006,7 @@ html:has(.landing-page) #root {
 }
 
 .lp-review-stars {
-  color: var(--lp-brass);
+  color: var(--lp-brass-dark);
   font-size: 14px;
   letter-spacing: 0.12em;
 }
@@ -1072,7 +1072,7 @@ html:has(.landing-page) #root {
   position: absolute;
   left: 24px;
   bottom: 20px;
-  color: var(--lp-brass);
+  color: var(--lp-brass-dark);
   transition: transform var(--dur-base) var(--ease-out);
 }
 
@@ -1410,7 +1410,7 @@ html:has(.landing-page) #root {
 
 @media (hover: hover) and (pointer: fine) {
   .lp-cities a:hover {
-    color: var(--lp-brass);
+    color: var(--lp-brass-dark);
   }
 }
 

@@ -238,9 +238,9 @@ export default function StartupLocationModal({
         <p className="startup-location-app-name">Mapagrama</p>
       </div>
 
-      <div className="startup-location-card is-visible">
+      <div className="startup-location-card">
         <p className="startup-location-title" id="startup-location-title">
-          Elige una ubicación
+          ¿De qué lugar es tu mapa?
         </p>
         <input
           type="text"
@@ -276,7 +276,7 @@ export default function StartupLocationModal({
               </li>
             ))}
             {isLocationSearching ? (
-              <li className="startup-location-suggestion-status">Searching...</li>
+              <li className="startup-location-suggestion-status">Buscando…</li>
             ) : null}
           </ul>
         ) : null}
@@ -287,7 +287,7 @@ export default function StartupLocationModal({
           disabled={isResolving}
         >
           <MyLocationIcon />
-          <span>{isResolving ? "Locating..." : "Usar mi ubicación"}</span>
+          <span>{isResolving ? "Buscando…" : "Usar mi ubicación"}</span>
         </button>
         <button
           type="button"
@@ -295,7 +295,7 @@ export default function StartupLocationModal({
           onClick={() => void handleConfirm()}
           disabled={isResolving}
         >
-          OK
+          Ver el mapa
         </button>
         {errorMessage ? (
           <p className="startup-location-error" role="status">

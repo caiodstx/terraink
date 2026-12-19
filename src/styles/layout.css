@@ -176,180 +176,188 @@
   }
 }
 
+/* ── Welcome of /crear: pick a place before the editor opens ───────
+   A full sheet of the studio's paper, not a dialog floating over a blurred
+   editor. Anchored to the top so the suggestions push the buttons down
+   instead of moving the field under the cursor. */
+
 .startup-location-modal {
   position: fixed;
   inset: 0;
   z-index: 420;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 20px;
-  background: rgba(246, 243, 240, 0.42);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  animation: startup-location-fadein 0.25s ease;
+  overflow-y: auto;
+  padding: clamp(40px, 16vh, 168px) 20px 40px;
+  background: var(--ed-canvas);
+  color: var(--ed-ink);
+  font-family: var(--font-sans);
+  animation: startup-location-fadein var(--dur-base) ease;
 }
 
 .startup-location-modal.is-closing {
   animation: startup-location-fadeout 0.22s ease forwards;
 }
 
+.startup-location-logo-wrap,
+.startup-location-card {
+  width: min(440px, 100%);
+  margin: 0 auto;
+}
+
 .startup-location-logo-wrap {
-  width: auto;
-  height: auto;
-  display: inline-flex;
-  flex-direction: column;
+  display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  transform: translateY(-18px);
 }
 
 .startup-location-logo {
-  width: 98px;
-  height: 98px;
-  animation: startup-location-logo-pop 1.05s cubic-bezier(0.24, 0.78, 0, 1);
+  width: 40px;
+  height: 40px;
+  /* The drawing has its own margin; this lines the pin up with the text. */
+  margin-left: -6px;
 }
 
 .startup-location-app-name {
   margin: 0;
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 2.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
   font-weight: 500;
   font-variation-settings: "opsz" 72;
-  letter-spacing: 0;
+  line-height: 1;
   text-transform: lowercase;
-  line-height: 0.92;
-  color: #0d0a06;
-  text-shadow: 0 2px 10px rgba(28, 25, 23, 0.248);
-  transform: translateY(10px);
 }
 
 .startup-location-card {
-  width: min(360px, calc(100% - 16px));
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(241, 237, 233, 0.98);
-  box-shadow: 0 18px 36px rgba(28, 25, 23, 0.264);
-  padding: 12px;
-  display: grid;
-  gap: 10px;
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.startup-location-card.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  margin-top: 40px;
 }
 
 .startup-location-title {
   margin: 0;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(31, 24, 18, 0.92);
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.startup-location-input {
-  width: 100%;
-  min-height: 46px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: rgba(222, 214, 206, 0.92);
-  color: #100b07;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 16px;
-  padding: 0 12px;
-  outline: none;
+/* The element names outweigh the shared input rule of controls.css. */
+
+.startup-location-card input.startup-location-input {
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 0 14px;
+  border: 1px solid var(--lp-ink-3);
+  border-radius: var(--ed-radius);
+  background: var(--ed-card);
+  color: var(--ed-ink);
+  font-size: 1rem;
 }
 
-.startup-location-input:focus {
-  border-color: rgba(111, 88, 65, 0.8);
-  box-shadow: 0 0 0 2px rgba(148, 124, 101, 0.11);
+.startup-location-card input.startup-location-input::placeholder {
+  color: var(--ed-ink-2);
+}
+
+.startup-location-card input.startup-location-input:focus {
+  border-color: var(--ed-ink);
+  box-shadow: 0 0 0 1px var(--ed-ink);
 }
 
 .startup-location-suggestions {
-  margin: -2px 0 0;
+  margin: 0;
   padding: 0;
-  list-style: none;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(241, 237, 233, 0.96);
-  max-height: 176px;
+  max-height: 232px;
   overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--ed-hair-strong);
+  border-top: 0;
+  background: var(--ed-card);
+}
+
+.startup-location-suggestions li + li {
+  border-top: 1px solid var(--ed-hair);
+}
+
+.startup-location-suggestion,
+.startup-location-suggestion-status {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .startup-location-suggestion {
-  width: 100%;
-  border: none;
-  border-bottom: 1px solid rgba(93, 82, 71, 0.14);
-  background: transparent;
-  color: rgba(27, 22, 16, 0.9);
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 0.74rem;
-  line-height: 1.4;
-  text-align: left;
-  padding: 10px 11px;
-  justify-content: flex-start;
-  text-transform: none;
-  letter-spacing: 0.02em;
+  display: block;
+  border: 0;
   border-radius: 0;
-}
-
-.startup-location-suggestion:last-child {
-  border-bottom: none;
+  background: transparent;
+  color: var(--ed-ink);
+  font-weight: 400;
+  text-align: left;
 }
 
 .startup-location-suggestion-status {
-  margin: 0;
-  padding: 10px 11px;
-  font-size: 0.72rem;
-  color: rgba(62, 53, 43, 0.7);
+  color: var(--ed-ink-2);
 }
 
 .startup-location-action {
-  min-height: 46px;
-  border-radius: 10px;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border: 1px solid transparent;
+  border-radius: var(--ed-radius);
+  font-size: 0.95rem;
 }
 
 .startup-location-action--geo {
-  background: rgba(224, 217, 209, 0.95);
-  border-color: rgba(93, 82, 71, 0.26);
-  color: rgba(31, 24, 18, 0.92);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-ink);
+  font-weight: 500;
+}
+
+.startup-location-action--geo span {
+  text-decoration: underline;
+  text-decoration-color: var(--lp-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .startup-location-action--geo svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
 }
 
 .startup-location-action--confirm {
-  background: linear-gradient(135deg, #c4ac94, #ab9075);
-  color: #080603;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  background: var(--ed-ink);
+  color: var(--ed-surface);
+  font-weight: 600;
+}
+
+.startup-location-action:focus-visible,
+.startup-location-suggestion:focus-visible {
+  outline: 2px solid var(--ed-brass);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .startup-location-suggestion:hover {
+    background: var(--ed-canvas);
+  }
+
+  .startup-location-action--geo:not(:disabled):hover span {
+    text-decoration-color: currentColor;
+  }
 }
 
 .startup-location-error {
-  margin: 0;
-  color: #991900;
-  font-size: 0.72rem;
-  font-family: "Instrument Sans", sans-serif;
+  margin: 14px 0 0;
+  color: var(--negative);
+  font-size: 0.9rem;
 }
 
 @keyframes startup-location-fadein {
@@ -367,20 +375,5 @@
   }
   to {
     opacity: 0;
-  }
-}
-
-@keyframes startup-location-logo-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.78) rotate(-7deg);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.06) rotate(2deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
   }
 }

@@ -7,9 +7,10 @@
 // on the fly after the injection instead (gzip on, also in nginx.conf).
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { gzipSync, constants } from "node:zlib";
 
-const DIST = new URL("../dist/", import.meta.url).pathname;
+const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const EXTENSIONS = /\.(js|mjs|css|svg|json|webmanifest|xml|txt)$/;
 // Below this, the gzip header and the extra request header cost more than
 // they save; nginx's dynamic gzip uses the same floor (gzip_min_length).

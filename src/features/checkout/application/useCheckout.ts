@@ -14,6 +14,11 @@ import { toThumbnailJpeg } from "@/features/export/infrastructure/thumbnail";
 import { exportSecondCityPoster, type SecondCityTarget } from "../infrastructure/secondCityExporter";
 import type { CatalogVariant } from "../domain/types";
 import { saveDesign } from "@/features/poster/infrastructure/savedDesign";
+import { settleWithin } from "@/shared/utils/settleWithin";
+
+// Going to Stripe cancels the uploads of the email images: this is how long
+// the customer may wait for them on a slow connection.
+const EMAIL_IMAGES_WAIT_MS = 10_000;
 
 export function useCheckout() {
   const { exportPoster } = useExport();
@@ -50,14 +55,15 @@ export function useCheckout() {
         // webhooks/stripe.ts's handleExpired) with a watermarked, low-res
         // copy — never the full-quality purchase file. A failure here must
         // never block the actual purchase.
-        void exportPoster("png", { quality: "email-preview", download: false })
+        const previewUpload = exportPoster("png", { quality: "email-preview", download: false })
           .then((previewBlob) => previewBlob && uploadDesignPreview(designId, previewBlob))
           .catch(() => {});
 
         // Small clean thumbnail for the confirmation / shipping / review
         // emails (a watermarked "VISTA PREVIA" image is fine to lure back an
         // abandoned cart, not in the receipt of someone who already paid).
-        void exportPoster("png", { quality: "thumbnail", download: false })
+        // Every email shows the first city only, so the second needs none.
+        const thumbnailUpload = exportPoster("png", { quality: "thumbnail", download: false })
           .then((thumbSource) => thumbSource && toThumbnailJpeg(thumbSource))
           .then((thumb) => thumb && uploadDesignThumbnail(designId, thumb))
           .catch(() => {});
@@ -96,6 +102,7 @@ export function useCheckout() {
           secondItem,
           digital,
         );
+        await settleWithin([previewUpload, thumbnailUpload], EMAIL_IMAGES_WAIT_MS);
         window.location.href = url;
       } catch (err) {
         const message =

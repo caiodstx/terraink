@@ -1,11 +1,1 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 6 C31 6 16 21.5 16 40.5 C16 62 44 88 49 92.3 C49.6 92.8 50.4 92.8 51 92.3 C56 88 84 62 84 40.5 C84 21.5 69 6 50 6 Z" fill="url(#placeholderPinGradient)"/>
-    <circle cx="50" cy="40" r="15" fill="#0a1824"/>
-    <defs>
-        <linearGradient id="placeholderPinGradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#e5b000"/>
-            <stop offset="1" stop-color="#9c6200"/>
-        </linearGradient>
-    </defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mapagrama"><title>Mapagrama</title><path fill="#E5B000" fill-rule="evenodd" d="M128 15.36C79.36 15.36 40.96 55.04 40.96 103.68C40.96 158.72 112.64 225.28 125.44 236.29C126.98 237.57 129.02 237.57 130.56 236.29C143.36 225.28 215.04 158.72 215.04 103.68C215.04 55.04 176.64 15.36 128 15.36ZM91 102.4A37 37 0 1 0 165 102.4A37 37 0 1 0 91 102.4Z"/><path fill="#0A1824" fill-rule="evenodd" d="M98 102.4A30 30 0 1 0 158 102.4A30 30 0 1 0 98 102.4Z"/></svg>

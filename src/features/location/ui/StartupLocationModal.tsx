@@ -234,7 +234,7 @@ export default function StartupLocationModal({
       aria-labelledby="startup-location-title"
     >
       <div className="startup-location-logo-wrap" aria-hidden="true">
-        <img className="startup-location-logo" src="/assets/logo.svg" alt="" />
+        <img className="startup-location-logo" src="/assets/logo-calles.svg" alt="" />
         <p className="startup-location-app-name">Mapagrama</p>
       </div>
 

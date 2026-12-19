@@ -336,16 +336,7 @@ html:has(.landing-page) #root {
   }
 }
 
-.lp-eyebrow {
-  color: var(--lp-brass-dark);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .lp-hero-copy h1 {
-  margin-top: 16px;
   font-family: var(--lp-serif);
   font-size: clamp(38px, 5.2vw, 58px);
   font-weight: 500;
@@ -355,6 +346,7 @@ html:has(.landing-page) #root {
 }
 
 .lp-lead {
+  text-wrap: pretty;
   margin-top: 24px;
   max-width: 34em;
   color: var(--lp-ink-2);
@@ -572,61 +564,63 @@ html:has(.landing-page) #root {
   font-size: 12px;
 }
 
-/* ── Steps band ──────────────────────────────────────────────────── */
+/* ── How it works, and the hairline rows it shares with the gift ideas ─ */
 
-.lp-steps-band {
+.lp-how-band {
+  padding: 40px 0;
   border-bottom: 1px solid var(--lp-line);
 }
 
-.lp-steps {
+.lp-how {
   display: grid;
+  gap: 20px;
+}
+
+.lp-rows {
+  padding: 0;
   list-style: none;
 }
 
-.lp-steps li {
-  display: flex;
-  gap: 16px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--lp-line);
+.lp-row {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
 }
 
-.lp-steps li:last-child {
-  border-bottom: 0;
+.lp-rows > li + li {
+  border-top: 1px solid var(--lp-line);
 }
 
-@media (min-width: 768px) {
-  .lp-steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .lp-steps li {
-    padding: 32px 28px;
-    border-bottom: 0;
-    border-left: 1px solid var(--lp-line);
-  }
-  .lp-steps li:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-.lp-step-num {
-  color: var(--lp-brass-dark);
-  font-family: var(--lp-serif);
-  font-size: 22px;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.lp-steps h3 {
+.lp-row h3 {
   font-size: 15px;
   font-weight: 600;
 }
 
-.lp-steps p {
-  margin-top: 4px;
+.lp-row p {
   color: var(--lp-ink-2);
   font-size: 14px;
   line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .lp-row {
+    grid-template-columns: 2fr 3fr;
+    gap: 24px;
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-how {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+  .lp-how h2 {
+    padding-top: 8px;
+  }
+  .lp-how .lp-row {
+    grid-template-columns: 1fr 3fr;
+  }
 }
 
 /* ── Sections ────────────────────────────────────────────────────── */
@@ -1031,57 +1025,34 @@ html:has(.landing-page) #root {
 
 /* ── Gift ideas ──────────────────────────────────────────────────── */
 
-.lp-gifts-grid {
-  display: grid;
-  gap: 16px;
+/* The rows hang from the rule of the section head. */
+.lp-gifts {
+  margin-top: -40px;
+  border-bottom: 1px solid var(--lp-line);
 }
 
-@media (min-width: 768px) {
-  .lp-gifts-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-}
-
-.lp-gift-card {
-  position: relative;
-  display: block;
-  padding: 24px 24px 56px;
-  border: 1px solid var(--lp-line);
-  border-radius: 4px;
-  background: var(--lp-white);
+.lp-gifts .lp-row {
+  padding: 18px 0;
   color: var(--lp-ink);
   text-decoration: none;
-  transition: border-color var(--dur-hover) var(--ease-out);
 }
 
-.lp-gift-card h3 {
+.lp-gifts h3 {
+  text-wrap: balance;
   font-family: var(--lp-serif);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 500;
-}
-
-.lp-gift-card p {
-  margin-top: 8px;
-  color: var(--lp-ink-2);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.lp-gift-arrow {
-  position: absolute;
-  left: 24px;
-  bottom: 20px;
-  color: var(--lp-brass-dark);
-  transition: transform var(--dur-base) var(--ease-out);
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-color: var(--lp-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--dur-hover) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lp-gift-card:hover {
-    border-color: var(--lp-line-strong);
-  }
-  .lp-gift-card:hover .lp-gift-arrow {
-    transform: translateX(4px);
+  .lp-gifts .lp-row:hover h3 {
+    text-decoration-color: currentColor;
   }
 }
 

@@ -79,11 +79,11 @@ CLOUDFLARE_API_TOKEN=…
 
 ## 3. Despliegue
 
-Después de `docker compose up -d frontend …` y de comprobar que la web
-responde:
+`bun run deploy` ya purga al terminar. A mano, en el NAS, después de
+`docker compose up -d frontend …` y de comprobar que la web responde:
 
 ```sh
-cd /home/caio/Dev/mapagrama-prod/mapagrama
+cd <repo de producción>
 scripts/purge-cloudflare-cache.sh --dry-run   # opcional: ver qué URL purga
 scripts/purge-cloudflare-cache.sh             # todas las páginas del sitemap, en los dos hosts
 ```

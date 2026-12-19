@@ -25,7 +25,22 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
 - **Storage de diseños:** S3-compatible (Cloudflare R2, tier gratuito)
   para guardar el PDF/PNG exportado hasta que Gelato lo recoja. Dominio
   propio conectado: `designs.mapagrama.com`.
-- **Hosting:** VPS propio con Docker (frontend estático + API + nginx).
+- **Hosting:** NAS propio con Docker (frontend estático + API + nginx),
+  publicado a través de un Cloudflare Tunnel. El VPS de Hetzner del
+  principio ya no se usa: las entradas fechadas de más abajo que lo
+  nombran son historia.
+  - Los tres servicios son los de `mapagrama-api/docker-compose.yml`, pero
+    en el NAS los arranca un stack con su propio compose y su propio
+    `.env`. Al cambiar el compose del repo, comprobar también el del NAS.
+  - Publicar el frontend: `bun run deploy`, desde `main` (variables de
+    entorno en la cabecera de `scripts/deploy-frontend.sh`).
+  - El borde de Cloudflare guarda el HTML y cada publicación lo purga: ver
+    `docs/cloudflare-cache.md`. Analítica: `deploy/analytics/README.md`.
+  - Tareas programadas que necesita la API: `backup:db` (cada día),
+    `emails:review` (cada día) y `alerts:check` (cada 15 min). Se montaron
+    en el cron del VPS y los repos no dicen si están en el NAS:
+    **comprobarlo allí**.
+  - Este repo es público: ni IP, ni usuario, ni claves del NAS aquí.
 - **DNS/dominio:** `mapagrama.com` migrado a Cloudflare (nameservers
   `jack`/`lily.ns.cloudflare.com`) el 2026-07-21. Registrador sigue siendo
   GoDaddy, solo se delegó el DNS.
@@ -181,9 +196,8 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
 - [x] Docker compose: frontend + api + nginx. Vive en
       `mapagrama-api/docker-compose.yml` (build contexts `../mapagrama` +
       `.`), con reverse-proxy nginx enrutando `/api/*` al backend y el
-      resto al frontend. **Desplegado en el VPS de producción**
-      (Hetzner CX22, Nuremberg, `159.69.93.51`, hardening SSH/UFW/
-      fail2ban aplicado) el 2026-07-21.
+      resto al frontend. Desplegado el 2026-07-21 en el VPS de entonces
+      (Hetzner); hoy producción corre en el NAS (ver Hosting, arriba).
 
 ### Fase 3 — Capa de tienda ✅ COMPLETA (2026-07-22)
 - [x] Selector tamaño/papel/marco en el flujo del editor con precios.
@@ -220,10 +234,10 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
       con Smartmockups — Gelato Mockup Studio no vale para esto sin tienda
       conectada), en `src/features/landing/ui/LandingPage.tsx` +
       `public/assets/examples/mockups/`.
-- [x] Desplegado en el VPS de producción (2026-07-22) y verificado en
+- [x] Desplegado en el VPS de entonces (2026-07-22) y verificado en
       `mapagrama.com` real: `/`, `/crear`, `/pedido/gracias`,
       `/pedido/cancelado` y `/api/catalog` responden 200.
-      **Hallazgo:** el VPS Hetzner solo tiene ~1.9GB de RAM (no 4GB) y
+      **Hallazgo (solo de aquel VPS):** el Hetzner solo tiene ~1.9GB de RAM (no 4GB) y
       no tenía swap — el build de Docker moría por OOM (`SIGKILL`) al
       compilar el frontend con el bundle de MapLibre. Añadido un
       swapfile de 2GB persistente (`/etc/fstab`) como fix; con más
@@ -252,7 +266,8 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
       en `mapagrama-api` + `useOrderReference` (poll corto en el frontend,
       ya que el webhook de Stripe que crea el pedido es async) — muestra
       el mismo código corto que ya usa el email de confirmación.
-- [x] TLS "Full (strict)" entre Cloudflare y el VPS (2026-07-22): nginx
+- [x] TLS "Full (strict)" entre Cloudflare y el VPS de entonces (2026-07-22; hoy
+      el tráfico llega por el túnel): nginx
       sirve HTTPS con un certificado de origen de Cloudflare (15 años,
       `mapagrama-api/ssl/`, gitignored, montado por volumen — nunca en la
       imagen ni en git), puerto 80 redirige a 443. **Incidente en el
@@ -266,7 +281,7 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
       Lección: con Cloudflare de por medio, cualquier cambio de
       comportamiento en el puerto 80 del origen depende del modo SSL/TLS
       configurado en el dashboard, no solo de la config de nginx.
-- [x] Backups diarios de la base de pedidos (2026-07-22): cron en el VPS
+- [x] Backups diarios de la base de pedidos (2026-07-22): cron en el VPS de entonces
       (`0 3 * * *`) ejecuta `bun run backup:db` dentro del contenedor
       `api`, que hace `PRAGMA wal_checkpoint` (la db usa WAL, así que un
       copiado en frío del fichero puede perder escrituras recientes),
@@ -421,7 +436,8 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
       un `VITE_GA_MEASUREMENT_ID` real — eliminado en vez de activarlo,
       para no tener que montar un banner de cookies real). Zaraz es
       cookieless e inyectado automáticamente en el edge de Cloudflare al
-      activarlo por zona, sin `<script>` en `index.html`.
+      activarlo por zona, sin `<script>` en `index.html`. **Sustituido:** desde
+      el 2026-12-15 la analítica es Umami Cloud (`deploy/analytics/README.md`).
       - `mapagrama/src/core/analytics/zarazAnalytics.ts` sustituye a
         `gtagAnalytics.ts` (borrado) detrás del mismo
         `trackEvent`/`setUserProperty` que ya usaban `useSessionAnalytics`
@@ -552,7 +568,7 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
         vez que ve status `delivered` (COALESCE, no se pisa en reentregas
         del webhook).
       - `bun run emails:review` (`sendReviewEmails.ts`), cron diario a
-        las 9:00 en el VPS (mismo patrón que el backup de las 3:00).
+        las 9:00 en el VPS de entonces (mismo patrón que el backup de las 3:00).
       - `replyTo: contacto@mapagrama.com` explícito (es la dirección con
         reenvío real configurado en Cloudflare Email Routing — `orders@`,
         el remitente, puede que no reciba correo entrante).
@@ -573,7 +589,7 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
       como evento `webhook_failed_<source>` en la tabla `events` — antes
       se perdía en un 500 genérico sin dejar rastro, exactamente el tipo
       de fallo silencioso que dejó un pedido real atascado en Fase 4.
-      Script nuevo `bun run alerts:check` (cron cada 15 min en el VPS,
+      Script nuevo `bun run alerts:check` (cron cada 15 min en el VPS de entonces,
       mismo patrón que `backup:db`/`emails:review`): si hay 2+ fallos
       del mismo origen en 30 minutos, manda un email a
       `contacto@mapagrama.com` (la dirección con reenvío real
@@ -907,14 +923,12 @@ antes de pasar a la siguiente.
         vs 0 en cada ruta) — el redirect de Stripe tras el pago no se vio
         afectado.
 - [x] Automatización del push AGPL: `scripts/deploy-frontend.sh` (`bun
-      run deploy`) — un solo comando hace typecheck, sync+build+restart
-      en el VPS, `git push` de la rama actual y, si no es `main`, merge
-      `--no-ff` + push de `main` también. Aborta si hay cambios sin
-      commitear (para que lo empujado a GitHub coincida siempre con lo
-      desplegado). No es un hook real post-deploy porque el despliegue en
-      sí ya es manual (tar por SSH, sin CI ni git en el VPS) — este
-      script sustituye la secuencia de pasos sueltos por uno solo, que es
-      lo que de verdad hacía falta para no olvidarlo.
+      run deploy`) — un solo comando comprueba todo antes de tocar nada
+      (rama `main` sin cambios sin commitear, typecheck, pruebas y estado
+      del NAS), hace `git push` de `main`, pone el repo del NAS en ese
+      mismo commit, reconstruye `frontend`, comprueba la web y purga
+      Cloudflare. Así lo publicado en GitHub coincide siempre con lo
+      desplegado. (Hasta 2026-12 subía un tar por SSH al VPS.)
 
 ### Fase 7.6 — Rediseño visual del modal de compra (2026-07-24)
 

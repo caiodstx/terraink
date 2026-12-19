@@ -11,19 +11,28 @@
 /* ── Brand: same letter-spaced wordmark as the landing ── */
 
 .desktop-brand-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-variation-settings: "opsz" 72;
+  text-transform: lowercase;
 }
 
 .desktop-brand-kicker {
   letter-spacing: 0.12em;
 }
 
+.general-header .desktop-brand {
+  gap: 2px;
+}
+
+.general-header .desktop-brand-logo {
+  width: 36px;
+}
+
 .general-header .desktop-brand-title {
-  font-size: 1.05rem;
-  letter-spacing: 0.24em;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 21px;
+  letter-spacing: 0;
+  color: #0a1824;
 }
 
 /* ── Left rail: readable labels, brass active state ── */

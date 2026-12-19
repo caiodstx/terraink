@@ -105,22 +105,24 @@ body {
 .seo-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   text-decoration: none;
   color: inherit;
 }
 
 .seo-brand img {
-  height: 26px;
+  height: 36px;
 }
 
 .seo-brand span {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  line-height: 1;
+  color: #0a1824;
 }
 
 .seo-nav-cta,

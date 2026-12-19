@@ -263,21 +263,25 @@ html:has(.landing-page) #root {
   min-height: 64px;
 }
 
+/* Logo lockup: pin and wordmark keep the kit's ratio (type = 0.586 x pin). */
 .lp-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--lp-ink);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  gap: 2px;
+  color: #0a1824;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  line-height: 1;
   text-decoration: none;
 }
 
 .lp-brand img {
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
 }
 
 .lp-nav {
@@ -1470,12 +1474,12 @@ html:has(.landing-page) #root {
 }
 
 .lp-brand--footer {
-  font-size: 14px;
+  font-size: 17.5px;
 }
 
 .lp-brand--footer img {
-  width: 20px;
-  height: 20px;
+  width: 30px;
+  height: 30px;
 }
 
 .lp-footer-nav {

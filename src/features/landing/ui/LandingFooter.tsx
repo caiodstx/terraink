@@ -35,7 +35,7 @@ export default function LandingFooter() {
       <div className="lp-wrap">
         <div className="lp-footer-top">
           <span className="lp-brand lp-brand--footer">
-            <img src="/assets/logo.svg" alt="" width={20} height={20} />
+            <img src="/assets/logo.svg" alt="" width={30} height={30} />
             <span>Mapagrama</span>
           </span>
           <nav className="lp-footer-nav" aria-label="Pie de página">

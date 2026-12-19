@@ -225,7 +225,7 @@ export default function LandingPage() {
       <header className="lp-header">
         <div className="lp-wrap lp-header-row">
           <a href="/" className="lp-brand" aria-label="Mapagrama, inicio">
-            <img src="/assets/logo.svg" alt="" width={24} height={24} />
+            <img src="/assets/logo.svg" alt="" width={36} height={36} />
             <span>Mapagrama</span>
           </a>
           <nav className="lp-nav" aria-label="Principal">

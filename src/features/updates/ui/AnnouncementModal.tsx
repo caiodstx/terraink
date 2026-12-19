@@ -1,5 +1,6 @@
 ﻿import { useEffect, useMemo, useState } from "react";
 import { IoClose } from "react-icons/io5";
+import { useModalFocus } from "@/shared/hooks/useModalFocus";
 import { APP_VERSION, UPDATES_URL } from "@/core/config";
 
 type UpdateCategory =
@@ -231,22 +232,7 @@ export default function AnnouncementModal() {
     setOpen(false);
   }
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        closeModal();
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
+  const dialogRef = useModalFocus<HTMLElement>(open && !loading, closeModal);
 
   function handleNext() {
     if (!release) {
@@ -283,6 +269,7 @@ export default function AnnouncementModal() {
   return (
     <div className="updates-modal-backdrop" role="presentation" onClick={closeModal}>
       <section
+        ref={dialogRef}
         className="updates-modal"
         role="dialog"
         aria-modal="true"

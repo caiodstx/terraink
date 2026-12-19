@@ -27,6 +27,7 @@ import {
   RotateLeftIcon,
   TrashIcon,
 } from "@/shared/ui/Icons";
+import { useModalFocus } from "@/shared/hooks/useModalFocus";
 import ColorPicker from "@/features/theme/ui/ColorPicker";
 import { buildDynamicColorChoices } from "@/features/theme/domain/colorSuggestions";
 import {
@@ -64,6 +65,8 @@ function DeleteAllMarkersModal({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
+  const dialogRef = useModalFocus(true, onCancel);
+
   return createPortal(
     <div
       className="picker-modal-backdrop"
@@ -71,6 +74,7 @@ function DeleteAllMarkersModal({
       onClick={onCancel}
     >
       <div
+        ref={dialogRef}
         className="picker-modal marker-delete-confirm-modal"
         role="alertdialog"
         aria-modal="true"

@@ -14,6 +14,7 @@ import {
   readCityDeepLink,
   requestCurrentPositionWithRetry,
 } from "@/features/location/infrastructure";
+import { useModalFocus } from "@/shared/hooks/useModalFocus";
 import { usePageScrollLock } from "@/shared/hooks/usePageScrollLock";
 import { MyLocationIcon } from "@/shared/ui/Icons";
 import { usePosterDispatch } from "@/features/poster/ui/PosterContext";
@@ -46,6 +47,7 @@ export default function StartupLocationModal({
   // the moment the user confirms an empty input.
   const [isOpen, setIsOpen] = useState(() => !readCityDeepLink() && !isRestoringDesign());
   usePageScrollLock(isOpen);
+  const dialogRef = useModalFocus(isOpen);
   const [isClosing, setIsClosing] = useState(false);
   const [locationInput, setLocationInput] = useState("");
   const [isInputFocused, setIsInputFocused] = useState(false);
@@ -222,12 +224,19 @@ export default function StartupLocationModal({
     }
   };
 
+  // Tab goes from the field into the list: only leaving both hides it.
+  const handleSearchBlur = (event: React.FocusEvent) => {
+    if (event.relatedTarget?.closest(".startup-location-suggestions")) return;
+    setTimeout(() => setIsInputFocused(false), 120);
+  };
+
   if (!isOpen) {
     return null;
   }
 
   return (
     <div
+      ref={dialogRef}
       className={`startup-location-modal${isClosing ? " is-closing" : ""}`}
       role="dialog"
       aria-modal="true"
@@ -254,13 +263,13 @@ export default function StartupLocationModal({
             if (!isInputFocused) setIsInputFocused(true);
           }}
           onFocus={() => setIsInputFocused(true)}
-          onBlur={() => setTimeout(() => setIsInputFocused(false), 120)}
+          onBlur={handleSearchBlur}
           onKeyDown={(e) => { if (e.key === "Enter") void searchNow(e.currentTarget.value); }}
           placeholder="Escribe una ciudad o un lugar"
           autoComplete="off"
         />
         {showSuggestions ? (
-          <ul className="startup-location-suggestions" role="listbox">
+          <ul className="startup-location-suggestions" role="listbox" onBlur={handleSearchBlur}>
             {locationSuggestions.map((suggestion) => (
               <li key={suggestion.id}>
                 <button
@@ -270,6 +279,7 @@ export default function StartupLocationModal({
                     event.preventDefault();
                     onSuggestionSelect(suggestion);
                   }}
+                  onClick={() => onSuggestionSelect(suggestion)}
                 >
                   {suggestion.label}
                 </button>

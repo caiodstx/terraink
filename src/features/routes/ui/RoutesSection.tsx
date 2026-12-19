@@ -19,6 +19,7 @@ import {
   MIN_ROUTE_OPACITY,
   MIN_ROUTE_STROKE_WIDTH,
 } from "@/features/routes/domain/constants";
+import { useModalFocus } from "@/shared/hooks/useModalFocus";
 import ColorPicker from "@/features/theme/ui/ColorPicker";
 import { buildDynamicColorChoices } from "@/features/theme/domain/colorSuggestions";
 import {
@@ -61,6 +62,8 @@ function RouteBoundsWarningModal({
   onContinue: () => void;
   onReplace: () => void;
 }) {
+  const dialogRef = useModalFocus(true, onCancel);
+
   return createPortal(
     <div
       className="picker-modal-backdrop"
@@ -68,6 +71,7 @@ function RouteBoundsWarningModal({
       onClick={onCancel}
     >
       <div
+        ref={dialogRef}
         className="picker-modal marker-delete-confirm-modal"
         role="alertdialog"
         aria-modal="true"

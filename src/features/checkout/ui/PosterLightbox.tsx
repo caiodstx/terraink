@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type PointerEvent, type WheelEvent } from "react";
+import { useRef, useState, type PointerEvent, type WheelEvent } from "react";
 import { createPortal } from "react-dom";
+import { useModalFocus } from "@/shared/hooks/useModalFocus";
 import { CloseIcon, MinusIcon, PlusIcon } from "@/shared/ui/Icons";
 import { clampView, FIT, zoomAt, type ZoomView } from "../domain/zoom";
 import PosterFramePreview, { type PosterFramePreviewProps, type PreviewViewMode } from "./PosterFramePreview";
@@ -20,25 +21,9 @@ type Point = { x: number; y: number };
 export default function PosterLightbox({ onChangeView, onClose, ...preview }: PosterLightboxProps) {
   const [view, setView] = useState<ZoomView>(FIT);
   const stageRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useModalFocus(true, onClose);
   const pointers = useRef(new Map<number, Point>());
   const travelled = useRef(0);
-
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-    // Captured, so that Escape closes this and not the purchase window under it.
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      event.stopImmediatePropagation();
-      onClose();
-    }
-    window.addEventListener("keydown", handleKeyDown, true);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown, true);
-      opener?.focus();
-    };
-  }, [onClose]);
 
   function stageSize() {
     const { clientWidth, clientHeight } = stageRef.current!;
@@ -93,7 +78,7 @@ export default function PosterLightbox({ onChangeView, onClose, ...preview }: Po
   const isZoomed = view.scale > 1;
 
   return createPortal(
-    <div className="poster-lightbox" role="dialog" aria-modal="true" aria-label="Vista previa en grande">
+    <div ref={dialogRef} className="poster-lightbox" role="dialog" aria-modal="true" aria-label="Vista previa en grande">
       <div
         ref={stageRef}
         className={`poster-lightbox-stage${isZoomed ? " is-zoomed" : ""}`}
@@ -110,7 +95,7 @@ export default function PosterLightbox({ onChangeView, onClose, ...preview }: Po
           <PosterFramePreview {...preview} />
         </div>
       </div>
-      <button ref={closeRef} type="button" className="poster-lightbox-button is-close" onClick={onClose} aria-label="Cerrar la vista en grande">
+      <button type="button" className="poster-lightbox-button is-close" onClick={onClose} aria-label="Cerrar la vista en grande">
         <CloseIcon aria-hidden="true" />
       </button>
       <div className="poster-lightbox-bar">

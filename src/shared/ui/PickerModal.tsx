@@ -1,5 +1,6 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useModalFocus } from "@/shared/hooks/useModalFocus";
 import { usePageScrollLock } from "@/shared/hooks/usePageScrollLock";
 import { CloseIcon } from "./Icons";
 
@@ -34,23 +35,7 @@ export default function PickerModal({
   footer,
 }: PickerModalProps) {
   usePageScrollLock(open);
-
-  useEffect(() => {
-    if (!open) {
-      return undefined;
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open, onClose]);
+  const dialogRef = useModalFocus(open, onClose);
 
   if (!open) {
     return null;
@@ -65,6 +50,7 @@ export default function PickerModal({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         className={`picker-modal${wide ? " picker-modal--wide" : ""}`}
         role="dialog"
         aria-modal="true"

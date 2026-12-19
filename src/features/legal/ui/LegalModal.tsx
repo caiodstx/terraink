@@ -2,6 +2,7 @@ import { createPortal } from "react-dom";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import rehypeSanitize from "rehype-sanitize";
+import { useModalFocus } from "@/shared/hooks/useModalFocus";
 import { CloseIcon } from "@/shared/ui/Icons";
 import { useLegalDoc } from "@/features/legal/application/useLegalDoc";
 import type { LegalDocType } from "@/features/legal/application/legalDoc";
@@ -20,10 +21,12 @@ interface LegalModalProps {
 
 export default function LegalModal({ doc, onClose }: LegalModalProps) {
   const { text, loading, error } = useLegalDoc(doc);
+  const dialogRef = useModalFocus(true, onClose);
 
   return createPortal(
     <div className="picker-modal-backdrop" role="presentation" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="picker-modal legal-modal"
         role="dialog"
         aria-modal="true"
@@ -38,7 +41,8 @@ export default function LegalModal({ doc, onClose }: LegalModalProps) {
         >
           <CloseIcon />
         </button>
-        <div className="legal-modal__body">
+        {/* Focusable, to scroll the text with the keyboard. */}
+        <div className="legal-modal__body" tabIndex={0}>
           {loading && <p className="legal-modal__status">Cargando…</p>}
           {error && (
             <p className="legal-modal__status">

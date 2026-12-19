@@ -415,18 +415,25 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                       setSecondCityQuery("");
                     }}
                     aria-label="Quitar segunda ciudad"
+                    autoFocus // The chosen suggestion had the focus and is gone.
                   >
                     ×
                   </button>
                 </div>
               ) : (
-                <div className="buy-modal-second-city-search">
+                <div
+                  className="buy-modal-second-city-search"
+                  onFocus={() => setSecondCityFocused(true)}
+                  onBlur={(e) => {
+                    // Tab goes from the field into the list: only leaving both hides it.
+                    if (e.currentTarget.contains(e.relatedTarget)) return;
+                    window.setTimeout(() => setSecondCityFocused(false), 150);
+                  }}
+                >
                   <input
                     type="text"
                     value={secondCityQuery}
                     onChange={(e) => setSecondCityQuery(e.target.value)}
-                    onFocus={() => setSecondCityFocused(true)}
-                    onBlur={() => window.setTimeout(() => setSecondCityFocused(false), 150)}
                     placeholder="Busca la segunda ciudad…"
                     aria-label="Segunda ciudad"
                     className="buy-modal-second-city-input"

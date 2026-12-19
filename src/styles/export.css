@@ -18,16 +18,14 @@
   padding: 0 16px;
   border: 1px solid rgba(74, 62, 50, 0.34);
   border-radius: 14px;
-  background: rgba(18, 14, 11, 0.96);
-  color: #e8e2db;
+  background: var(--ink-fill);
+  color: var(--on-ink-fill);
   display: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow:
-    0 8px 20px rgba(28, 25, 23, 0.22),
-    0 2px 8px rgba(28, 25, 23, 0.143);
-  font-family: "Instrument Sans", sans-serif;
+  box-shadow: var(--fab-shadow);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -70,10 +68,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow:
-    0 8px 20px rgba(28, 25, 23, 0.22),
-    0 2px 8px rgba(28, 25, 23, 0.143);
-  font-family: "Instrument Sans", sans-serif;
+  box-shadow: var(--fab-shadow);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -102,7 +98,7 @@
   border: 1px solid rgba(74, 62, 50, 0.3);
   border-radius: 14px;
   background: #fffaf3;
-  color: #231e1a;
+  color: var(--lp-ink);
   box-shadow: 0 10px 30px rgba(28, 25, 23, 0.16);
   font-size: 14px;
   line-height: 1.4;
@@ -126,7 +122,7 @@
   height: 40px;
   border: 0;
   border-radius: 10px;
-  background: #231e1a;
+  background: var(--lp-ink);
   color: #fffaf3;
   font: inherit;
   font-weight: 600;

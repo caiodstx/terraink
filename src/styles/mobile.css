@@ -36,7 +36,7 @@
   html,
   body {
     overscroll-behavior-x: none;
-    background-color: #f2efec;
+    background-color: var(--page-bg);
   }
 
   /* ────────────────────────────────────
@@ -108,7 +108,7 @@
     color: rgba(62, 53, 43, 0.45);
     font-size: 0.58rem;
     font-weight: 600;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     cursor: pointer;
@@ -356,14 +356,12 @@
     height: 44px;
     border: 1px solid rgba(74, 62, 50, 0.34);
     border-radius: 14px;
-    background: rgba(18, 14, 11, 0.96);
-    color: #e8e2db;
+    background: var(--ink-fill);
+    color: var(--on-ink-fill);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow:
-      0 8px 20px rgba(28, 25, 23, 0.22),
-      0 2px 8px rgba(28, 25, 23, 0.143);
+    box-shadow: var(--fab-shadow);
     opacity: 1;
     transform: translateY(0);
     transition:
@@ -396,9 +394,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow:
-      0 8px 20px rgba(28, 25, 23, 0.22),
-      0 2px 8px rgba(28, 25, 23, 0.143);
+    box-shadow: var(--fab-shadow);
   }
 
   .mobile-buy-fab-trigger svg {
@@ -420,11 +416,11 @@
     border: 1px solid rgba(111, 88, 65, 0.48);
     border-radius: 12px;
     background: rgba(239, 234, 230, 0.96);
-    color: #1f1913;
+    color: var(--text-control);
     box-shadow:
       0 8px 20px rgba(28, 25, 23, 0.209),
       0 2px 8px rgba(28, 25, 23, 0.132);
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -595,7 +591,7 @@
   .app-shell {
     padding: 0;
     padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    background: #f2efec;
+    background: var(--page-bg);
   }
 
   html[data-display-mode="standalone"] .app-shell {
@@ -616,7 +612,7 @@
     position: relative;
     z-index: 35;
     background: var(--overlay-bg);
-    border-bottom: 1px solid rgba(93, 82, 71, 0.12);
+    border-bottom: 1px solid var(--line-soft);
     box-shadow: 0 1px 8px rgba(28, 25, 23, 0.154);
   }
 
@@ -642,7 +638,7 @@
 
   .general-header .desktop-brand-title {
     margin: 0;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.56rem;
     line-height: 0.95;
     letter-spacing: 0.03em;
@@ -651,7 +647,7 @@
 
   .general-header .desktop-brand-kicker {
     margin: 0;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.48rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -728,7 +724,7 @@
     border: none;
     border-radius: 0;
     color: #100b07;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     box-shadow: none;
   }
@@ -799,7 +795,7 @@
   .mobile-location-row-wrap .dsk-loc-bar .location-suggestion {
     padding: 8px 10px;
     border-radius: 7px;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.76rem;
     color: rgba(41, 31, 21, 0.85);
     text-align: left;
@@ -811,7 +807,7 @@
     border: 1px solid rgba(153, 28, 0, 0.3);
     border-radius: 8px;
     background: rgba(242, 238, 235, 0.94);
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     color: rgba(153, 41, 0, 0.85);
     line-height: 1.4;
@@ -846,7 +842,7 @@
     border-radius: 8px;
     background: rgba(211, 202, 193, 0.46);
     border-color: rgba(81, 70, 58, 0.3);
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     color: #17100a;
   }
@@ -866,7 +862,7 @@
 
   .mobile-marker-size-bar__label {
     margin: 0;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.66rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -888,7 +884,7 @@
   .mobile-marker-size-bar__value {
     min-width: 42px;
     text-align: right;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     color: #17100a;
   }
@@ -977,7 +973,7 @@
     border-radius: 0;
     margin: 0;
     padding: 14px 0 10px;
-    background: #f2efec;
+    background: var(--page-bg);
   }
 
   .poster-ghost-layer {

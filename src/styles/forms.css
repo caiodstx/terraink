@@ -12,7 +12,7 @@
 
 .panel-block h2 {
   margin: 0 0 8px;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.76rem;
@@ -57,7 +57,7 @@
   padding: 12px 12px;
   border-radius: 10px;
   text-align: right;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   -moz-appearance: textfield;
   appearance: textfield;
@@ -87,11 +87,7 @@
   height: 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: linear-gradient(
-    180deg,
-    rgba(215, 206, 198, 0.95),
-    rgba(229, 223, 217, 0.95)
-  );
+  background: var(--slider-track);
   box-sizing: border-box;
 }
 
@@ -103,10 +99,8 @@
   margin-top: -5px;
   border-radius: 999px;
   border: 2px solid #110e0a;
-  background: radial-gradient(circle at 35% 35%, #8e7257, #b39a81 70%);
-  box-shadow:
-    0 0 0 2px rgba(28, 25, 23, 0.248),
-    0 2px 6px rgba(28, 25, 23, 0.193);
+  background: var(--slider-thumb);
+  box-shadow: var(--slider-thumb-shadow);
   box-sizing: border-box;
   cursor: grab;
 }
@@ -115,11 +109,7 @@
   height: 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: linear-gradient(
-    180deg,
-    rgba(215, 206, 198, 0.95),
-    rgba(229, 223, 217, 0.95)
-  );
+  background: var(--slider-track);
   box-sizing: border-box;
 }
 
@@ -128,10 +118,8 @@
   height: 20px;
   border-radius: 999px;
   border: 2px solid #110e0a;
-  background: radial-gradient(circle at 35% 35%, #8e7257, #b39a81 70%);
-  box-shadow:
-    0 0 0 2px rgba(28, 25, 23, 0.248),
-    0 2px 6px rgba(28, 25, 23, 0.193);
+  background: var(--slider-thumb);
+  box-shadow: var(--slider-thumb-shadow);
   box-sizing: border-box;
 }
 
@@ -139,9 +127,9 @@
   position: relative;
   height: 16px;
   margin-top: 5px;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.66rem;
-  color: #605549;
+  color: var(--text-hint);
 }
 
 .distance-slider-meta-mark {
@@ -166,7 +154,7 @@
 
 .map-details-subtitle {
   margin: 0 0 8px;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.72rem;
@@ -283,7 +271,7 @@ button.location-current-btn {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--item-bg);
-  color: #1f1914;
+  color: var(--text-label);
   font-size: 0.72rem;
   font-weight: 700;
   display: inline-flex;
@@ -301,8 +289,8 @@ button.location-current-btn:not(:disabled):hover,
 button.location-current-btn:focus-visible {
   transform: none;
   filter: none;
-  border-color: rgba(111, 88, 65, 0.8);
-  background: rgba(192, 180, 169, 0.95);
+  border-color: var(--line-active);
+  background: var(--control-hover);
 }
 
 .location-permission-message {
@@ -354,14 +342,14 @@ button.location-current-btn:focus-visible {
 .location-suggestion-status {
   padding: 8px 10px;
   font-size: 0.78rem;
-  color: #605549;
+  color: var(--text-hint);
 }
 
 .theme-active-label {
   margin: 0;
   font-size: 0.84rem;
   font-weight: 600;
-  color: #1f1914;
+  color: var(--text-label);
 }
 
 .theme-edit-actions {
@@ -392,7 +380,7 @@ button.location-current-btn:focus-visible {
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: #120e0a;
+  color: var(--text-title);
   text-transform: uppercase;
 }
 
@@ -400,7 +388,7 @@ button.location-current-btn:focus-visible {
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  color: #120e0a;
+  color: var(--text-title);
   text-transform: uppercase;
 }
 
@@ -432,10 +420,10 @@ button.theme-customize-btn {
   min-height: 42px;
   margin: 0;
   padding: 0;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 10px;
   background: var(--item-bg);
-  color: #1f1914;
+  color: var(--text-label);
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
@@ -453,8 +441,8 @@ button.theme-customize-btn:not(:disabled):hover,
 button.theme-customize-btn:focus-visible {
   transform: none;
   filter: none;
-  border-color: rgba(111, 88, 65, 0.8);
-  background: rgba(192, 180, 169, 0.95);
+  border-color: var(--line-active);
+  background: var(--control-hover);
 }
 
 .theme-customize-icon {
@@ -476,7 +464,7 @@ button.theme-edit-done-btn {
   width: auto;
   margin: 0;
   padding: 5px 10px;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 8px;
   background: rgba(219, 211, 203, 0.95);
   color: #110e0a;
@@ -588,7 +576,7 @@ button.color-editor-target:focus-visible {
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: #120e0a;
+  color: var(--text-title);
   text-transform: uppercase;
 }
 
@@ -608,7 +596,7 @@ button.color-editor-target:focus-visible {
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: #120e0a;
+  color: var(--text-title);
   text-transform: uppercase;
 }
 
@@ -661,16 +649,16 @@ button.color-editor-target:focus-visible {
 }
 
 .theme-card.is-selected {
-  border-color: rgba(111, 88, 65, 0.8);
-  box-shadow: 0 0 0 2px rgba(148, 124, 101, 0.11);
+  border-color: var(--line-active);
+  box-shadow: 0 0 0 2px var(--ring-active);
 }
 
 .theme-card:hover,
 .theme-card:focus-within {
   transform: none;
   filter: none;
-  border-color: rgba(111, 88, 65, 0.8);
-  box-shadow: 0 0 0 2px rgba(148, 124, 101, 0.11);
+  border-color: var(--line-active);
+  box-shadow: 0 0 0 2px var(--ring-active);
   background: rgba(241, 237, 233, 0.86);
 }
 
@@ -684,7 +672,7 @@ button.color-editor-target:focus-visible {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #120e0a;
+  color: var(--text-title);
   z-index: 2;
 }
 
@@ -763,8 +751,8 @@ button.color-editor-target:focus-visible {
 }
 
 .layout-card.is-selected {
-  border-color: rgba(111, 88, 65, 0.8);
-  box-shadow: 0 0 0 2px rgba(148, 124, 101, 0.11);
+  border-color: var(--line-active);
+  box-shadow: 0 0 0 2px var(--ring-active);
   background: var(--item-bg);
 }
 
@@ -790,12 +778,12 @@ button.color-editor-target:focus-visible {
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #120e0a;
+  color: var(--text-title);
 }
 
 .layout-card-meta {
   margin: 3px 0 0;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.64rem;
   letter-spacing: 0.03em;
   color: #52483d;
@@ -823,7 +811,7 @@ button.color-editor-target:focus-visible {
 
 .picker-modal-header h3 {
   margin: 0;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.76rem;
@@ -835,10 +823,10 @@ button.picker-modal-close {
   height: 28px;
   margin: 0;
   padding: 0;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 999px;
   background: var(--item-bg);
-  color: #1f1913;
+  color: var(--text-control);
   font-size: 0.8rem;
   line-height: 1;
   display: inline-flex;
@@ -850,7 +838,7 @@ button.picker-modal-close:not(:disabled):hover,
 button.picker-modal-close:focus-visible {
   transform: none;
   filter: none;
-  background: rgba(192, 180, 169, 0.95);
+  background: var(--control-hover);
 }
 
 .picker-modal-body {
@@ -877,7 +865,7 @@ button.picker-modal-close:focus-visible {
 
 .layout-picker-group h4 {
   margin: 0 0 7px;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.9rem;
@@ -897,7 +885,7 @@ button.picker-modal-close:focus-visible {
 }
 
 button.picker-modal-done {
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   background: var(--item-bg);
   color: #130e0a;
   padding: 8px 12px;
@@ -907,7 +895,7 @@ button.picker-modal-done:not(:disabled):hover,
 button.picker-modal-done:focus-visible {
   transform: none;
   filter: none;
-  background: rgba(192, 180, 169, 0.95);
+  background: var(--control-hover);
 }
 
 /* Custom footer slot (e.g. BuyModal's price + CTA): sits outside the
@@ -960,7 +948,7 @@ button.picker-modal-done:focus-visible {
   align-items: center;
   gap: 3px;
   padding: 12px 6px;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 10px;
   background: var(--item-bg);
   color: rgba(31, 24, 18, 0.86);
@@ -1004,7 +992,7 @@ button.picker-modal-done:focus-visible {
   align-items: flex-start;
   gap: 3px;
   padding: 14px;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 12px;
   background: var(--item-bg);
   text-align: left;
@@ -1055,7 +1043,7 @@ button.picker-modal-done:focus-visible {
 }
 
 .buy-modal-summary-price {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.3rem;
   font-weight: 700;
   color: #ab8a21;
@@ -1134,8 +1122,8 @@ p.buy-modal-stock-alert {
   padding: 0 16px;
   border: 0;
   border-radius: 10px;
-  background: rgba(18, 14, 11, 0.96);
-  color: #e8e2db;
+  background: var(--ink-fill);
+  color: var(--on-ink-fill);
   font-size: 0.84rem;
   font-weight: 700;
   white-space: nowrap;
@@ -1229,9 +1217,9 @@ p.buy-modal-stock-alert {
   height: 48px;
   border: 1px solid rgba(74, 62, 50, 0.34);
   border-radius: 12px;
-  background: rgba(18, 14, 11, 0.96);
-  color: #e8e2db;
-  font-family: "Instrument Sans", sans-serif;
+  background: var(--ink-fill);
+  color: var(--on-ink-fill);
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1244,7 +1232,7 @@ p.buy-modal-stock-alert {
 
 .color-picker-popup {
   position: relative;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 12px;
   background: rgba(224, 217, 210, 0.96);
   padding: 15px;
@@ -1295,7 +1283,7 @@ button.color-grid-action {
   margin: 0;
   min-height: 44px;
   padding: 0 8px;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 9px;
   background: rgba(223, 215, 207, 0.95);
   color: #221c17;
@@ -1394,7 +1382,7 @@ label.color-field-label {
   min-height: 50px;
   padding: 12px 14px;
   font-size: 1rem;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   letter-spacing: 0.04em;
   background: rgba(218, 210, 202, 0.98);
   border-color: rgba(88, 76, 64, 0.5);
@@ -1507,7 +1495,7 @@ button.marker-info-btn:focus-visible {
   flex: 0 0 clamp(90px, 30%, 116px);
   min-width: clamp(90px, 30%, 116px);
   scroll-snap-align: start;
-  border: 1px solid rgba(88, 76, 64, 0.26);
+  border: 1px solid var(--line-field);
   border-radius: 10px;
   background: rgba(239, 234, 230, 0.78);
 }
@@ -1525,7 +1513,7 @@ button.marker-mobile-card__select {
   border: none;
   border-radius: 10px;
   background: transparent;
-  color: #1f1913;
+  color: var(--text-control);
   display: grid;
   justify-items: center;
   align-content: center;
@@ -1561,9 +1549,9 @@ button.marker-mobile-card__delete {
   margin: 0;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid rgba(153, 28, 0, 0.34);
+  border: 1px solid var(--line-danger);
   background: rgba(82, 44, 36, 0.86);
-  color: #340a00;
+  color: var(--text-danger);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1578,7 +1566,7 @@ button.marker-mobile-card__delete:not(:disabled):hover,
 button.marker-mobile-card__delete:focus-visible {
   transform: translate(35%, -35%);
   filter: none;
-  border-color: rgba(153, 28, 0, 0.72);
+  border-color: var(--line-danger-strong);
   background: rgba(97, 53, 44, 0.94);
 }
 
@@ -1630,7 +1618,7 @@ button.marker-delete-modal__cancel {
   width: auto;
   margin: 0;
   padding: 8px 12px;
-  border: 1px solid rgba(88, 76, 64, 0.42);
+  border: 1px solid var(--line-control);
   border-radius: 9px;
   background: var(--item-bg);
   color: #110e0a;
@@ -1651,7 +1639,7 @@ button.marker-delete-modal__confirm {
   border-radius: 9px;
   border: 1px solid rgba(153, 28, 0, 0.42);
   background: rgba(82, 44, 36, 0.88);
-  color: #340a00;
+  color: var(--text-danger);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1661,7 +1649,7 @@ button.marker-delete-modal__confirm:not(:disabled):hover,
 button.marker-delete-modal__confirm:focus-visible {
   transform: none;
   filter: none;
-  border-color: rgba(153, 28, 0, 0.72);
+  border-color: var(--line-danger-strong);
   background: rgba(97, 53, 44, 0.92);
 }
 
@@ -1670,7 +1658,7 @@ button.marker-delete-modal__confirm:focus-visible {
   display: grid;
   gap: 10px;
   padding: 12px;
-  border: 1px solid rgba(88, 76, 64, 0.26);
+  border: 1px solid var(--line-field);
   border-radius: 12px;
   background: rgba(239, 234, 230, 0.78);
 }
@@ -1684,7 +1672,7 @@ button.marker-delete-modal__confirm:focus-visible {
 
 .marker-settings-card__header h3 {
   margin: 0;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.72rem;
@@ -1699,7 +1687,7 @@ button.marker-delete-modal__confirm:focus-visible {
 .marker-settings-card__theme-label {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #1f1914;
+  color: var(--text-label);
 }
 
 .marker-header-action-btn {
@@ -1722,14 +1710,14 @@ button.marker-delete-modal__confirm:focus-visible {
   width: 100%;
   font-size: 0.72rem;
   line-height: 1.35;
-  color: #605549;
+  color: var(--text-hint);
 }
 
 .marker-settings-card__theme-note {
   margin: 0;
   font-size: 0.74rem;
   line-height: 1.45;
-  color: #605549;
+  color: var(--text-hint);
 }
 
 .marker-row {
@@ -1749,7 +1737,7 @@ button.marker-delete-modal__confirm:focus-visible {
 .marker-row__title {
   font-size: 0.84rem;
   font-weight: 700;
-  color: #120e0a;
+  color: var(--text-title);
 }
 
 .marker-row__actions {
@@ -1767,7 +1755,7 @@ button.marker-row__icon-btn {
   border-radius: 10px;
   background: rgba(227, 220, 213, 0.94);
   border-color: var(--border);
-  color: #1f1913;
+  color: var(--text-control);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1789,8 +1777,8 @@ button.marker-row__icon-btn--danger {
   min-width: 38px;
   padding: 0;
   background: rgba(82, 44, 36, 0.82);
-  border-color: rgba(153, 28, 0, 0.34);
-  color: #340a00;
+  border-color: var(--line-danger);
+  color: var(--text-danger);
 }
 
 .marker-editor-card__details {
@@ -1831,11 +1819,7 @@ button.marker-row__icon-btn--danger {
   height: 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: linear-gradient(
-    180deg,
-    rgba(215, 206, 198, 0.95),
-    rgba(229, 223, 217, 0.95)
-  );
+  background: var(--slider-track);
   box-sizing: border-box;
 }
 
@@ -1847,10 +1831,8 @@ button.marker-row__icon-btn--danger {
   margin-top: -6px;
   border-radius: 999px;
   border: 2px solid #110e0a;
-  background: radial-gradient(circle at 35% 35%, #8e7257, #b39a81 70%);
-  box-shadow:
-    0 0 0 2px rgba(28, 25, 23, 0.248),
-    0 2px 6px rgba(28, 25, 23, 0.193);
+  background: var(--slider-thumb);
+  box-shadow: var(--slider-thumb-shadow);
   box-sizing: border-box;
 }
 
@@ -1858,11 +1840,7 @@ button.marker-row__icon-btn--danger {
   height: 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: linear-gradient(
-    180deg,
-    rgba(215, 206, 198, 0.95),
-    rgba(229, 223, 217, 0.95)
-  );
+  background: var(--slider-track);
   box-sizing: border-box;
 }
 
@@ -1871,10 +1849,8 @@ button.marker-row__icon-btn--danger {
   height: 22px;
   border-radius: 999px;
   border: 2px solid #110e0a;
-  background: radial-gradient(circle at 35% 35%, #8e7257, #b39a81 70%);
-  box-shadow:
-    0 0 0 2px rgba(28, 25, 23, 0.248),
-    0 2px 6px rgba(28, 25, 23, 0.193);
+  background: var(--slider-thumb);
+  box-shadow: var(--slider-thumb-shadow);
   box-sizing: border-box;
 }
 
@@ -1896,7 +1872,7 @@ button.marker-row__icon-btn--danger {
   width: 48px;
   min-width: 48px;
   min-height: 48px;
-  border: 1px solid rgba(88, 76, 64, 0.26);
+  border: 1px solid var(--line-field);
   border-radius: 10px;
   background: #ffffff;
 }
@@ -1931,11 +1907,11 @@ button.marker-color-display-btn:focus-visible {
   align-items: center;
   min-height: 48px;
   padding: 0 12px;
-  border: 1px solid rgba(88, 76, 64, 0.26);
+  border: 1px solid var(--line-field);
   border-radius: 10px;
   background: rgba(241, 237, 233, 0.84);
   color: #100c09;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   letter-spacing: 0.04em;
 }
@@ -2000,14 +1976,14 @@ button.marker-picker__option--toggle {
 
 button.marker-picker__option.is-selected {
   border-color: var(--focus-ring);
-  box-shadow: 0 0 0 2px rgba(148, 124, 101, 0.11);
+  box-shadow: 0 0 0 2px var(--ring-active);
 }
 
 button.marker-picker__option:not(:disabled):hover,
 button.marker-picker__option:focus-visible {
   transform: none;
   filter: none;
-  border-color: rgba(111, 88, 65, 0.8);
+  border-color: var(--line-active);
   background: rgba(223, 215, 207, 0.96);
 }
 
@@ -2037,7 +2013,7 @@ button.marker-picker__option:focus-visible {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  color: #1f1913;
+  color: var(--text-control);
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1;
@@ -2052,7 +2028,7 @@ button.marker-picker__option:focus-visible {
   border-radius: 999px;
   border: 1px solid rgba(153, 28, 0, 0.4);
   background: rgba(82, 44, 36, 0.9);
-  color: #340a00;
+  color: var(--text-danger);
   font-size: 0.72rem;
   line-height: 1;
   display: inline-flex;
@@ -2062,7 +2038,7 @@ button.marker-picker__option:focus-visible {
 
 .marker-picker__remove-uploaded:hover,
 .marker-picker__remove-uploaded:focus-visible {
-  border-color: rgba(153, 28, 0, 0.72);
+  border-color: var(--line-danger-strong);
   background: rgba(97, 53, 44, 0.95);
 }
 
@@ -2079,7 +2055,7 @@ button.marker-picker__upload {
   border-radius: 9px;
   background: rgba(226, 219, 212, 0.94);
   border-color: var(--border);
-  color: #1f1913;
+  color: var(--text-control);
   font-size: 0.74rem;
   display: inline-flex;
   align-items: center;
@@ -2088,8 +2064,8 @@ button.marker-picker__upload {
 
 button.marker-picker__clear-uploaded {
   background: rgba(82, 44, 36, 0.82);
-  border-color: rgba(153, 28, 0, 0.34);
-  color: #340a00;
+  border-color: var(--line-danger);
+  color: var(--text-danger);
 }
 
 .marker-picker__file-input {
@@ -2193,7 +2169,7 @@ button.location-clear-btn:not(:disabled):hover,
 button.location-clear-btn:focus-visible {
   transform: translateY(-50%);
   filter: none;
-  background: rgba(192, 180, 169, 0.95);
+  background: var(--control-hover);
 }
 
 .ghost {
@@ -2429,7 +2405,7 @@ button.location-clear-btn:focus-visible {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
   font-size: 0.8em;
   padding: 1px 4px;
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--tint-strong);
   border-radius: 3px;
 }
 
@@ -2447,7 +2423,7 @@ button.location-clear-btn:focus-visible {
   position: relative;
   padding: 0;
   background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--tint-strong);
   border-radius: 8px;
   transition:
     border-color 0.15s ease,
@@ -2467,7 +2443,7 @@ button.route-card__summary {
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #1f1913;
+  color: var(--text-control);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2488,7 +2464,7 @@ button.route-card__summary:not(:disabled):hover,
 button.route-card__summary:focus-visible {
   transform: none;
   filter: none;
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--tint);
 }
 
 .route-card__swatch {
@@ -2517,7 +2493,7 @@ button.route-card__summary:focus-visible {
 .route-card__label {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #120e0a;
+  color: var(--text-title);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2549,9 +2525,9 @@ button.route-card__delete {
   margin: 0;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid rgba(153, 28, 0, 0.34);
+  border: 1px solid var(--line-danger);
   background: rgba(82, 44, 36, 0.86);
-  color: #340a00;
+  color: var(--text-danger);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2567,7 +2543,7 @@ button.route-card__delete:not(:disabled):hover,
 button.route-card__delete:focus-visible {
   transform: translate(35%, -35%);
   filter: none;
-  border-color: rgba(153, 28, 0, 0.72);
+  border-color: var(--line-danger-strong);
   background: rgba(97, 53, 44, 0.94);
 }
 
@@ -2576,7 +2552,7 @@ button.route-card__delete:focus-visible {
   flex-direction: column;
   gap: 12px;
   padding: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--tint-strong);
 }
 
 .route-card__field {
@@ -2653,7 +2629,7 @@ button.route-card__delete:focus-visible {
 }
 
 .route-card__style-btn:hover {
-  color: #120e0a;
+  color: var(--text-title);
 }
 
 .route-card__style-preview {
@@ -2663,7 +2639,7 @@ button.route-card__delete:focus-visible {
 
 .route-card__style-btn.is-active {
   background: rgba(0, 0, 0, 0.12);
-  color: #120e0a;
+  color: var(--text-title);
 }
 
 button.route-card__done {
@@ -2710,10 +2686,10 @@ button.route-card__endpoint-row {
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--tint);
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 6px;
-  color: #120e0a;
+  color: var(--text-title);
   cursor: pointer;
   transition:
     background 0.15s ease,
@@ -2722,7 +2698,7 @@ button.route-card__endpoint-row {
 
 button.route-card__endpoint-row:not(:disabled):hover,
 button.route-card__endpoint-row:focus-visible {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--tint-strong);
   border-color: rgba(0, 0, 0, 0.3);
 }
 
@@ -2753,7 +2729,7 @@ button.route-card__endpoint-row:focus-visible {
   height: 28px;
   border-radius: 6px;
   border: 1px solid rgba(0, 0, 0, 0.25);
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--tint);
   cursor: pointer;
   padding: 0;
   display: inline-flex;
@@ -2767,7 +2743,7 @@ button.route-card__endpoint-row:focus-visible {
 .route-card__endpoint-toggle:hover,
 .route-card__endpoint-toggle[aria-expanded="true"] {
   border-color: rgba(0, 0, 0, 0.55);
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--tint-strong);
 }
 
 .route-card__endpoint-picker {
@@ -2775,8 +2751,8 @@ button.route-card__endpoint-row:focus-visible {
   grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
   gap: 4px;
   padding: 6px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--tint);
+  border: 1px solid var(--tint-strong);
   border-radius: 6px;
 }
 
@@ -2801,7 +2777,7 @@ button.route-card__endpoint-option:not(:disabled):hover,
 button.route-card__endpoint-option:focus-visible {
   transform: none;
   filter: none;
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--tint-strong);
   border-color: rgba(0, 0, 0, 0.18);
 }
 

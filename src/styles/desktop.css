@@ -77,7 +77,7 @@
     margin: 0;
     padding: 0 20px;
     background: var(--overlay-bg);
-    border-bottom: 1px solid rgba(93, 82, 71, 0.12);
+    border-bottom: 1px solid var(--line-soft);
     box-shadow: 0 1px 8px rgba(28, 25, 23, 0.154);
     z-index: 50;
     gap: 14px;
@@ -105,7 +105,7 @@
 
   .desktop-brand-title {
     margin: 0;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.62rem;
     line-height: 1;
     letter-spacing: 0.03em;
@@ -114,7 +114,7 @@
 
   .desktop-brand-kicker {
     margin: 0;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.67rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -157,7 +157,7 @@
     color: rgba(62, 53, 43, 0.42);
     font-size: 0.5rem;
     font-weight: 600;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     cursor: pointer;
@@ -281,7 +281,7 @@
     border: none;
     border-radius: 0;
     color: #100b07;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     box-shadow: none;
   }
@@ -409,7 +409,7 @@
   .dsk-loc-bar .location-suggestion {
     padding: 8px 10px;
     border-radius: 7px;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.76rem;
     color: rgba(41, 31, 21, 0.85);
     text-align: left;
@@ -424,7 +424,7 @@
 
   .dsk-loc-bar .location-suggestion-status {
     padding: 6px 10px;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     color: rgba(81, 68, 55, 0.5);
   }
@@ -461,7 +461,7 @@
     background: rgba(211, 202, 193, 0.46);
     border-color: rgba(81, 70, 58, 0.3);
     border-radius: 9px;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.76rem;
     color: #17100a;
   }
@@ -478,7 +478,7 @@
     background: rgba(242, 238, 235, 0.94);
     border: 1px solid rgba(153, 28, 0, 0.3);
     border-radius: 8px;
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     color: rgba(153, 41, 0, 0.85);
     line-height: 1.5;
@@ -661,7 +661,7 @@
 
   /* Strip the solid bg so ghost map shows through */
   .app-shell > .preview-panel .poster-viewport {
-    background: #f2efec;
+    background: var(--page-bg);
   }
 
   /* Map controls: floating pill at bottom center of map area */
@@ -701,7 +701,7 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(93, 82, 71, 0.16);
-    font-family: "Instrument Sans", sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.66rem;
     color: rgba(47, 38, 28, 0.65);
     text-transform: uppercase;
@@ -740,7 +740,7 @@
     text-align: center;
     margin: 0;
     padding: 16px 18px;
-    border-top: 1px solid rgba(93, 82, 71, 0.12);
+    border-top: 1px solid var(--line-soft);
     background: var(--overlay-bg);
   }
 

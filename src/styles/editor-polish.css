@@ -29,7 +29,7 @@
 }
 
 .general-header .desktop-brand-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 21px;
   letter-spacing: 0;
   color: #0a1824;

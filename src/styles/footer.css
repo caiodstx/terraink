@@ -10,7 +10,7 @@
 .source-note {
   margin: 0;
   font-size: 0.8rem;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   opacity: 0.74;
   color: #584f46;
 }

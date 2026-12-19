@@ -13,11 +13,12 @@
 html:has(.landing-page),
 html:has(.landing-page) body,
 html:has(.landing-page) #root {
-  background: #fbf8f3;
+  background: var(--lp-bg);
   color-scheme: light;
 }
 
-.landing-page {
+/* On :root, not .landing-page: the order pages and the owner panel use them too. */
+:root {
   --lp-bg: #fbf8f3;
   --lp-linen: #f4eee5;
   --lp-white: #ffffff;
@@ -34,7 +35,9 @@ html:has(.landing-page) #root {
   --lp-dark-ink: #efe6d8;
   --lp-dark-ink-2: #cdbfab;
   --lp-gold-light: #e6c98f;
+}
 
+.landing-page {
   --lp-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --lp-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -269,7 +272,7 @@ html:has(.landing-page) #root {
   align-items: center;
   gap: 2px;
   color: #0a1824;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 21px;
   font-weight: 500;
   font-variation-settings: "opsz" 72;
@@ -718,7 +721,7 @@ html:has(.landing-page) #root {
 }
 
 .lp-note--digital a {
-  color: var(--lp-ink, #231e1a);
+  color: var(--lp-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
   white-space: nowrap;

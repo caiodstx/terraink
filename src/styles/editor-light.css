@@ -161,7 +161,7 @@ button.mobile-buy-fab-trigger {
   border: 1px solid var(--ed-ink);
   border-radius: var(--ed-radius);
   box-shadow: 0 6px 18px rgba(28, 25, 23, 0.18);
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -782,7 +782,7 @@ p.buy-modal-trust {
     border: none;
     border-radius: var(--ed-radius);
     color: var(--ed-ink);
-    font: 500 0.9rem "Instrument Sans", sans-serif;
+    font: 500 0.9rem var(--font-sans);
     text-align: left;
   }
 

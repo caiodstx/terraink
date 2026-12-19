@@ -72,6 +72,7 @@ export default function EmailCaptureBanner() {
           type="email"
           required
           placeholder="tu@email.com"
+          aria-label="Tu correo"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="email-capture-input"
@@ -107,7 +108,7 @@ export default function EmailCaptureBanner() {
         .
       </label>
 
-      {status === "error" ? <p className="email-capture-error">{errorMessage}</p> : null}
+      {status === "error" ? <p className="email-capture-error" role="alert">{errorMessage}</p> : null}
     </form>
   );
 }

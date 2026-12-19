@@ -428,6 +428,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
                     onFocus={() => setSecondCityFocused(true)}
                     onBlur={() => window.setTimeout(() => setSecondCityFocused(false), 150)}
                     placeholder="Busca la segunda ciudad…"
+                    aria-label="Segunda ciudad"
                     className="buy-modal-second-city-input"
                   />
                   {secondCityFocused && locationSuggestions.length > 0 ? (
@@ -487,7 +488,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
 
           {isLoading ? <p className="buy-modal-status">Cargando precios…</p> : null}
           {catalogError ? <p className="buy-modal-error">{catalogError}</p> : null}
-          {purchaseError ? <p className="buy-modal-error">{purchaseError}</p> : null}
+          {purchaseError ? <p className="buy-modal-error" role="alert">{purchaseError}</p> : null}
         </div>
       </div>
       {lightboxOpen ? (

@@ -192,7 +192,7 @@
   left: 0;
   right: 0;
   margin: 0;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: 1.6cqh;
   text-align: center;
@@ -205,7 +205,7 @@
   left: 0;
   right: 0;
   margin: 0;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 400;
   font-style: italic;
   font-size: 1.3cqh;
@@ -222,7 +222,7 @@
   left: 0;
   right: 0;
   margin: 0;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 300;
   font-size: 0.85cqh;
   text-align: center;
@@ -231,7 +231,7 @@
 
 .poster-credits {
   position: absolute;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 300;
   font-size: 0.85cqh;
   text-align: left;
@@ -256,10 +256,6 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-}
-
-.map-controls-section {
-  margin-top: 5px;
 }
 
 .map-control-group {
@@ -339,7 +335,7 @@
   border-radius: 8px;
   background: rgba(232, 225, 218, 0.85);
   color: #211a13;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   cursor: pointer;
   transition:
@@ -395,78 +391,12 @@
 .map-control-btn--danger {
   background: rgba(82, 44, 36, 0.82);
   border-color: rgba(153, 28, 0, 0.44);
-  color: #340a00;
+  color: var(--text-danger);
 }
 
 .map-control-btn--danger:hover:not(:disabled) {
   background: rgba(97, 53, 44, 0.92);
-  border-color: rgba(153, 28, 0, 0.72);
-}
-
-.map-control-hint {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0;
-  padding: 4px 8px;
-  border-radius: 7px;
-  background: rgba(241, 237, 233, 0.42);
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 0.7rem;
-  color: rgba(81, 68, 55, 0.7);
-  text-align: center;
-  white-space: pre-line;
-}
-
-.map-control-hint-icon {
-  flex-shrink: 0;
-  font-size: 0.8em;
-}
-
-.settings-info-card {
-  margin: 10px;
-  padding: 12px;
-  border: 1px solid rgba(100, 86, 73, 0.3);
-  border-radius: 10px;
-  background: rgba(238, 232, 227, 0.72);
-  color: #211a13;
-}
-
-.settings-info-title {
-  margin: 0 0 8px;
-  font-size: 0.82rem;
-  font-family: "Instrument Sans", sans-serif;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(53, 42, 31, 0.9);
-}
-
-.settings-info-list {
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px 14px;
-}
-
-.settings-info-row {
-  margin: 0;
-  display: grid;
-  gap: 2px;
-}
-
-.settings-info-row dt {
-  margin: 0;
-  font-family: "Instrument Sans", sans-serif;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: rgba(81, 68, 55, 0.72);
-}
-
-.settings-info-row dd {
-  margin: 0;
-  font-size: 0.86rem;
-  color: #17120d;
+  border-color: var(--line-danger-strong);
 }
 
 @media (max-width: 700px) {
@@ -485,10 +415,6 @@
   .map-control-btn--marker-toggle {
     min-width: 0;
     justify-content: flex-start;
-  }
-
-  .map-control-hint {
-    font-size: 0.65rem;
   }
 
   .map-control-slider-row {

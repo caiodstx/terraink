@@ -1,21 +1,21 @@
 /* /opinion — review form reached from the post-delivery email.
    Same warm palette as the redesigned emails and landing (meta/04). */
 :root:has(.review-page) body {
-  background: #fbf9f5;
+  background: var(--ed-surface);
 }
 
 .review-page {
-  --ink: #1c1917;
-  --ink-2: #57534e;
-  --muted: #8c857b;
-  --line: #e4ddd2;
+  --ink: var(--ed-ink);
+  --ink-2: var(--ed-ink-2);
+  --muted: var(--ed-muted);
+  --line: var(--ed-hair);
   --line-strong: #c9bfae;
-  --accent: #9a7438;
-  --accent-soft: #f3ead8;
+  --accent: var(--ed-brass);
+  --accent-soft: var(--ed-brass-soft);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   min-height: 100vh;
   padding: 32px 18px 64px;
-  background: #fbf9f5;
+  background: var(--ed-surface);
   color: var(--ink-2);
   font: 15px/1.6 "Instrument Sans", system-ui, sans-serif;
 }
@@ -35,7 +35,7 @@
   max-width: 560px;
   margin: 0 auto;
   padding: 34px 30px 30px;
-  background: #fff;
+  background: var(--ed-card);
   border: 1px solid var(--line);
   border-radius: 4px;
 }
@@ -48,7 +48,7 @@
 
 .review-eyebrow {
   margin: 0 0 10px;
-  color: var(--accent);
+  color: var(--lp-brass-dark);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -132,7 +132,7 @@
   padding: 11px 12px;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: #fff;
+  background: var(--ed-card);
   color: var(--ink);
   font: 400 15px/1.5 inherit;
   font-family: inherit;
@@ -171,7 +171,7 @@
   border: 1px solid var(--ink);
   border-radius: 2px;
   background: var(--ink);
-  color: #fbf9f5;
+  color: var(--ed-surface);
   font: 600 14px/1 inherit;
   font-family: inherit;
   text-decoration: none;
@@ -215,7 +215,7 @@
   margin: 0;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: #fff;
+  background: var(--ed-card);
   color: var(--ink);
   box-shadow: none;
 }
@@ -243,7 +243,7 @@
   border-radius: 2px;
   padding: 13px 26px;
   background: var(--ink);
-  color: #fbf9f5;
+  color: var(--ed-surface);
   font-weight: 600;
   filter: none;
 }

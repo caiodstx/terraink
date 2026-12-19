@@ -212,7 +212,7 @@ export default function LandingPage() {
       {reyes ? (
         <p className="lp-topbar lp-topbar--season">
           <a href="/regalo-reyes/" onClick={() => trackEvent("reyes_banner_click")}>
-            {reyes} <span className="lp-topbar-more">Ver opciones →</span>
+            {reyes} <span className="lp-topbar-more">Ver opciones</span>
           </a>
         </p>
       ) : (
@@ -249,12 +249,11 @@ export default function LandingPage() {
         <section className="lp-hero" aria-labelledby="hero-title">
           <div className="lp-wrap lp-hero-grid">
             <div className="lp-hero-copy">
-              <p className="lp-eyebrow">Para tu pared o para regalar</p>
               <h1 id="hero-title">El mapa del lugar que significa algo.</h1>
               <p className="lp-lead">
                 La ciudad donde creciste, el barrio de vuestro primer piso o el
                 pueblo de los veranos. Lo diseñas en un par de minutos y te
-                llega a casa impreso en papel mate, listo para colgar.
+                llega a casa impreso en papel mate, para tu pared o para regalar.
               </p>
               <div className="lp-hero-actions">
                 <Link
@@ -277,18 +276,18 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="lp-steps-band" aria-label="Cómo funciona">
-          <ol className="lp-wrap lp-steps">
-            {STEPS.map((step, index) => (
-              <li key={step.title} data-reveal style={{ "--reveal-delay": `${index * 60}ms` } as React.CSSProperties}>
-                <span className="lp-step-num">{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <section className="lp-how-band" aria-labelledby="como-title">
+          <div className="lp-wrap lp-how" data-reveal>
+            <h2 id="como-title" className="lp-h2-small">Cómo funciona</h2>
+            <ol className="lp-rows">
+              {STEPS.map(({ title, body }) => (
+                <li key={title} className="lp-row">
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section id="estilos" className="lp-band" aria-labelledby="estilos-title">
@@ -340,7 +339,7 @@ export default function LandingPage() {
                       aria-label={`Usar el estilo ${name}`}
                       onClick={() => trackEvent("landing_style_use", { theme: themeId })}
                     >
-                      Usar →
+                      Usar
                     </Link>
                   </div>
                 </article>
@@ -438,15 +437,16 @@ export default function LandingPage() {
               <h2 id="regalos-title">Ideas de regalo</h2>
               <p>Un lugar compartido dice más que cualquier tarjeta.</p>
             </div>
-            <div className="lp-gifts-grid" data-reveal>
+            <ul className="lp-rows lp-gifts" data-reveal>
               {GIFT_INTENTS.filter((gift) => gift.onLanding !== false).map(({ slug, title, teaser }) => (
-                <a key={slug} href={`/${slug}/`} className="lp-gift-card">
-                  <h3>{title}</h3>
-                  <p>{teaser}</p>
-                  <span className="lp-gift-arrow" aria-hidden="true">→</span>
-                </a>
+                <li key={slug}>
+                  <a href={`/${slug}/`} className="lp-row">
+                    <h3>{title}</h3>
+                    <p>{teaser}</p>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
             <EmailCaptureBanner />
           </div>
         </section>

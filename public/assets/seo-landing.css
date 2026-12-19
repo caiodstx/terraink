@@ -172,7 +172,7 @@ body {
 
 .seo-hero .seo-kicker {
   margin: 0 0 12px;
-  color: var(--brass);
+  color: var(--brass-dark);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -394,7 +394,7 @@ body {
 .seo-faq summary::after {
   content: "+";
   flex: none;
-  color: var(--brass);
+  color: var(--brass-dark);
   font-size: 1.3rem;
   line-height: 1;
   transition: transform 260ms var(--ease-out);

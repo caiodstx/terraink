@@ -172,7 +172,7 @@ export default function HeroPreview() {
           className="lp-link"
           onClick={() => trackEvent("landing_hero_style_cta", { theme: themeId })}
         >
-          Empezar con {style.name} →
+          Empezar con {style.name}
         </Link>
       </div>
     </div>

@@ -120,7 +120,7 @@
   position: relative;
   width: min(74cqw, 84cqh * var(--ratio));
   aspect-ratio: var(--ratio);
-  background: #fffdf9;
+  background: var(--paper);
 }
 
 .mockup-poster img {
@@ -424,7 +424,7 @@ button.poster-lightbox-button.is-close {
 .buy-modal-frame-card-swatch {
   width: 34px;
   height: 34px;
-  background: #fffdf9 0 0 / 150px auto no-repeat;
+  background: var(--paper) 0 0 / 150px auto no-repeat;
 }
 
 .buy-modal-frame-card-name {

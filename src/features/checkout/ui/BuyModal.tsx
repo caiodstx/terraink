@@ -457,7 +457,13 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               <span className="buy-modal-checkbox-box" aria-hidden="true" />
               <span className="buy-modal-second-city-text">
                 Añadir el archivo digital · +{priceFormatter.format(addonCents / 100)}
-                <small>PNG a 300 ppp. Te llega cuando el póster sale de imprenta.</small>
+                {/* The API unlocks the file of the first design only. */}
+                <small>
+                  {secondCityEnabled
+                    ? `Solo el archivo de ${state.form.displayCity || state.form.location}, no el de la segunda ciudad. `
+                    : ""}
+                  PNG a 300 ppp. Te llega cuando el póster sale de imprenta.
+                </small>
               </span>
             </label>
           ) : null}

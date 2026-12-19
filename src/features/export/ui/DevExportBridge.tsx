@@ -33,7 +33,7 @@ export default function DevExportBridge() {
         reader.readAsDataURL(blob);
       });
     };
-    // Exercises the BuyModal "second city -20%" upsell's render pipeline
+    // Exercises the BuyModal "second city" upsell's render pipeline
     // (features/checkout/infrastructure/secondCityExporter.ts) in
     // isolation — no catalog/Stripe/network dependency, so it works even
     // without a backend running locally.

@@ -12,6 +12,7 @@ import {
 import { PRINT_SIZE_ERROR } from "@/features/export/infrastructure/posterFileExporter";
 import { toThumbnailJpeg } from "@/features/export/infrastructure/thumbnail";
 import { exportSecondCityPoster, type SecondCityTarget } from "../infrastructure/secondCityExporter";
+import { secondCityPrice } from "../domain/secondCity";
 import type { CatalogVariant } from "../domain/types";
 import { saveDesign } from "@/features/poster/infrastructure/savedDesign";
 import { settleWithin } from "@/shared/utils/settleWithin";
@@ -87,7 +88,7 @@ export function useCheckout() {
           secondItem = { designId: uploaded.designId, format: uploaded.format, variantId: variant.id };
           trackEvent("second_city_upsell_purchased", {
             variant_id: variant.id,
-            price_cents: Math.round(variant.priceCents * 0.8),
+            price_cents: secondCityPrice(variant.priceCents),
           });
         }
 

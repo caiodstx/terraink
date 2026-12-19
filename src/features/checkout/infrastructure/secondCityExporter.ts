@@ -50,7 +50,7 @@ export function secondCityView(
 
 // Renders a full purchase-quality poster for a *different* city, same
 // theme/size/customization as whatever's currently on screen — the "second
-// city -20%" upsell in BuyModal. Deliberately never touches the live map
+// city" upsell in BuyModal. Deliberately never touches the live map
 // (mapRef) or PosterContext state, so a slow render or a failure here can
 // never disturb the design the customer is actually editing.
 export async function exportSecondCityPoster(

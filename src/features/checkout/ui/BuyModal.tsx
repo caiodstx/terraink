@@ -12,6 +12,7 @@ import { useDesignThumbnail } from "../application/useDesignThumbnail";
 import { useShippingEstimate } from "../application/useShippingEstimate";
 import { isSoldOut, resolveVariantId } from "../domain/variantResolver";
 import { initialPosterKind } from "../domain/initialKind";
+import { SECOND_CITY_DISCOUNT_PERCENT, secondCityPrice } from "../domain/secondCity";
 import DeliveryEstimate from "./DeliveryEstimate";
 import DigitalAlternative from "./DigitalAlternative";
 import FrameColorCard from "./FrameColorCard";
@@ -25,7 +26,6 @@ import type { FrameColor, PosterKind } from "../domain/types";
 
 const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "gold"];
 
-const SECOND_CITY_DISCOUNT = 0.2;
 // Fallback if the API doesn't send it yet (mapagrama-api/src/catalog.ts).
 const DEFAULT_DIGITAL_ADDON_CENTS = 500;
 
@@ -47,7 +47,7 @@ const centsFormatter = new Intl.NumberFormat("es-ES", {
   currency: "EUR",
 });
 // "59 €" rather than "59,00 €"; keeps decimals only when there are some
-// (e.g. the -20% second city, 47,20 €).
+// (e.g. the discounted second city, 47,20 €).
 const priceFormatter = {
   format: (euros: number) =>
     (Number.isInteger(euros) ? wholeEuroFormatter : centsFormatter).format(euros),
@@ -111,11 +111,8 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
   const framedVariantId = resolveVariantId(state.form.layout, "framed", "natural-wood");
 
   // Second poster always mirrors the primary's size/frame choice — same
-  // variant, just at -20% (server recomputes this exact discount, this is
-  // only for display).
-  const secondCityPriceCents = selectedVariant
-    ? Math.round(selectedVariant.priceCents * (1 - SECOND_CITY_DISCOUNT))
-    : null;
+  // variant, just cheaper (see domain/secondCity.ts).
+  const secondCityPriceCents = selectedVariant ? secondCityPrice(selectedVariant.priceCents) : null;
   const isDigital = kind === "digital";
   const addonCents = digitalAddonCents ?? DEFAULT_DIGITAL_ADDON_CENTS;
   const hasSecondCity = !isDigital && secondCityEnabled && Boolean(secondCity);
@@ -401,7 +398,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
               <span className="buy-modal-second-city-text">
                 Añadir una segunda ciudad
                 {secondCityPriceCents !== null ? ` · +${priceFormatter.format(secondCityPriceCents / 100)}` : ""}
-                <small>Otro póster igual, con un 20 % de descuento.</small>
+                <small>Otro póster igual, con un {SECOND_CITY_DISCOUNT_PERCENT} % de descuento.</small>
               </span>
             </label>
           ) : null}

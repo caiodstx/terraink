@@ -163,9 +163,21 @@ export default function HeroPreview() {
       </div>
 
       <div className="lp-hero-controls">
-        <p className="lp-hero-caption" aria-live={autoplay ? "off" : "polite"}>
-          {style.city.name} · {style.name} · {FRAME_CAPTION[frame]}
-        </p>
+        <div className="lp-hero-status">
+          <p className="lp-hero-caption" aria-live={autoplay ? "off" : "polite"}>
+            {style.city.name} en {style.name}, {FRAME_CAPTION[frame]}
+          </p>
+          {/* WCAG 2.2.2: anything that moves on its own for more than 5 s
+              needs a visible way to stop it. Hidden under reduced motion,
+              where it never moves (landing.css). */}
+          <button
+            type="button"
+            className="lp-link lp-link--muted lp-hero-pause"
+            onClick={() => setAutoplay(!autoplay)}
+          >
+            {autoplay ? "Pausar" : "Reanudar"}
+          </button>
+        </div>
 
         <div className="lp-swatches" role="group" aria-label="Estilo del mapa">
           {STYLES.map(({ themeId: id, name }) => {

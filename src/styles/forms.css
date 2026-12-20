@@ -785,15 +785,15 @@ button.color-editor-target:focus-visible {
 }
 
 .map-shape-symbol-map {
-  fill: #a9c3c6;
+  fill: var(--map-shape-water);
 }
 
 .map-shape-symbol-paper {
-  fill: #fff;
+  fill: var(--paper);
 }
 
 .map-shape-symbol-text {
-  stroke: #3b342c;
+  stroke: var(--text-label);
   stroke-width: 1;
 }
 

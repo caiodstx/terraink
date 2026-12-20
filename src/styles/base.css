@@ -116,6 +116,7 @@
      theme redefines. The light skin has its own, --ed-* in controls-skin.css. */
   --page-bg: #f2efec;
   --paper: #fffdf9;
+  --map-shape-water: #a9c3c6;
   --text-title: #120e0a;
   --text-label: #1f1914;
   --text-control: #1f1913;

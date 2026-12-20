@@ -22,13 +22,25 @@ import {
   LANDING_STYLE_SIZES,
 } from "@/shared/utils/exampleImage";
 
-// One room photo per style (public/assets/examples/mockups/<slug>.jpg);
-// Midnight Blue keeps its older Valencia photo.
-const WALL_PHOTOS = STYLES.map((style) =>
-  style.slug === "midnight-blue"
-    ? { image: "hero-valencia", city: "Valencia", detail: style.name }
-    : { image: style.slug, city: style.city.name, detail: style.name },
-);
+// One room photo per style (public/assets/examples/mockups/<image>.jpg), each
+// in a city and map shape the style grid above does not show, so the wall
+// adds places instead of repeating the grid. Midnight Blue keeps its older
+// Valencia photo.
+const WALL_CITY: Record<string, [image: string, city: string]> = {
+  realista: ["realista-santander", "Santander"],
+  "midnight-blue": ["hero-valencia", "Valencia"],
+  terracota: ["terracota-cordoba", "Córdoba"],
+  carrara: ["carrara-salamanca", "Salamanca"],
+  noir: ["noir-pamplona", "Pamplona"],
+  bosque: ["bosque-oviedo", "Oviedo"],
+  oceano: ["oceano-cadiz", "Cádiz"],
+  atardecer: ["atardecer-alicante", "Alicante"],
+  blueprint: ["blueprint-toledo", "Toledo"],
+};
+const WALL_PHOTOS = STYLES.map((style) => {
+  const [image, city] = WALL_CITY[style.slug];
+  return { image, city, detail: style.name };
+});
 
 const STEPS = [
   { title: "Busca tu lugar", body: "Una ciudad, un pueblo, una playa: cualquier sitio del mundo." },

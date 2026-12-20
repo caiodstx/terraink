@@ -451,25 +451,49 @@ html:has(.landing-page) #root {
     grid-template-columns: 1fr auto;
     align-items: center;
   }
-  .lp-hero-caption {
+  .lp-hero-status {
     grid-column: 1 / -1;
   }
 }
 
-.lp-hero-caption {
+.lp-hero-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.lp-hero-caption,
+.lp-hero-pause {
   color: var(--lp-ink-2);
   font-size: 13px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero-pause {
+    display: none;
+  }
+}
+
+/* One row at any width: the swatches shrink (to 25px at 320) before
+   one of them wraps onto a line of its own. */
 .lp-swatches {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 30px);
   gap: 10px;
 }
 
+@media (max-width: 430px) {
+  .lp-swatches {
+    gap: 6px;
+  }
+}
+
 .lp-swatch {
-  width: 30px;
-  height: 30px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   padding: 0;
   border: 1px solid rgba(35, 30, 26, 0.16);
   border-radius: 50%;
@@ -839,13 +863,6 @@ html:has(.landing-page) #root {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  transition: transform 420ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .lp-wall-photo:hover .lp-wall-img img {
-    transform: scale(1.035);
-  }
 }
 
 .lp-wall-photo figcaption {

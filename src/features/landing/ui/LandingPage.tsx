@@ -18,17 +18,17 @@ import { REVIEWS } from "@/data/reviews";
 import { STYLES, styleEditorPath, styleImage } from "@/data/styles";
 import {
   exampleAvifSrcSet,
-  LANDING_CARD_SIZES,
   LANDING_FEATURED_STYLE_SIZES,
   LANDING_STYLE_SIZES,
 } from "@/shared/utils/exampleImage";
 
-const WALL_PHOTOS = [
-  { image: "hero-valencia", city: "Valencia", detail: "Marco negro" },
-  { image: "madrid", city: "Madrid", detail: "Marco negro" },
-  { image: "barcelona", city: "Barcelona", detail: "Marco de madera" },
-  { image: "gijon", city: "Gijón", detail: "Marco negro" },
-];
+// One room photo per style (public/assets/examples/mockups/<slug>.jpg);
+// Midnight Blue keeps its older Valencia photo.
+const WALL_PHOTOS = STYLES.map((style) =>
+  style.slug === "midnight-blue"
+    ? { image: "hero-valencia", city: "Valencia", detail: style.name }
+    : { image: style.slug, city: style.city.name, detail: style.name },
+);
 
 const STEPS = [
   { title: "Busca tu lugar", body: "Una ciudad, un pueblo, una playa: cualquier sitio del mundo." },
@@ -361,7 +361,7 @@ export default function LandingPage() {
           <div className="lp-wrap">
             <div className="lp-section-head" data-reveal>
               <h2 id="pared-title">Así queda en una pared</h2>
-              <p>Cuatro diseños hechos con el editor, cada uno con sus colores.</p>
+              <p>Un póster de cada estilo, hecho con el editor.</p>
             </div>
             <div className="lp-wall-grid">
               {WALL_PHOTOS.map(({ image, city, detail }, index) => (
@@ -376,7 +376,7 @@ export default function LandingPage() {
                       <source
                         type="image/avif"
                         srcSet={exampleAvifSrcSet(`/assets/examples/mockups/${image}`)}
-                        sizes={LANDING_CARD_SIZES}
+                        sizes={index === 0 ? LANDING_FEATURED_STYLE_SIZES : LANDING_STYLE_SIZES}
                       />
                       <source srcSet={`/assets/examples/mockups/${image}.webp`} type="image/webp" />
                       <img

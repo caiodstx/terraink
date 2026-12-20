@@ -815,9 +815,16 @@ html:has(.landing-page) #root {
   gap: 28px 18px;
 }
 
+/* Nine photos: the first one takes a whole row so two columns come out even. */
+@media (max-width: 1023px) {
+  .lp-wall-photo:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 1024px) {
   .lp-wall-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
   }
 }

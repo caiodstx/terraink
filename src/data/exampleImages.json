@@ -129,8 +129,16 @@
   "vitoria-gasteiz": [900, 1200],
   "zamora": [900, 1200],
   "zaragoza": [900, 1200],
+  "mockups/atardecer": [900, 1125],
   "mockups/barcelona": [900, 1125],
+  "mockups/blueprint": [900, 1125],
+  "mockups/bosque": [900, 1125],
+  "mockups/carrara": [900, 1125],
   "mockups/gijon": [900, 1125],
   "mockups/hero-valencia": [900, 1125],
-  "mockups/madrid": [900, 1125]
+  "mockups/madrid": [900, 1125],
+  "mockups/noir": [900, 1125],
+  "mockups/oceano": [900, 1125],
+  "mockups/realista": [900, 1125],
+  "mockups/terracota": [900, 1125]
 }

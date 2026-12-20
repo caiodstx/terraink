@@ -81,7 +81,6 @@ export default function MapSettingsSection({
     seedPalette: string[];
   } | null>(null);
   const themeListRef = useRef<HTMLDivElement | null>(null);
-  const layoutGroupsRef = useRef<HTMLDivElement | null>(null);
 
   const selectedThemeOption = useMemo(() => {
     const matchingOption = themeOptions.find((t) => t.id === form.theme);
@@ -269,24 +268,6 @@ export default function MapSettingsSection({
     return () => window.cancelAnimationFrame(frameId);
   }, [activeMobileTab]);
 
-  useEffect(() => {
-    if (activeMobileTab !== "layout") {
-      return;
-    }
-    const frameId = window.requestAnimationFrame(() => {
-      const selectedLayoutCard =
-        layoutGroupsRef.current?.querySelector<HTMLElement>(
-          ".layout-card.is-selected",
-        );
-      selectedLayoutCard?.scrollIntoView({
-        behavior: "auto",
-        block: "nearest",
-        inline: "start",
-      });
-    });
-    return () => window.cancelAnimationFrame(frameId);
-  }, [activeMobileTab]);
-
   const editorKey = activeColorKey || defaultColorKey;
   const editorChoices = activeColorKey
     ? activeColorChoices
@@ -377,7 +358,7 @@ export default function MapSettingsSection({
           </div>
         </div>
 
-        <div className="layout-inline-groups" ref={layoutGroupsRef}>
+        <div className="layout-inline-groups">
           {layoutGroups.map((group) => (
             <section key={group.id} className="layout-inline-group">
               <h3>{group.name}</h3>

@@ -9,17 +9,17 @@
       },
       "map": {
         "land": "#F5F1E7",
-        "landcover": "#9CC98A",
+        "landcover": "#78BC62",
         "landcoverByClass": {
           "sand": "#EBD594",
-          "wood": "#7DB06C",
+          "wood": "#549A48",
           "farmland": "#E6E3BE",
           "rock": "#D6D0C4",
           "ice": "#EAF3F7"
         },
-        "water": "#86BDDB",
-        "waterway": "#86BDDB",
-        "parks": "#CFE3BE",
+        "water": "#6FB4DD",
+        "waterway": "#6FB4DD",
+        "parks": "#BFDDA9",
         "buildings": "#E0D6C6",
         "aeroway": "#DAD6DC",
         "rail": "#8D8A86",

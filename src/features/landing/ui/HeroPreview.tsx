@@ -39,7 +39,7 @@ const FRAME_CAPTION: Record<FrameChoice, string> = {
 export const DEFAULT_HERO_THEME = "midnight_blue";
 
 // Time each style stays on screen while the hero rotates on its own.
-const ROTATE_MS = 7000;
+const ROTATE_MS = 9000;
 
 const imageBase = (themeId: string) =>
   `/assets/examples/${styleImage(STYLES.find((s) => s.themeId === themeId) ?? STYLES[0])}`;
@@ -160,21 +160,6 @@ export default function HeroPreview() {
             </picture>
           </div>
         </div>
-        {/* The progress line is the timer: its animation's end moves to the
-            next style, so pausing it pauses both. It starts once the current
-            image has loaded, so each style gets its full time. */}
-        {rotating && loadedThemeId === themeId ? (
-          <span
-            key={themeId}
-            className="lp-hero-progress"
-            aria-hidden="true"
-            style={{
-              animationDuration: `${ROTATE_MS}ms`,
-              animationPlayState: paused ? "paused" : "running",
-            }}
-            onAnimationEnd={() => showTheme(nextThemeId)}
-          />
-        ) : null}
       </div>
 
       <div className="lp-hero-controls">
@@ -185,13 +170,40 @@ export default function HeroPreview() {
           {/* WCAG 2.2.2: anything that moves on its own for more than 5 s
               needs a visible way to stop it. Hidden under reduced motion,
               where it never moves (landing.css). */}
-          <button
-            type="button"
-            className="lp-link lp-link--muted lp-hero-pause"
-            onClick={() => setAutoplay(!autoplay)}
-          >
-            {autoplay ? "Pausar" : "Reanudar"}
-          </button>
+          <div className="lp-hero-timer">
+            <button
+              type="button"
+              className="lp-hero-play"
+              aria-label={autoplay ? "Pausar" : "Reproducir"}
+              title={autoplay ? "Pausar" : "Reproducir"}
+              onClick={() => setAutoplay(!autoplay)}
+            >
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                {autoplay ? (
+                  <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />
+                ) : (
+                  <path d="M3 1.2v9.6L10.6 6z" />
+                )}
+              </svg>
+            </button>
+            {/* The fill is the timer: its animation's end moves to the next
+                style, so pausing it pauses both and play resumes where it
+                was. It starts once the current image has loaded, so each
+                style gets its full time. */}
+            <span className="lp-hero-progress" aria-hidden="true">
+              {!reducedMotion && loadedThemeId === themeId ? (
+                <span
+                  key={themeId}
+                  className="lp-hero-progress-fill"
+                  style={{
+                    animationDuration: `${ROTATE_MS}ms`,
+                    animationPlayState: paused || !autoplay ? "paused" : "running",
+                  }}
+                  onAnimationEnd={() => showTheme(nextThemeId)}
+                />
+              ) : null}
+            </span>
+          </div>
         </div>
 
         <div className="lp-swatches" role="group" aria-label="Estilo del mapa">

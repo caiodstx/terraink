@@ -382,7 +382,6 @@ html:has(.landing-page) #root {
 }
 
 .lp-hero-stage {
-  position: relative;
   display: grid;
   place-items: center;
   padding: clamp(24px, 3.4vw, 40px) 20px;
@@ -390,40 +389,6 @@ html:has(.landing-page) #root {
   background:
     radial-gradient(120% 90% at 30% 10%, #f3ebdf 0%, transparent 60%),
     var(--lp-plaster);
-}
-
-/* Time left on the current style while the hero rotates: a hairline that
-   fills along the bottom of the stage (HeroPreview.tsx). */
-.lp-hero-progress {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 12px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--lp-ink-3);
-  opacity: 0.5;
-  transform-origin: left center;
-  animation-name: lp-hero-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-
-@keyframes lp-hero-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* The landing's reduced-motion rule would end it at once and race through
-   the styles; the hero does not rotate there anyway. */
-@media (prefers-reduced-motion: reduce) {
-  .lp-hero-progress {
-    display: none;
-  }
 }
 
 /* drop-shadow (not box-shadow) so the shadow follows the frame PNG's
@@ -520,21 +485,84 @@ html:has(.landing-page) #root {
   }
 }
 
+/* Caption on the left, play/pause and the time left on the right. */
 .lp-hero-status {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
+  align-items: center;
+  justify-content: space-between;
+  justify-self: stretch;
+  gap: 14px;
 }
 
-.lp-hero-caption,
-.lp-hero-pause {
+.lp-hero-caption {
   color: var(--lp-ink-2);
   font-size: 13px;
 }
 
+.lp-hero-timer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.lp-hero-play {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--lp-ink-2);
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.lp-hero-play svg {
+  fill: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-hero-play:hover {
+    color: var(--lp-ink);
+  }
+}
+
+.lp-hero-progress {
+  width: 40px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--lp-line);
+}
+
+.lp-hero-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lp-ink-2);
+  transform-origin: left center;
+  animation-name: lp-hero-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes lp-hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The hero does not rotate under reduced motion, and the landing's
+   reduced-motion rule would end the fill at once and race through the
+   styles. */
 @media (prefers-reduced-motion: reduce) {
-  .lp-hero-pause {
+  .lp-hero-timer {
     display: none;
   }
 }

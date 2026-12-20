@@ -1,4 +1,4 @@
-import { applyFades } from "./layers";
+import { applyFades, applyShapeMask } from "./layers";
 import { drawPosterText } from "./typography";
 import { drawMarkersOnCanvas } from "@/features/markers/infrastructure/rendering";
 import { drawRoutesOnCanvas } from "@/features/routes/infrastructure/rendering";
@@ -9,7 +9,7 @@ import type { ExportOptions, CanvasSize } from "../../domain/types";
  * Composites a final poster from a MapLibre snapshot canvas.
  *
  * 1. Draws the captured map image.
- * 2. Applies gradient fades (top + bottom).
+ * 2. Applies gradient fades (top + bottom), or covers the map around its shape.
  * 3. Draws poster text (city, country, coords, attribution).
  *
  * Returns the composited canvas + its size metadata.
@@ -60,6 +60,7 @@ export async function drawOverlays(
     showPosterText = true,
     dedicationText,
     showOverlay = true,
+    mapShape = "full",
     includeCredits = true,
     markers = [],
     markerIcons = [],
@@ -71,7 +72,7 @@ export async function drawOverlays(
   } = options;
 
   // 1. Gradient fades
-  if (showOverlay) {
+  if (showOverlay && mapShape === "full") {
     applyFades(ctx, width, height, theme.ui.bg);
   }
 
@@ -116,7 +117,10 @@ export async function drawOverlays(
     );
   }
 
-  // 5. Poster text
+  // 5. Shape: also cuts the routes and markers that leave it
+  applyShapeMask(ctx, width, height, mapShape, theme.ui.bg);
+
+  // 6. Poster text
   drawPosterText(
     ctx,
     width,

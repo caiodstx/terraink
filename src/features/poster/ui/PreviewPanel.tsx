@@ -12,6 +12,7 @@ import MarkerOverlay from "@/features/markers/ui/MarkerOverlay";
 import RouteOverlay from "@/features/routes/ui/RouteOverlay";
 import RouteEndpointsOverlay from "@/features/routes/ui/RouteEndpointsOverlay";
 import GradientFades from "./GradientFades";
+import MapShapeMask from "./MapShapeMask";
 import PosterTextOverlay from "./PosterTextOverlay";
 import MapPrimaryControls from "./MapPrimaryControls";
 import {
@@ -34,6 +35,7 @@ import {
   DEFAULT_CITY,
   DEFAULT_COUNTRY,
 } from "@/core/config";
+import { mapShapeCenterY } from "@/features/poster/domain/mapShape";
 import { ensureGoogleFont, reverseGeocodeCoordinates } from "@/core/services";
 import {
   createCustomLayoutOption,
@@ -420,10 +422,11 @@ export default function PreviewPanel() {
             minZoom={mapMinZoom}
             maxZoom={mapMaxZoom}
             overzoomScale={overzoomScale}
+            centerY={mapShapeCenterY(form.mapShape, widthCm, heightCm)}
             onMove={handleMove}
             onMoveEnd={handleMoveEnd}
           />
-          {form.showMarkers ? (
+          {form.showMarkers && form.mapShape === "full" ? (
             <GradientFades color={effectiveTheme.ui.bg} />
           ) : null}
           <RouteOverlay
@@ -452,6 +455,12 @@ export default function PreviewPanel() {
               overzoomScale={overzoomScale}
             />
           ) : null}
+          <MapShapeMask
+            shape={form.mapShape}
+            width={widthCm}
+            height={heightCm}
+            color={effectiveTheme.ui.bg}
+          />
           <PosterTextOverlay
             city={cityLabel}
             country={countryLabel}

@@ -87,6 +87,17 @@
   bottom: 0;
 }
 
+/* ── Map shape: above the markers, so it cuts those that leave it ── */
+
+.poster-shape-mask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
 /* ── Text overlay ── */
 
 .poster-text-overlay {

@@ -211,6 +211,7 @@ export function useExport() {
             showPosterText: form.showPosterText,
             dedicationText: form.dedicationText.trim(),
             showOverlay: form.showMarkers,
+            mapShape: form.mapShape,
             includeCredits: form.includeCredits,
             markers: hasVisibleMarkers ? state.markers : [],
             markerIcons: hasVisibleOverlays
@@ -245,6 +246,7 @@ export function useExport() {
           showPosterText: form.showPosterText,
           dedicationText: form.dedicationText.trim(),
           showOverlay: form.showMarkers,
+          mapShape: form.mapShape,
           includeCredits: form.includeCredits,
           markers: hasVisibleMarkers ? state.markers : [],
           markerIcons: hasVisibleOverlays

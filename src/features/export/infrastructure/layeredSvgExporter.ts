@@ -8,8 +8,9 @@ import { drawMarkersOnCanvas } from "@/features/markers/infrastructure/rendering
 import type { Route } from "@/features/routes/domain/types";
 import { drawRoutesOnCanvas } from "@/features/routes/infrastructure/rendering";
 import { routeEndpointMarkerItems } from "@/features/routes/infrastructure/helpers";
-import { applyFades } from "@/features/poster/infrastructure/renderer/layers";
+import { applyFades, applyShapeMask } from "@/features/poster/infrastructure/renderer/layers";
 import { drawPosterText } from "@/features/poster/infrastructure/renderer/typography";
+import type { MapShape } from "@/features/poster/domain/mapShape";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
 import {
   waitForMapIdle,
@@ -30,6 +31,7 @@ interface LayeredSvgOptions {
   showPosterText: boolean;
   dedicationText?: string;
   showOverlay: boolean;
+  mapShape: MapShape;
   includeCredits: boolean;
   markers: MarkerItem[];
   markerIcons: MarkerIconDefinition[];
@@ -95,6 +97,7 @@ export async function createLayeredSvgBlobFromMap({
   showPosterText,
   dedicationText,
   showOverlay,
+  mapShape,
   includeCredits,
   markers,
   markerIcons,
@@ -176,7 +179,7 @@ export async function createLayeredSvgBlobFromMap({
 
     const overlayLayers: { id: string; dataUrl: string }[] = [];
 
-    if (showOverlay) {
+    if (showOverlay && mapShape === "full") {
       overlayLayers.push({
         id: "fades",
         dataUrl: canvasToDataUrl(exportWidth, exportHeight, (ctx) => {
@@ -252,6 +255,15 @@ export async function createLayeredSvgBlobFromMap({
           dataUrl: dataUrlAndRelease(markersCanvas),
         });
       }
+    }
+
+    if (mapShape !== "full") {
+      overlayLayers.push({
+        id: "shape",
+        dataUrl: canvasToDataUrl(exportWidth, exportHeight, (ctx) => {
+          applyShapeMask(ctx, exportWidth, exportHeight, mapShape, theme.ui.bg);
+        }),
+      });
     }
 
     overlayLayers.push({

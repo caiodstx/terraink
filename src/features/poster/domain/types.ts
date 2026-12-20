@@ -5,6 +5,7 @@ import type {
   MarkerProjectionInput,
 } from "@/features/markers/domain/types";
 import type { Route } from "@/features/routes/domain/types";
+import type { MapShape } from "./mapShape";
 
 export interface CanvasSize {
   width: number;
@@ -27,6 +28,7 @@ export interface ExportOptions {
   showPosterText: boolean;
   dedicationText?: string;
   showOverlay?: boolean;
+  mapShape?: MapShape;
   includeCredits?: boolean;
   markers?: MarkerItem[];
   markerIcons?: MarkerIconDefinition[];

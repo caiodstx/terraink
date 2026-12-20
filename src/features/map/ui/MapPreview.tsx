@@ -83,6 +83,8 @@ interface MapPreviewProps {
   onMove?: (center: [number, number], zoom: number) => void;
   containerStyle?: CSSProperties;
   overzoomScale?: number;
+  /** Where `center` goes, as a fraction of the height (the middle by default). */
+  centerY?: number;
 }
 
 /**
@@ -108,6 +110,7 @@ export default function MapPreview({
   onMove,
   containerStyle,
   overzoomScale = 1,
+  centerY = 0.5,
 }: MapPreviewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isSyncing = useRef(false);
@@ -126,6 +129,20 @@ export default function MapPreview({
   const onMoveRef = useRef(onMove);
   onMoveEndRef.current = onMoveEnd;
   onMoveRef.current = onMove;
+
+  const centerYRef = useRef(centerY);
+  centerYRef.current = centerY;
+
+  // Not a move by the customer: must not look up the place's name again.
+  function applyCenterY(map: maplibregl.Map) {
+    const bottom = map.getContainer().clientHeight * (1 - 2 * centerYRef.current);
+    if (Math.abs(bottom - (map.getPadding().bottom ?? 0)) < 0.5) return;
+    isSyncing.current = true;
+    map.setPadding({ top: 0, right: 0, bottom, left: 0 });
+    requestAnimationFrame(() => {
+      isSyncing.current = false;
+    });
+  }
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -163,6 +180,7 @@ export default function MapPreview({
     // dimensions are known.
     const resizeObserver = new ResizeObserver(() => {
       map.resize();
+      applyCenterY(map);
     });
     resizeObserver.observe(containerRef.current);
 
@@ -174,6 +192,10 @@ export default function MapPreview({
     // Mount once; follow-up updates are handled by effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (mapRef.current) applyCenterY(mapRef.current);
+  }, [centerY, mapRef]);
 
   useEffect(() => {
     const map = mapRef.current;

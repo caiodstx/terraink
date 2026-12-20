@@ -81,6 +81,7 @@ export function useCheckout() {
             fontFamily: form.fontFamily.trim(),
             showPosterText: form.showPosterText,
             showOverlay: form.showMarkers,
+            mapShape: form.mapShape,
             dedicationText: form.dedicationText.trim(),
             includeCredits: form.includeCredits,
           });

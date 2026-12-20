@@ -11,6 +11,7 @@ import {
 import { createDefaultMarkerSettings } from "@/features/markers/infrastructure/helpers";
 import { featuredMarkerIcons } from "@/features/markers/infrastructure/iconRegistry";
 import { clamp } from "@/shared/geo/math";
+import type { MapShape } from "../domain/mapShape";
 import type { Route, RouteDefaults } from "@/features/routes/domain/types";
 import {
   MAX_ROUTE_OPACITY,
@@ -30,6 +31,7 @@ export interface PosterForm {
   height: string;
   theme: string;
   layout: string;
+  mapShape: MapShape;
   displayCity: string;
   displayCountry: string;
   displayContinent: string;

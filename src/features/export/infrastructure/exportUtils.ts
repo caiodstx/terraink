@@ -100,7 +100,11 @@ export function resolveExportRenderParams(
   const previewWidth = Math.max(visiblePreviewWidth, 1);
   const previewHeight = Math.max(visiblePreviewHeight, 1);
 
-  const center = map.getCenter();
+  // Middle of the poster: with a map shape, the live map's own centre is higher up.
+  const center = map.unproject([
+    internalMapContainer.clientWidth / 2,
+    internalMapContainer.clientHeight / 2,
+  ]);
   const zoom = map.getZoom();
   const pitch = map.getPitch();
   const bearing = map.getBearing();

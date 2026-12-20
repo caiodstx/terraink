@@ -61,6 +61,7 @@ export const DEFAULT_FORM: PosterForm = {
   height: String(defaultLayoutHeightCm),
   theme: defaultThemeName,
   layout: defaultLayoutId,
+  mapShape: "full",
   displayCity: "Madrid",
   displayCountry: "España",
   displayContinent: "Europe",

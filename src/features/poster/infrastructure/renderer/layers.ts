@@ -1,4 +1,19 @@
 import { withAlpha } from "@/shared/utils/color";
+import { mapShapeMaskPath, type MapShape } from "../../domain/mapShape";
+
+/** Covers the map around the chosen shape with the background colour. */
+export function applyShapeMask(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  shape: MapShape,
+  color: string,
+): void {
+  const path = mapShapeMaskPath(shape, width, height);
+  if (!path) return;
+  ctx.fillStyle = color;
+  ctx.fill(new Path2D(path), "evenodd");
+}
 
 export function applyFades(
   ctx: CanvasRenderingContext2D,

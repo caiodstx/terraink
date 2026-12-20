@@ -87,7 +87,7 @@ test("the second city is framed like the first: the chosen distance from centre 
   const { secondCityView } = await import("../src/features/checkout/infrastructure/secondCityExporter");
   const distanceMeters = 4000;
   const target = { lat: 41.3874, lon: 2.1686, city: "Barcelona", country: "España" };
-  const view = secondCityView(target, { style: {} as never, distanceMeters, widthCm: 30, heightCm: 40 });
+  const view = secondCityView(target, { style: {} as never, distanceMeters, widthCm: 30, heightCm: 40, mapShape: "full" });
 
   const metersPerPx = (40_075_016.686 * Math.cos((target.lat * Math.PI) / 180)) / (512 * 2 ** view.zoom);
   expect((view.width / 2) * metersPerPx).toBeCloseTo(distanceMeters, -2);

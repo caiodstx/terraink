@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { trackEvent } from "@/core/analytics";
 import { STYLES, styleEditorPath, styleImage } from "@/data/styles";
@@ -38,6 +38,9 @@ const FRAME_CAPTION: Record<FrameChoice, string> = {
 
 export const DEFAULT_HERO_THEME = "midnight_blue";
 
+// Time each style stays on screen while the hero rotates on its own.
+const ROTATE_MS = 4500;
+
 const imageBase = (themeId: string) =>
   `/assets/examples/${styleImage(STYLES.find((s) => s.themeId === themeId) ?? STYLES[0])}`;
 
@@ -71,28 +74,54 @@ function preload(themeId: string) {
   document.body.append(picture);
 }
 
-// Each featured style on its own city and shape (src/data/styles.ts), so
-// the visitor can try the product before opening the editor. The CTA carries
+// Each featured style on its own city and shape (src/data/styles.ts), shown
+// in turn until the visitor picks one, so they can try the product before
+// opening the editor. The CTA carries
 // the chosen style and shape into /crear (readThemeParam, readShapeParam).
 export default function HeroPreview() {
   const [themeId, setThemeId] = useState(DEFAULT_HERO_THEME);
   const [previousThemeId, setPreviousThemeId] = useState<string | null>(null);
   const [loadedThemeId, setLoadedThemeId] = useState(DEFAULT_HERO_THEME);
   const [frame, setFrame] = useState<FrameChoice>("natural-wood");
+  // Rotates through the styles until the visitor picks one; hover or focus
+  // only pauses it.
+  const [autoplay, setAutoplay] = useState(true);
+  const [paused, setPaused] = useState(false);
 
   const style = STYLES.find((s) => s.themeId === themeId) ?? STYLES[0];
 
-  function selectTheme(next: string) {
-    if (next === themeId) return;
+  function showTheme(next: string) {
     setPreviousThemeId(loadedThemeId);
     setThemeId(next);
+  }
+
+  function selectTheme(next: string) {
+    setAutoplay(false);
+    if (next === themeId) return;
+    showTheme(next);
     trackEvent("landing_hero_style", { theme: next });
   }
+
+  // Re-armed when the current image loads, so each style gets its full time.
+  useEffect(() => {
+    if (!autoplay || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const index = STYLES.findIndex((s) => s.themeId === themeId);
+    const next = STYLES[(index + 1) % STYLES.length].themeId;
+    preload(next);
+    const timer = window.setTimeout(() => showTheme(next), ROTATE_MS);
+    return () => window.clearTimeout(timer);
+  }, [autoplay, paused, themeId, loadedThemeId]);
 
   const isFramed = frame !== "none";
 
   return (
-    <div className="lp-hero-preview">
+    <div
+      className="lp-hero-preview"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div className="lp-hero-stage">
         <div
           className={`lp-hero-frame${isFramed ? " is-framed" : ""}`}
@@ -134,7 +163,7 @@ export default function HeroPreview() {
       </div>
 
       <div className="lp-hero-controls">
-        <p className="lp-hero-caption" aria-live="polite">
+        <p className="lp-hero-caption" aria-live={autoplay ? "off" : "polite"}>
           {style.city.name} · {style.name} · {FRAME_CAPTION[frame]}
         </p>
 

@@ -15,8 +15,13 @@ import { preloadEditorOnIntent } from "@/editorPreload";
 import { CITIES } from "@/data/cities";
 import { GIFT_INTENTS } from "@/data/giftIntents";
 import { REVIEWS } from "@/data/reviews";
-import { STYLES } from "@/data/styles";
-import { exampleAvifSrcSet, LANDING_CARD_SIZES } from "@/shared/utils/exampleImage";
+import { STYLES, styleEditorPath, styleImage } from "@/data/styles";
+import {
+  exampleAvifSrcSet,
+  LANDING_CARD_SIZES,
+  LANDING_FEATURED_STYLE_SIZES,
+  LANDING_STYLE_SIZES,
+} from "@/shared/utils/exampleImage";
 
 const WALL_PHOTOS = [
   { image: "hero-valencia", city: "Valencia", detail: "Marco negro" },
@@ -27,7 +32,7 @@ const WALL_PHOTOS = [
 
 const STEPS = [
   { title: "Busca tu lugar", body: "Una ciudad, un pueblo, una playa: cualquier sitio del mundo." },
-  { title: "Dale tu estilo", body: "Colores, capas del mapa, texto y marco, con vista previa en directo." },
+  { title: "Dale tu estilo", body: "Colores, forma del mapa, capas, texto y marco, con vista previa en directo." },
   { title: "Te llega a casa", body: "Se imprime bajo pedido y te mandamos el seguimiento por correo." },
 ];
 
@@ -293,14 +298,17 @@ export default function LandingPage() {
         <section id="estilos" className="lp-band" aria-labelledby="estilos-title">
           <div className="lp-wrap">
             <div className="lp-section-head" data-reveal>
-              <h2 id="estilos-title">Ocho estilos para empezar</h2>
+              <h2 id="estilos-title">Nueve estilos para empezar</h2>
               <p>
-                Todos con Gijón para que compares. En el editor cambias cada
-                color, las capas del mapa y el texto a tu gusto.
+                El mapa puede ocupar todo el póster, ir en círculo o en
+                recuadro. En el editor cambias la forma, cada color, las capas
+                del mapa y el texto a tu gusto.
               </p>
             </div>
             <div className="lp-styles-grid">
-              {STYLES.map(({ slug, themeId, name, teaser }, index) => (
+              {STYLES.map((style, index) => {
+                const { slug, themeId, name, teaser } = style;
+                return (
                 <article
                   key={slug}
                   className="lp-style-card"
@@ -313,13 +321,13 @@ export default function LandingPage() {
                     <picture>
                       <source
                         type="image/avif"
-                        srcSet={exampleAvifSrcSet(`/assets/examples/gijon-${themeId}`)}
-                        sizes={LANDING_CARD_SIZES}
+                        srcSet={exampleAvifSrcSet(`/assets/examples/${styleImage(style)}`)}
+                        sizes={index === 0 ? LANDING_FEATURED_STYLE_SIZES : LANDING_STYLE_SIZES}
                       />
-                      <source srcSet={`/assets/examples/gijon-${themeId}.webp`} type="image/webp" />
+                      <source srcSet={`/assets/examples/${styleImage(style)}.webp`} type="image/webp" />
                       <img
-                        src={`/assets/examples/gijon-${themeId}.jpg`}
-                        alt={`Póster de mapa de Gijón, estilo ${name}`}
+                        src={`/assets/examples/${styleImage(style)}.jpg`}
+                        alt={`Póster de mapa de ${style.city.name}, estilo ${name}`}
                         width={900}
                         height={1200}
                         loading="lazy"
@@ -334,7 +342,7 @@ export default function LandingPage() {
                       <p>{teaser}</p>
                     </div>
                     <Link
-                      to={`/crear?theme=${themeId}`}
+                      to={styleEditorPath(style)}
                       className="lp-link lp-link--muted"
                       aria-label={`Usar el estilo ${name}`}
                       onClick={() => trackEvent("landing_style_use", { theme: themeId })}
@@ -343,7 +351,8 @@ export default function LandingPage() {
                     </Link>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

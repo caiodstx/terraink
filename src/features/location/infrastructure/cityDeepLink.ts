@@ -1,3 +1,5 @@
+import type { MapShape } from "@/features/poster/domain/mapShape";
+
 export interface CityDeepLink {
   lat: number;
   lon: number;
@@ -31,6 +33,13 @@ export function readCityDeepLink(): CityDeepLink | null {
 // The city deep link above already carries its own theme; this covers the
 // case where only the style was chosen and location still comes from
 // geolocation / the startup modal as usual.
+// Map shape from a style example link (/crear?theme=realistic&shape=circle),
+// so the editor opens looking like the example that was clicked.
+export function readShapeParam(): MapShape | null {
+  const shape = new URLSearchParams(window.location.search).get("shape");
+  return shape === "full" || shape === "circle" || shape === "frame" ? shape : null;
+}
+
 export function readThemeParam(): string | null {
   const theme = new URLSearchParams(window.location.search).get("theme");
   return theme && /^[a-z0-9_]{1,40}$/.test(theme) ? theme : null;

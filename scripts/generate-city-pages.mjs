@@ -13,7 +13,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { CITIES } from "../src/data/cities.ts";
 import { GIFT_INTENTS } from "../src/data/giftIntents.ts";
-import { STYLES } from "../src/data/styles.ts";
+import { STYLES, styleImage } from "../src/data/styles.ts";
 import EXAMPLE_IMAGE_SIZES from "../src/data/exampleImages.json" with { type: "json" };
 import { exampleAvifSrcSet, SEO_PREVIEW_SIZES } from "../src/shared/utils/exampleImage.ts";
 
@@ -629,18 +629,19 @@ ${gift.slug === "regalo-navidad" ? christmasLateSection() : ""}${gift.slug === "
 // A curated subset of the editor's ~27 named themes (src/data/styles.ts)
 // gets its own SEO page + a deep-link that pre-selects the theme — same
 // pattern as pageHtml()/giftPageHtml(), preview image from
-// render-style-examples.mjs (all 8 rendered on Gijón, so the deep-link
-// below starts there too — it's literally the same render they're
-// looking at, not a different city than the preview implies).
+// render-style-examples.mjs (each style on its own city and shape, so the
+// deep-link below starts on that same city and shape — the same render
+// they're looking at).
 function stylePageHtml(style) {
   const canonical = `${SITE_URL}/estilo/${style.slug}/`;
-  const ogImage = `${SITE_URL}/assets/examples/gijon-${style.themeId}.jpg`;
+  const ogImage = `${SITE_URL}/assets/examples/${styleImage(style)}.jpg`;
   const editorUrl = `/crear?${new URLSearchParams({
-    lat: "43.5322",
-    lon: "-5.6611",
-    city: "Gijón",
+    lat: String(style.city.lat),
+    lon: String(style.city.lon),
+    city: style.city.name,
     country: "España",
     theme: style.themeId,
+    shape: style.shape,
   })}`.replace(/&/g, "&amp;");
   const otherStyles = STYLES.filter((s) => s.slug !== style.slug);
 
@@ -719,7 +720,7 @@ function stylePageHtml(style) {
       </section>
 
       <div class="seo-preview">
-        ${previewPicture(`gijon-${style.themeId}`, style.title)}
+        ${previewPicture(styleImage(style), `${style.title}: ${style.city.name}`)}
       </div>
 
       <section class="seo-why">

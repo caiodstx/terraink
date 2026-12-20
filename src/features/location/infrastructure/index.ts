@@ -10,5 +10,6 @@ export {
 export {
   readCityDeepLink,
   readThemeParam,
+  readShapeParam,
   type CityDeepLink,
 } from "./cityDeepLink";

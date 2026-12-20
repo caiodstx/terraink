@@ -34,8 +34,8 @@ const manifestPath = join(manifestDir, "manifest.json");
 
 const EDITOR_ENTRY = "src/EditorRoute.tsx";
 const EDITOR_CHUNK_NAME = "EditorRoute";
-// Default hero theme (DEFAULT_HERO_THEME in HeroPreview.tsx).
-const HERO_IMAGE = "/assets/examples/gijon-midnight_blue";
+// Default hero theme (DEFAULT_HERO_THEME in HeroPreview.tsx), named by styleImage() in src/data/styles.ts.
+const HERO_IMAGE = "/assets/examples/estilo-midnight-blue";
 // Placeholder comment in index.html, early in <head>, swapped per file.
 const ROUTE_PRELOADS_MARKER = /<!-- route-preloads:[\s\S]*?-->/;
 

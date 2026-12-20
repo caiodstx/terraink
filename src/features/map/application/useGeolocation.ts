@@ -9,6 +9,7 @@ import { GEOLOCATION_TIMEOUT_MS } from "@/features/map/infrastructure";
 import {
   readCityDeepLink,
   readThemeParam,
+  readShapeParam,
 } from "@/features/location/infrastructure";
 import { themeNames } from "@/features/theme/infrastructure/themeRepository";
 import type { PosterAction } from "@/features/poster/application/posterReducer";
@@ -27,6 +28,9 @@ export function useGeolocation(dispatch: React.Dispatch<PosterAction>) {
     // Coming back from a cancelled Stripe checkout: PosterProvider already
     // restored the saved design — don't move it to the user's location.
     if (isRestoringDesign()) return;
+
+    const shape = readShapeParam();
+    if (shape) dispatch({ type: "SET_FIELD", name: "mapShape", value: shape });
 
     const deepLink = readCityDeepLink();
     if (deepLink) {

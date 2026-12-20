@@ -1,63 +1,65 @@
-// Renders the same city (Gijón) in every curated style from
-// src/data/styles.ts — used both by the landing's "Un mapa, infinitos
-// estilos" row (3 of them) and by each /estilo/<slug> SEO page's preview
-// image (all 8, generate-city-pages.mjs). Same real render pipeline as
-// render-city-posters.mjs, just with a fixed city and a `theme` deep-link
-// param instead of one render per city (see cityDeepLink.ts /
-// useGeolocation.ts for how `theme` is read).
+// Renders each curated style from src/data/styles.ts on its own city and
+// shape (StyleIntent.city / .shape) — used both by the landing's style grid
+// and hero and by each /estilo/<slug> SEO page's preview image
+// (generate-city-pages.mjs). Same real render pipeline as
+// render-city-posters.mjs, through the editor's city deep link plus `theme`
+// and `shape` (see cityDeepLink.ts / useGeolocation.ts).
 //
 // Requires `bun run dev` running locally first, same as render-city-posters.
 // Run: bun run render:styles
 //
-// Output: assets-src/examples/gijon-<theme>.png — same flat directory
+// Output: assets-src/examples/estilo-<slug>.png — same flat directory
 // process-examples.mjs already reads, so `bun run process:examples`
-// picks these up with no changes needed there.
+// picks these up with no changes needed there. Existing files are kept.
 import puppeteer from "puppeteer-core";
 import { writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { STYLES } from "../src/data/styles.ts";
+import { STYLES, styleImage } from "../src/data/styles.ts";
 
 const CHROME_PATH =
   process.env.CHROME_PATH ?? "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const OUT_DIR = new URL("../assets-src/examples/", import.meta.url).pathname.replace(/^\/([A-Za-z]):/, "$1:");
 const DEV_SERVER = process.env.DEV_SERVER_URL ?? "http://localhost:5173";
-
-const CITY = { name: "Gijón", lat: 43.5322, lon: -5.6611 };
-const THEMES = STYLES.map((s) => s.themeId);
+// Renders at the same time, each in its own browser: a page in a background
+// tab of a shared browser stops updating and exported the starting design.
+const PARALLEL = 3;
 
 mkdirSync(OUT_DIR, { recursive: true });
 
-console.log(`Rendering ${CITY.name} in ${THEMES.length} themes from ${DEV_SERVER}...`);
-const browser = await puppeteer.launch({
-  executablePath: CHROME_PATH,
-  headless: true,
-  args: ["--no-sandbox"],
-});
+console.log(`Rendering ${STYLES.length} styles from ${DEV_SERVER}...`);
 
 let done = 0;
 let failed = 0;
 
-for (const theme of THEMES) {
-  const outPath = `${OUT_DIR}gijon-${theme}.png`;
+async function render(browser, style) {
+  const name = styleImage(style);
+  const outPath = `${OUT_DIR}${name}.png`;
   if (existsSync(outPath)) {
     done++;
-    continue;
+    return;
   }
 
   const page = await browser.newPage();
   await page.setViewport({ width: 1400, height: 1000 });
   try {
     const url = `${DEV_SERVER}/crear?${new URLSearchParams({
-      lat: String(CITY.lat),
-      lon: String(CITY.lon),
-      city: CITY.name,
+      lat: String(style.city.lat),
+      lon: String(style.city.lon),
+      city: style.city.name,
       country: "España",
-      theme,
+      theme: style.themeId,
+      shape: style.shape,
     })}`;
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+    // The export helper appears before the link's city and style reach the
+    // poster text; exporting then printed the starting design (Madrid).
     await page.waitForFunction(
-      () => typeof window.mapagramaExportFullAsync === "function",
-      { timeout: 20000 },
+      (city) =>
+        typeof window.mapagramaExportFullAsync === "function" &&
+        document.querySelector("input")?.value === `${city}, España`,
+      { timeout: 50000 },
+      style.city.name,
     );
+    await new Promise((resolve) => setTimeout(resolve, 2000));
 
     const dataUrl = await page.evaluate(async () => window.mapagramaExportFullAsync("png"));
     if (!dataUrl) throw new Error("no data returned");
@@ -65,14 +67,26 @@ for (const theme of THEMES) {
     const buffer = Buffer.from(dataUrl.split(",")[1], "base64");
     writeFileSync(outPath, buffer);
     done++;
-    console.log(`[ok ${done}/${THEMES.length}] gijon-${theme} (${(buffer.length / 1024).toFixed(0)}KB)`);
+    console.log(`[ok ${done}/${STYLES.length}] ${name} (${(buffer.length / 1024).toFixed(0)}KB)`);
   } catch (err) {
     failed++;
-    console.log(`[FAIL] gijon-${theme}: ${err.message}`);
+    console.log(`[FAIL] ${name}: ${err.message}`);
   } finally {
     await page.close();
   }
 }
 
-await browser.close();
-console.log(`\nDone. ok=${done} failed=${failed} total=${THEMES.length}`);
+const queue = [...STYLES];
+await Promise.all(
+  Array.from({ length: PARALLEL }, async () => {
+    const browser = await puppeteer.launch({
+      executablePath: CHROME_PATH,
+      headless: true,
+      args: ["--no-sandbox"],
+    });
+    while (queue.length) await render(browser, queue.shift());
+    await browser.close();
+  }),
+);
+
+console.log(`\nDone. ok=${done} failed=${failed} total=${STYLES.length}`);

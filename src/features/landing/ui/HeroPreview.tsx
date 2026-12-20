@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { trackEvent } from "@/core/analytics";
-import { STYLES } from "@/data/styles";
+import { STYLES, styleEditorPath, styleImage } from "@/data/styles";
 import { FRAME_TEXTURE_URL } from "@/features/checkout/domain/frameAssets";
 import type { FrameColor } from "@/features/checkout/domain/types";
 import { exampleAvifSrcSet, HERO_IMAGE_SIZES } from "@/shared/utils/exampleImage";
@@ -10,6 +10,7 @@ import SegmentedControl from "./SegmentedControl";
 // Background + main-road colour of each featured theme (from
 // src/data/themes.json), drawn as a two-tone swatch.
 export const STYLE_SWATCH: Record<string, [string, string]> = {
+  realistic: ["#F5F1E7", "#6FB4DD"],
   midnight_blue: ["#0A1628", "#C99C37"],
   terracotta: ["#F5EDE4", "#A0522D"],
   carrara: ["#F4F1EA", "#3A3631"],
@@ -37,7 +38,8 @@ const FRAME_CAPTION: Record<FrameChoice, string> = {
 
 export const DEFAULT_HERO_THEME = "midnight_blue";
 
-const imageBase = (themeId: string) => `/assets/examples/gijon-${themeId}`;
+const imageBase = (themeId: string) =>
+  `/assets/examples/${styleImage(STYLES.find((s) => s.themeId === themeId) ?? STYLES[0])}`;
 
 // AVIF in three widths (the hero is 290 CSS px at most), WebP for browsers
 // without AVIF. scripts/prerender-landing.mjs preloads the default theme
@@ -69,9 +71,9 @@ function preload(themeId: string) {
   document.body.append(picture);
 }
 
-// The same Gijón map rendered in each of the 8 featured styles, so the
-// visitor can try the product before opening the editor. The CTA carries
-// the chosen style into /crear (?theme=…, see readThemeParam).
+// Each featured style on its own city and shape (src/data/styles.ts), so
+// the visitor can try the product before opening the editor. The CTA carries
+// the chosen style and shape into /crear (readThemeParam, readShapeParam).
 export default function HeroPreview() {
   const [themeId, setThemeId] = useState(DEFAULT_HERO_THEME);
   const [previousThemeId, setPreviousThemeId] = useState<string | null>(null);
@@ -121,7 +123,7 @@ export default function HeroPreview() {
                 height={1200}
                 // React 18 doesn't know fetchPriority; pass the raw attribute.
                 {...{ fetchpriority: "high" }}
-                alt={`Póster de mapa de Gijón en estilo ${style.name}`}
+                alt={`Póster de mapa de ${style.city.name} en estilo ${style.name}`}
                 onLoad={() => {
                   setLoadedThemeId(themeId);
                 }}
@@ -133,7 +135,7 @@ export default function HeroPreview() {
 
       <div className="lp-hero-controls">
         <p className="lp-hero-caption" aria-live="polite">
-          Gijón · {style.name} · {FRAME_CAPTION[frame]}
+          {style.city.name} · {style.name} · {FRAME_CAPTION[frame]}
         </p>
 
         <div className="lp-swatches" role="group" aria-label="Estilo del mapa">
@@ -168,7 +170,7 @@ export default function HeroPreview() {
         />
 
         <Link
-          to={`/crear?theme=${themeId}`}
+          to={styleEditorPath(style)}
           className="lp-link"
           onClick={() => trackEvent("landing_hero_style_cta", { theme: themeId })}
         >

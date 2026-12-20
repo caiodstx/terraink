@@ -731,8 +731,15 @@ html:has(.landing-page) #root {
 
 @media (min-width: 1024px) {
   .lp-styles-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 44px 28px;
+  }
+}
+
+/* Nine styles: on two columns the first one (the newest) takes a full row. */
+@media (max-width: 1023px) {
+  .lp-style-card:first-child {
+    grid-column: 1 / -1;
   }
 }
 

@@ -8,6 +8,8 @@
 // this isn't about creating new presets, it's about which ones get a
 // dedicated marketing page and get featured as quick-start options.
 // `themeId` must match an id in one of those two files.
+import type { MapShape } from "../features/poster/domain/mapShape";
+
 export interface StyleIntent {
   slug: string;
   themeId: string;
@@ -17,11 +19,36 @@ export interface StyleIntent {
   description: string;
   pitch: string;
   teaser: string;
+  /** City and shape of the example image (render-style-examples.mjs) and of the editor link on /estilo/<slug>. */
+  city: { name: string; lat: number; lon: number };
+  shape: MapShape;
 }
+
+/** Example image name in public/assets/examples/, without extension. */
+export const styleImage = (style: StyleIntent) => `estilo-${style.slug}`;
+
+/** Editor link that starts with this style and shape (readThemeParam, readShapeParam). */
+export const styleEditorPath = (style: StyleIntent) => `/crear?theme=${style.themeId}&shape=${style.shape}`;
 
 export const STYLES: StyleIntent[] = [
   {
+    slug: "realista",
+    themeId: "realistic",
+    name: "Realista",
+    title: "Póster de mapa estilo Realista",
+    metaTitle: "Póster de mapa estilo Realista (mar azul y parques verdes) | Mapagrama",
+    description:
+      "Los colores de un mapa de verdad: el mar y los ríos en azul, los parques y el monte en verde y las playas en arena, sobre papel claro. Personalízalo con tu ciudad.",
+    pitch:
+      "El mar es azul, los parques son verdes y la playa tiene color de arena, como en los mapas de siempre pero con el trazo limpio de Mapagrama. Luce sobre todo en ciudades con costa, río o monte, y en círculo, con la dedicatoria debajo, queda especialmente bonito.",
+    teaser: "Mar azul, parques verdes y playas de arena.",
+    city: { name: "San Sebastián", lat: 43.3183, lon: -1.9812 },
+    shape: "circle",
+  },
+  {
     slug: "midnight-blue",
+    city: { name: "Barcelona", lat: 41.3874, lon: 2.1686 },
+    shape: "full",
     themeId: "midnight_blue",
     name: "Midnight Blue",
     title: "Póster de mapa estilo Midnight Blue",
@@ -34,6 +61,8 @@ export const STYLES: StyleIntent[] = [
   },
   {
     slug: "terracota",
+    city: { name: "Sevilla", lat: 37.3891, lon: -5.9845 },
+    shape: "circle",
     themeId: "terracotta",
     name: "Terracota",
     title: "Póster de mapa estilo Terracota",
@@ -46,6 +75,8 @@ export const STYLES: StyleIntent[] = [
   },
   {
     slug: "carrara",
+    city: { name: "Madrid", lat: 40.4168, lon: -3.7038 },
+    shape: "frame",
     themeId: "carrara",
     name: "Carrara",
     title: "Póster de mapa estilo Carrara",
@@ -58,6 +89,8 @@ export const STYLES: StyleIntent[] = [
   },
   {
     slug: "noir",
+    city: { name: "Bilbao", lat: 43.263, lon: -2.935 },
+    shape: "full",
     themeId: "noir",
     name: "Noir",
     title: "Póster de mapa estilo Noir",
@@ -70,6 +103,8 @@ export const STYLES: StyleIntent[] = [
   },
   {
     slug: "bosque",
+    city: { name: "Granada", lat: 37.1773, lon: -3.5986 },
+    shape: "circle",
     themeId: "forest",
     name: "Bosque",
     title: "Póster de mapa estilo Bosque",
@@ -82,6 +117,8 @@ export const STYLES: StyleIntent[] = [
   },
   {
     slug: "oceano",
+    city: { name: "A Coruña", lat: 43.3623, lon: -8.4115 },
+    shape: "full",
     themeId: "ocean",
     name: "Océano",
     title: "Póster de mapa estilo Océano",
@@ -94,6 +131,8 @@ export const STYLES: StyleIntent[] = [
   },
   {
     slug: "atardecer",
+    city: { name: "Málaga", lat: 36.7213, lon: -4.4214 },
+    shape: "frame",
     themeId: "sunset",
     name: "Atardecer",
     title: "Póster de mapa estilo Atardecer",
@@ -106,6 +145,8 @@ export const STYLES: StyleIntent[] = [
   },
   {
     slug: "blueprint",
+    city: { name: "Zaragoza", lat: 41.6488, lon: -0.8891 },
+    shape: "full",
     themeId: "blueprint",
     name: "Blueprint",
     title: "Póster de mapa estilo Blueprint",

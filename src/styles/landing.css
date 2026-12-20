@@ -459,12 +459,41 @@ html:has(.landing-page) #root {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity var(--dur-layout) var(--ease-out);
 }
 
 .lp-hero-img.is-under,
 .lp-hero-img.is-loaded {
   opacity: 1;
+}
+
+/* An animation, not a transition: a preloaded image is marked loaded in
+   the same frame it is added, before any opacity: 0 was drawn, so a
+   transition would never run and the swap would be a hard cut. */
+.lp-hero-img.is-loaded {
+  animation: lp-hero-fade-in var(--dur-layout) var(--ease-out) both;
+}
+
+/* While the hero rotates on its own, the old poster fades out and the new
+   one fades in just behind it, so two titles never overlap at full
+   strength. A swatch click keeps the quick fade above. */
+.lp-hero-poster.is-rotating .lp-hero-img.is-loaded {
+  animation: lp-hero-fade-in 900ms ease-in-out 350ms both;
+}
+
+.lp-hero-poster.is-rotating .lp-hero-img.is-under {
+  animation: lp-hero-fade-out 600ms ease-in both;
+}
+
+@keyframes lp-hero-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lp-hero-fade-out {
+  to {
+    opacity: 0;
+  }
 }
 
 .lp-hero-img.is-under {

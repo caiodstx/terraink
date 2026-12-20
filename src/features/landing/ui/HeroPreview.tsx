@@ -39,7 +39,7 @@ const FRAME_CAPTION: Record<FrameChoice, string> = {
 export const DEFAULT_HERO_THEME = "midnight_blue";
 
 // Time each style stays on screen while the hero rotates on its own.
-const ROTATE_MS = 4500;
+const ROTATE_MS = 7000;
 
 const imageBase = (themeId: string) =>
   `/assets/examples/${styleImage(STYLES.find((s) => s.themeId === themeId) ?? STYLES[0])}`;
@@ -131,7 +131,7 @@ export default function HeroPreview() {
               : undefined
           }
         >
-          <div className="lp-hero-poster">
+          <div className={`lp-hero-poster${rotating ? " is-rotating" : ""}`}>
             {previousThemeId && previousThemeId !== themeId ? (
               <picture key={`prev-${previousThemeId}`}>
                 <HeroSource themeId={previousThemeId} />

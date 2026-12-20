@@ -160,51 +160,49 @@ export default function HeroPreview() {
             </picture>
           </div>
         </div>
+        {/* WCAG 2.2.2: anything that moves on its own for more than 5 s
+            needs a visible way to stop it. Hidden under reduced motion,
+            where it never moves (landing.css). */}
+        <div className="lp-hero-timer">
+          <button
+            type="button"
+            className="lp-hero-play"
+            aria-label={autoplay ? "Pausar" : "Reproducir"}
+            title={autoplay ? "Pausar" : "Reproducir"}
+            onClick={() => setAutoplay(!autoplay)}
+          >
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              {autoplay ? (
+                <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />
+              ) : (
+                <path d="M3 1.2v9.6L10.6 6z" />
+              )}
+            </svg>
+          </button>
+          {/* The fill is the timer: its animation's end moves to the next
+              style, so pausing it pauses both and play resumes where it
+              was. It starts once the current image has loaded, so each
+              style gets its full time. */}
+          <span className="lp-hero-progress" aria-hidden="true">
+            {!reducedMotion && loadedThemeId === themeId ? (
+              <span
+                key={themeId}
+                className="lp-hero-progress-fill"
+                style={{
+                  animationDuration: `${ROTATE_MS}ms`,
+                  animationPlayState: paused || !autoplay ? "paused" : "running",
+                }}
+                onAnimationEnd={() => showTheme(nextThemeId)}
+              />
+            ) : null}
+          </span>
+        </div>
       </div>
 
       <div className="lp-hero-controls">
-        <div className="lp-hero-status">
-          <p className="lp-hero-caption" aria-live={autoplay ? "off" : "polite"}>
-            {style.city.name} en {style.name}, {FRAME_CAPTION[frame]}
-          </p>
-          {/* WCAG 2.2.2: anything that moves on its own for more than 5 s
-              needs a visible way to stop it. Hidden under reduced motion,
-              where it never moves (landing.css). */}
-          <div className="lp-hero-timer">
-            <button
-              type="button"
-              className="lp-hero-play"
-              aria-label={autoplay ? "Pausar" : "Reproducir"}
-              title={autoplay ? "Pausar" : "Reproducir"}
-              onClick={() => setAutoplay(!autoplay)}
-            >
-              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-                {autoplay ? (
-                  <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />
-                ) : (
-                  <path d="M3 1.2v9.6L10.6 6z" />
-                )}
-              </svg>
-            </button>
-            {/* The fill is the timer: its animation's end moves to the next
-                style, so pausing it pauses both and play resumes where it
-                was. It starts once the current image has loaded, so each
-                style gets its full time. */}
-            <span className="lp-hero-progress" aria-hidden="true">
-              {!reducedMotion && loadedThemeId === themeId ? (
-                <span
-                  key={themeId}
-                  className="lp-hero-progress-fill"
-                  style={{
-                    animationDuration: `${ROTATE_MS}ms`,
-                    animationPlayState: paused || !autoplay ? "paused" : "running",
-                  }}
-                  onAnimationEnd={() => showTheme(nextThemeId)}
-                />
-              ) : null}
-            </span>
-          </div>
-        </div>
+        <p className="lp-hero-caption" aria-live={autoplay ? "off" : "polite"}>
+          {style.city.name} en {style.name}, {FRAME_CAPTION[frame]}
+        </p>
 
         <div className="lp-swatches" role="group" aria-label="Estilo del mapa">
           {STYLES.map(({ themeId: id, name }) => {

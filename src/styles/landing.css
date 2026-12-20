@@ -382,6 +382,7 @@ html:has(.landing-page) #root {
 }
 
 .lp-hero-stage {
+  position: relative;
   display: grid;
   place-items: center;
   padding: clamp(24px, 3.4vw, 40px) 20px;
@@ -480,18 +481,9 @@ html:has(.landing-page) #root {
     grid-template-columns: 1fr auto;
     align-items: center;
   }
-  .lp-hero-status {
+  .lp-hero-caption {
     grid-column: 1 / -1;
   }
-}
-
-/* Caption on the left, play/pause and the time left on the right. */
-.lp-hero-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  justify-self: stretch;
-  gap: 14px;
 }
 
 .lp-hero-caption {
@@ -499,11 +491,15 @@ html:has(.landing-page) #root {
   font-size: 13px;
 }
 
+/* Play/pause and the time left, in the bottom-right corner of the stage,
+   clear of the poster. */
 .lp-hero-timer {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
   display: flex;
-  flex-shrink: 0;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .lp-hero-play {
@@ -535,7 +531,7 @@ html:has(.landing-page) #root {
   height: 4px;
   overflow: hidden;
   border-radius: 2px;
-  background: var(--lp-line);
+  background: var(--lp-line-strong);
 }
 
 .lp-hero-progress-fill {

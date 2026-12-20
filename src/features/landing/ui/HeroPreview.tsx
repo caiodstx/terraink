@@ -87,8 +87,14 @@ export default function HeroPreview() {
   // only pauses it.
   const [autoplay, setAutoplay] = useState(true);
   const [paused, setPaused] = useState(false);
+  // No window during prerender (entry-server.tsx); the client renders anew.
+  const [reducedMotion] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   const style = STYLES.find((s) => s.themeId === themeId) ?? STYLES[0];
+  const nextThemeId = STYLES[(STYLES.indexOf(style) + 1) % STYLES.length].themeId;
+  const rotating = autoplay && !reducedMotion;
 
   function showTheme(next: string) {
     setPreviousThemeId(loadedThemeId);
@@ -102,15 +108,9 @@ export default function HeroPreview() {
     trackEvent("landing_hero_style", { theme: next });
   }
 
-  // Re-armed when the current image loads, so each style gets its full time.
   useEffect(() => {
-    if (!autoplay || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const index = STYLES.findIndex((s) => s.themeId === themeId);
-    const next = STYLES[(index + 1) % STYLES.length].themeId;
-    preload(next);
-    const timer = window.setTimeout(() => showTheme(next), ROTATE_MS);
-    return () => window.clearTimeout(timer);
-  }, [autoplay, paused, themeId, loadedThemeId]);
+    if (rotating) preload(nextThemeId);
+  }, [rotating, nextThemeId]);
 
   const isFramed = frame !== "none";
 
@@ -160,6 +160,21 @@ export default function HeroPreview() {
             </picture>
           </div>
         </div>
+        {/* The progress line is the timer: its animation's end moves to the
+            next style, so pausing it pauses both. It starts once the current
+            image has loaded, so each style gets its full time. */}
+        {rotating && loadedThemeId === themeId ? (
+          <span
+            key={themeId}
+            className="lp-hero-progress"
+            aria-hidden="true"
+            style={{
+              animationDuration: `${ROTATE_MS}ms`,
+              animationPlayState: paused ? "paused" : "running",
+            }}
+            onAnimationEnd={() => showTheme(nextThemeId)}
+          />
+        ) : null}
       </div>
 
       <div className="lp-hero-controls">

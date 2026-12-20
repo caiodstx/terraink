@@ -26,7 +26,7 @@ const tabs: {
 }[] = [
   { id: "location", label: "Ubicación", Icon: LocationIcon },
   { id: "theme", label: "Estilo", Icon: ThemeIcon },
-  { id: "layout", label: "Tamaño", Icon: LayoutIcon },
+  { id: "layout", label: "Formato", Icon: LayoutIcon },
   { id: "style", label: "Texto", Icon: StyleIcon },
   { id: "layers", label: "Capas", Icon: LayersIcon },
   { id: "markers", label: "Marcadores", Icon: MarkersIcon },

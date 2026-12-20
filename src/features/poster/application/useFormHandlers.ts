@@ -1,3 +1,4 @@
+import type { MapShape } from "@/features/poster/domain/mapShape";
 import { useCallback } from "react";
 import { usePosterContext } from "../ui/PosterContext";
 import { clamp } from "@/shared/geo/math";
@@ -139,6 +140,13 @@ export function useFormHandlers() {
     [dispatch],
   );
 
+  const handleShapeChange = useCallback(
+    (shape: MapShape) => {
+      dispatch({ type: "SET_FIELD", name: "mapShape", value: shape });
+    },
+    [dispatch],
+  );
+
   const handleColorChange = useCallback(
     (key: string, value: string) => {
       dispatch({ type: "SET_COLOR", key, value });
@@ -187,6 +195,7 @@ export function useFormHandlers() {
     handleNumericFieldBlur,
     handleThemeChange,
     handleLayoutChange,
+    handleShapeChange,
     handleColorChange,
     handleResetColors,
     handleLocationSelect,

@@ -15,6 +15,8 @@ export interface ThemeRoadColors {
 export interface ThemeMapColors {
   land: string;
   landcover: string;
+  /** Own colour for some kinds of land (OpenMapTiles classes: sand, wood…); the rest use `landcover`. */
+  landcoverByClass?: Record<string, string>;
   water: string;
   waterway: string;
   parks: string;

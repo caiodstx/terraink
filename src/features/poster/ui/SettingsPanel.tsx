@@ -48,7 +48,7 @@ const accordionSections: {
 }[] = [
   { id: "location", label: "Ubicación", Icon: LocationIcon },
   { id: "theme", label: "Estilo", Icon: ThemeIcon },
-  { id: "layout", label: "Tamaño", Icon: LayoutIcon },
+  { id: "layout", label: "Formato", Icon: LayoutIcon },
   { id: "layers", label: "Capas", Icon: LayersIcon },
   { id: "markers", label: "Marcadores", Icon: MarkersIcon },
   { id: "routes", label: "Rutas", Icon: RouteIcon },
@@ -66,6 +66,7 @@ export default function SettingsPanel({
     handleNumericFieldBlur,
     handleThemeChange,
     handleLayoutChange,
+    handleShapeChange,
     handleColorChange,
     handleResetColors,
     handleLocationSelect,
@@ -164,6 +165,7 @@ export default function SettingsPanel({
                 form={state.form}
                 onThemeChange={handleThemeChange}
                 onLayoutChange={handleLayoutChange}
+                onShapeChange={handleShapeChange}
                 selectedTheme={selectedTheme}
                 themeOptions={themeOptions}
                 layoutGroups={layoutGroups}
@@ -197,6 +199,7 @@ export default function SettingsPanel({
                 form={state.form}
                 onThemeChange={handleThemeChange}
                 onLayoutChange={handleLayoutChange}
+                onShapeChange={handleShapeChange}
                 selectedTheme={selectedTheme}
                 themeOptions={themeOptions}
                 layoutGroups={layoutGroups}

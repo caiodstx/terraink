@@ -298,7 +298,9 @@ export function generateMapStyle(
         type: "fill" as const,
         layout: { visibility: includeLandcover ? ("visible" as const) : ("none" as const) },
         paint: {
-          "fill-color": theme.map.landcover,
+          "fill-color": theme.map.landcoverByClass
+            ? (["match", ["get", "class"], ...Object.entries(theme.map.landcoverByClass).flat(), theme.map.landcover] as any)
+            : theme.map.landcover,
           "fill-opacity": 0.7,
         },
       },

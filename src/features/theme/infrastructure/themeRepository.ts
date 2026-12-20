@@ -108,6 +108,7 @@ const referenceAliases: Record<string, string> = {
 };
 
 const preferredThemeOrder = [
+  "realistic",
   "carrara",
   "blush",
   "sandstone",
@@ -213,6 +214,8 @@ function normalizeTheme(themeInput: unknown): ResolvedTheme {
     resolveByCandidates(theme, themeColorLookup["map.landcover"]) ||
     blendHex(land, parks, 0.35);
 
+  const landcoverByClass = getPathValue(theme, "map.landcoverByClass");
+
   const roadMajor =
     resolveByCandidates(theme, themeColorLookup["map.roads.major"]) || uiText;
   const roadMinorHigh =
@@ -257,6 +260,9 @@ function normalizeTheme(themeInput: unknown): ResolvedTheme {
     map: {
       land,
       landcover,
+      ...(isObject(landcoverByClass)
+        ? { landcoverByClass: landcoverByClass as Record<string, string> }
+        : {}),
       water,
       waterway,
       parks,

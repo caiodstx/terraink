@@ -1,5 +1,38 @@
 {
   "themes": {
+    "realistic": {
+      "name": "Realista",
+      "description": "Agua azul, parques verdes y playas de arena sobre papel claro",
+      "ui": {
+        "bg": "#FAF7F0",
+        "text": "#2B3A42"
+      },
+      "map": {
+        "land": "#F5F1E7",
+        "landcover": "#9CC98A",
+        "landcoverByClass": {
+          "sand": "#EBD594",
+          "wood": "#7DB06C",
+          "farmland": "#E6E3BE",
+          "rock": "#D6D0C4",
+          "ice": "#EAF3F7"
+        },
+        "water": "#86BDDB",
+        "waterway": "#86BDDB",
+        "parks": "#CFE3BE",
+        "buildings": "#E0D6C6",
+        "aeroway": "#DAD6DC",
+        "rail": "#8D8A86",
+        "roads": {
+          "major": "#7E7568",
+          "minor_high": "#968D80",
+          "minor_mid": "#AFA698",
+          "minor_low": "#BDB5A8",
+          "path": "#CEC7BB",
+          "outline": "#FBF9F4"
+        }
+      }
+    },
     "carrara": {
       "name": "Carrara",
       "description": "Mármol blanco: piedra clara con vetas grafito suaves",

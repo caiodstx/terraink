@@ -12,6 +12,8 @@ import {
   buildDynamicColorChoices,
   createFallbackThemeOption,
 } from "@/features/theme/domain/colorSuggestions";
+import type { MapShape } from "@/features/poster/domain/mapShape";
+import MapShapePicker from "@/features/poster/ui/MapShapePicker";
 import LayoutCard from "@/features/layout/ui/LayoutCard";
 import ColorPicker from "@/features/theme/ui/ColorPicker";
 import ThemeColorEditor from "@/features/theme/ui/ThemeColorEditor";
@@ -24,6 +26,7 @@ const FALLBACK_COLOR = "#000000";
 interface MapSettingsForm {
   theme: string;
   layout: string;
+  mapShape: MapShape;
   width: string;
   height: string;
   distance: string;
@@ -43,6 +46,7 @@ interface MapSettingsSectionProps {
   form: MapSettingsForm;
   onThemeChange: (themeId: string) => void;
   onLayoutChange: (layoutId: string) => void;
+  onShapeChange: (shape: MapShape) => void;
   selectedTheme: ResolvedTheme;
   themeOptions: ThemeOption[];
   layoutGroups: LayoutGroup[];
@@ -57,6 +61,7 @@ export default function MapSettingsSection({
   form,
   onThemeChange,
   onLayoutChange,
+  onShapeChange,
   selectedTheme,
   themeOptions,
   layoutGroups,
@@ -354,6 +359,9 @@ export default function MapSettingsSection({
       </div>
 
       <div className="map-settings-layout-part">
+        <h2>Forma</h2>
+        <MapShapePicker selected={form.mapShape} onSelect={onShapeChange} />
+
         <h2>Tamaño</h2>
         <div className="layout-summary-head">
           <div className="layout-summary-copy">

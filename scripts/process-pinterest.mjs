@@ -17,8 +17,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_DIR = join(ROOT, "assets-src", "pinterest");
 const OUT_DIR = join(ROOT, "assets-src", "pinterest-final");
-const TARGET_WIDTH = 1000;
-const FOLD_RATIO = 0.17; // fold leg length as a fraction of the resized width
+// Pinterest's minimum width for a good pin. Enough for the feed and the open
+// pin on a screen; printed at 30x40 cm it is about 50 dpi, visibly blurry.
+const TARGET_WIDTH = 600;
+const JPEG_QUALITY = 72;
+const FOLD_RATIO = 0.21; // fold leg length as a fraction of the resized width
 
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -45,11 +48,11 @@ function foldSvg(w, h) {
   <polygon points="${w - s},${h} ${w},${h} ${w},${h - s}" fill="url(#flapGrad)"/>
   <line x1="${w - s}" y1="${h}" x2="${w}" y2="${h - s}" stroke="url(#creaseGrad)" stroke-width="${s * 0.05}"/>
   <text
-    x="${w - s * 0.32}" y="${h - s * 0.32}"
-    font-family="Arial, sans-serif" font-size="${s * 0.085}" font-weight="700"
-    fill="#5b5344" fill-opacity="0.75" letter-spacing="${s * 0.006}"
+    x="${w - s * 0.4}" y="${h - s * 0.4}"
+    font-family="Arial, sans-serif" font-size="${s * 0.09}" font-weight="700"
+    fill="#5b5344" fill-opacity="0.95" letter-spacing="${s * 0.006}"
     text-anchor="middle"
-    transform="rotate(45 ${w - s * 0.32} ${h - s * 0.32})"
+    transform="rotate(-45 ${w - s * 0.4} ${h - s * 0.4})"
   >MAPAGRAMA.COM</text>
 </svg>`;
 }
@@ -71,7 +74,7 @@ for (const file of readdirSync(SRC_DIR)) {
   await sharp(inPath)
     .resize({ width: TARGET_WIDTH, height: targetHeight })
     .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
-    .jpeg({ quality: 90 })
+    .jpeg({ quality: JPEG_QUALITY, mozjpeg: true })
     .toFile(join(OUT_DIR, `${slug}.jpg`));
 
   count++;

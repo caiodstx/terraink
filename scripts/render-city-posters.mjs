@@ -10,6 +10,7 @@
 //
 // Run: bun run dev   (separate terminal, leave running)
 //      bun run render:cities
+//      bun run render:cities -- lorca merida   (only these, replacing them)
 //
 // Output: assets-src/examples/<slug>.png (gitignored, full 300dpi — these
 // are the source files). Run `bun run process:examples` afterwards (or see
@@ -30,9 +31,12 @@ const CHROME_PATH =
 const OUT_DIR = new URL("../assets-src/examples/", import.meta.url).pathname.replace(/^\/([A-Za-z]):/, "$1:");
 const DEV_SERVER = process.env.DEV_SERVER_URL ?? "http://localhost:5173";
 
+const only = process.argv.slice(2);
+const targets = only.length ? CITIES.filter((city) => only.includes(city.slug)) : CITIES;
+
 mkdirSync(OUT_DIR, { recursive: true });
 
-console.log(`Rendering ${CITIES.length} cities from ${DEV_SERVER} (skips ones that already have a PNG)...`);
+console.log(`Rendering ${targets.length} cities from ${DEV_SERVER}...`);
 const browser = await puppeteer.launch({
   executablePath: CHROME_PATH,
   headless: true,
@@ -42,9 +46,9 @@ const browser = await puppeteer.launch({
 let done = 0;
 let failed = 0;
 
-for (const city of CITIES) {
+for (const city of targets) {
   const outPath = `${OUT_DIR}${city.slug}.png`;
-  if (existsSync(outPath)) {
+  if (!only.length && existsSync(outPath)) {
     done++;
     continue;
   }
@@ -79,7 +83,7 @@ for (const city of CITIES) {
     const buffer = Buffer.from(dataUrl.split(",")[1], "base64");
     writeFileSync(outPath, buffer);
     done++;
-    console.log(`[ok ${done}/${CITIES.length}] ${city.slug} (${(buffer.length / 1024).toFixed(0)}KB)`);
+    console.log(`[ok ${done}/${targets.length}] ${city.slug} (${(buffer.length / 1024).toFixed(0)}KB)`);
   } catch (err) {
     failed++;
     console.log(`[FAIL] ${city.slug}: ${err.message}`);
@@ -89,4 +93,4 @@ for (const city of CITIES) {
 }
 
 await browser.close();
-console.log(`\nDone. ok=${done} failed=${failed} total=${CITIES.length}`);
+console.log(`\nDone. ok=${done} failed=${failed} total=${targets.length}`);

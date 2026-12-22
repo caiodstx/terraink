@@ -1400,7 +1400,6 @@ for (const style of STYLES) {
 const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
   { loc: SITE_URL, priority: "1.0" },
-  { loc: `${SITE_URL}/crear`, priority: "0.8" },
   { loc: `${SITE_URL}${CITY_INDEX_PATH}`, priority: "0.8" },
   { loc: `${SITE_URL}${DOWNLOAD_PATH}`, priority: "0.7" },
   ...CITIES.map((c) => ({ loc: `${SITE_URL}/mapa/${c.slug}/`, priority: "0.7" })),

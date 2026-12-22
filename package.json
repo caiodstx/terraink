@@ -19,6 +19,7 @@
     "process:examples": "bun run scripts/process-examples.mjs",
     "render:pinterest": "bun run scripts/render-pinterest-posters.mjs",
     "process:pinterest": "bun run scripts/process-pinterest.mjs",
+    "pinterest:csv": "bun run scripts/pinterest-csv.mjs",
     "deploy": "bash scripts/deploy-frontend.sh"
   },
   "dependencies": {

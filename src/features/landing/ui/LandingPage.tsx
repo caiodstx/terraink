@@ -60,12 +60,12 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "¿Cuánto tarda en llegar?",
     answer:
-      "Se imprime bajo pedido en España o la UE en cuanto se confirma el pago. Antes de pagar ves la fecha estimada del envío normal, que va incluido, y puedes elegir el exprés por 4,95 € si llega antes. Cuando sale de imprenta te mandamos por correo el enlace de seguimiento.",
+      "Se imprime bajo pedido en Europa en cuanto se confirma el pago. Antes de pagar ves la fecha estimada del envío normal, que va incluido, y puedes elegir el exprés por 4,95 € si llega antes. Cuando sale de imprenta te mandamos por correo el enlace de seguimiento.",
   },
   {
     question: "¿Qué tamaños y acabados hay?",
     answer:
-      "Póster de 30×40 o 50×70 cm en papel mate de 200 g/m², sin marco o enmarcado en madera natural o negro.",
+      "Póster de 30×40 o 50×70 cm en papel mate de 200 g/m², sin marco o enmarcado en madera natural, negro o blanco.",
   },
   {
     question: "¿Viene listo para colgar?",
@@ -99,7 +99,7 @@ const PRODUCT_SCHEMA = {
   "@type": "Product",
   name: "Póster de mapa personalizado",
   description:
-    "Póster de mapa de cualquier ciudad, personalizable en colores, capas y texto, impreso bajo demanda en papel mate de 200 g/m² y enviado desde España o la UE.",
+    "Póster de mapa de cualquier ciudad, personalizable en colores, capas y texto, impreso bajo demanda en papel mate de 200 g/m² y hecho en Europa.",
   image: "https://mapagrama.com/assets/banner.jpg",
   brand: { "@type": "Brand", name: "Mapagrama" },
   offers: {
@@ -171,7 +171,7 @@ function QualityFigure() {
         <circle cx="72" cy="70" r="2.5" fill="#9A733A" />
         <polyline points="72,70 370,70" fill="none" stroke="#9A733A" strokeWidth="0.9" />
         <text x="380" y="68" fontWeight="600">Marco de madera natural</text>
-        <text x="380" y="84" fill="#6E6459" fontSize="10.5">o aluminio negro</text>
+        <text x="380" y="84" fill="#6E6459" fontSize="10.5">o en negro o blanco</text>
         <circle cx="150" cy="110" r="2.5" fill="#9A733A" />
         <polyline points="150,110 370,145" fill="none" stroke="#9A733A" strokeWidth="0.9" />
         <text x="380" y="143" fontWeight="600">Frontal transparente</text>
@@ -234,7 +234,7 @@ export default function LandingPage() {
         </p>
       ) : (
         <p className="lp-topbar">
-          Impreso bajo pedido en España y la UE <span aria-hidden="true">·</span> Envío incluido{" "}
+          Hecho en Europa bajo pedido <span aria-hidden="true">·</span> Envío incluido{" "}
           <span aria-hidden="true">·</span> Vista previa gratis, sin registro
         </p>
       )}
@@ -429,11 +429,11 @@ export default function LandingPage() {
                 </div>
                 <div>
                   <dt>Marcos</dt>
-                  <dd>Madera natural o negro</dd>
+                  <dd>Madera natural, negro o blanco</dd>
                 </div>
                 <div>
                   <dt>Producción</dt>
-                  <dd>Bajo pedido en España o la UE, según tamaño y dirección</dd>
+                  <dd>Bajo pedido, en Europa</dd>
                 </div>
                 <div>
                   <dt>Seguimiento</dt>

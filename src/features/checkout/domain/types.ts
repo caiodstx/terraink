@@ -1,6 +1,6 @@
 /** "digital" is the 300 dpi file on its own: no print, no shipping. */
 export type PosterKind = "poster" | "framed" | "digital";
-export type FrameColor = "natural-wood" | "black" | "gold";
+export type FrameColor = "natural-wood" | "black" | "white";
 
 export interface CatalogVariant {
   id: string;

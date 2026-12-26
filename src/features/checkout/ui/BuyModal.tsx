@@ -24,7 +24,7 @@ import { FRAME_COLOR_LABEL } from "../domain/frameAssets";
 import { posterPixelSize } from "@/features/export/domain/posterSize";
 import type { FrameColor, PosterKind } from "../domain/types";
 
-const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "gold"];
+const FRAME_COLORS: FrameColor[] = ["natural-wood", "black", "white"];
 
 // Fallback if the API doesn't send it yet (mapagrama-api/src/catalog.ts).
 const DEFAULT_DIGITAL_ADDON_CENTS = 500;

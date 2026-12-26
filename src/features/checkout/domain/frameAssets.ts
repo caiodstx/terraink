@@ -5,11 +5,11 @@ import type { FrameColor } from "./types";
 export const FRAME_TEXTURE_URL: Record<FrameColor, string> = {
   "natural-wood": "/assets/frames/natural-wood.png",
   black: "/assets/frames/black.png",
-  gold: "/assets/frames/gold.png",
+  white: "/assets/frames/white.png",
 };
 
 export const FRAME_COLOR_LABEL: Record<FrameColor, string> = {
   "natural-wood": "Madera natural",
   black: "Negro",
-  gold: "Dorado",
+  white: "Blanco",
 };

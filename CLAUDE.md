@@ -121,14 +121,14 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
 6. Webhooks de Gelato (producción/envío) → emails de estado al cliente.
 7. Job de limpieza: borrar diseños de R2 no comprados a los 30 días.
 
-## Catálogo y precios (verificado con cuenta Gelato real, 2026-07-21)
+## Catálogo y precios (verificado con cuenta Gelato real, 2026-12-26)
 
 | Producto | Coste real (prod+envío a Madrid) | Producción | PVP | Margen bruto |
 |---|---|---|---|---|
 | Póster 30x40 premium matte | 7,90€ + 7,39-8,87€ envío ≈ 15,29-16,77€ | 🇪🇸 España | 29€ | ~12-14€ |
 | Póster 50x70 | 18,37€ + 7,39-8,87€ envío ≈ 25,76-27,24€ | 🇪🇸 España | 44€ | ~17-18€ |
-| Enmarcado 30x40 (madera natural / negro / dorado) | 21,58€ + 6,63-7,96€ envío ≈ 28,21-29,54€ | 🇪🇸 España | 59€ | ~29-31€ |
-| Enmarcado 50x70 (cualquier color/material) | 41,99€ + 19,30-30,99€ envío ≈ 61,29-72,98€ | 🇩🇪 Alemania | 89€ | ~16-28€ |
+| Enmarcado 30x40 (madera natural / negro / blanco) | ≈ 27,03-29,54€ | 🇪🇸 España | 59€ | ~29-31€ |
+| Enmarcado 50x70 (madera natural / negro / blanco) | ≈ 58,46-65,15€ (envío 19,30-23,16€) | 🇪🇸 España | 89€ | ~24-30€ |
 
 - Papel: `200-gsm-uncoated` en la API de Gelato — su acabado "Premium Matte".
 - Formatos: 30x40 y 50x70cm (ratio cm, no pulgadas — ojo con
@@ -137,18 +137,15 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
 - El margen fuerte está en enmarcados 30x40 — empujarlos en la UI.
 - Restar comisión Stripe (~1,4% + 0,25€) y considerar IVA sobre estos
   márgenes.
-- **Confirmado con `orders:quote` de la Gelato Order API:** el enmarcado
-  50x70 SIEMPRE se produce en Alemania (probado con madera natural/oscura
-  y aluminio en los 5 colores) — no es un problema de color, es el
-  tamaño. El 30x40 SÍ produce en España, pero solo en madera natural,
-  aluminio negro o aluminio dorado (aluminio plateado/cobre y madera
-  oscura también salen de Alemania a ese tamaño). Decisión: se mantiene
-  el 50x70 enmarcado con el margen real más bajo (~16-28€ en vez de los
-  ~35-45€ estimados originalmente) en vez de subir precio o retirarlo.
-- Product UIDs reales ya cargados en `mapagrama-api/src/catalog.ts`
-  (repo privado). El catálogo ahora ofrece 3 colores de marco a cada
-  tamaño (natural-wood/black/gold), todos al mismo precio ya que el
-  coste de Gelato no varía por color dentro de un mismo tamaño.
+- **El país de producción lo asigna Gelato y cambia con el tiempo**; no se
+  puede elegir. El 2026-12-26 todo el catálogo salía de España en 4-6 días.
+  En julio el 50x70 enmarcado salía de Alemania, y el marco negro de
+  aluminio acabó allí (13-18 días) antes de agotarse. Por eso la web dice
+  "hecho en Europa", y `stock:check` (API, a diario) avisa si cambia el
+  país, el plazo o el stock.
+- Product UIDs en `mapagrama-api/src/catalog.ts` (repo privado): 3 marcos de
+  madera por tamaño (natural-wood/black/white), todos al mismo precio. El
+  dorado se retiró porque Gelato lo está descatalogando.
 
 ## Fases de desarrollo
 

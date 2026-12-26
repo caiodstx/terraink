@@ -21,19 +21,20 @@ export const STYLE_SWATCH: Record<string, [string, string]> = {
   blueprint: ["#1A3A5C", "#D8EEFA"],
 };
 
-// Gold is left out while Gelato has no stock (mapagrama-api/src/catalog.ts).
-type FrameChoice = "none" | Exclude<FrameColor, "gold">;
+type FrameChoice = "none" | FrameColor;
 
 const FRAME_OPTIONS: { value: FrameChoice; label: string }[] = [
   { value: "none", label: "Sin marco" },
   { value: "natural-wood", label: "Madera" },
   { value: "black", label: "Negro" },
+  { value: "white", label: "Blanco" },
 ];
 
 const FRAME_CAPTION: Record<FrameChoice, string> = {
   none: "lámina sin marco",
   "natural-wood": "marco de madera natural",
   black: "marco negro",
+  white: "marco blanco",
 };
 
 export const DEFAULT_HERO_THEME = "midnight_blue";

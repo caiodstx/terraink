@@ -35,8 +35,8 @@ const WHY_CARDS = [
     body: "Elige cualquier color en hexadecimal y qué capas del mapa mostrar — no una plantilla cerrada de temas predefinidos.",
   },
   {
-    title: "Producción en España",
-    body: "Se imprime bajo pedido y se envía desde España, con número de seguimiento por correo.",
+    title: "Hecho en Europa",
+    body: "Se imprime bajo pedido en Europa y te mandamos el número de seguimiento por correo.",
   },
   {
     title: "Precio cerrado",
@@ -68,7 +68,7 @@ const HOW_STEPS = [
 const COMMON_FAQS = [
   {
     q: "¿Qué tamaños y acabados hay?",
-    a: "Dos tamaños: 30×40 cm y 50×70 cm. Puedes pedir solo la lámina (29 € o 44 €) o enmarcada en madera natural o negro (59 € o 89 €). Los dos marcos cuestan lo mismo.",
+    a: "Dos tamaños: 30×40 cm y 50×70 cm. Puedes pedir solo la lámina (29 € o 44 €) o enmarcada en madera natural, negro o blanco (59 € o 89 €). Los tres marcos cuestan lo mismo.",
   },
   {
     q: "¿En qué papel se imprime?",
@@ -221,7 +221,7 @@ function nearestCities(city, count = 6) {
     .map(({ c }) => c);
 }
 
-const PRICE_NOTE = `<p class="seo-pricing-note">Envío a España incluido · Marco en madera natural o negro, mismo precio</p>`;
+const PRICE_NOTE = `<p class="seo-pricing-note">Envío a España incluido · Marco en madera natural, negro o blanco, mismo precio</p>`;
 
 // The digital file on its own (mapagrama-api/src/catalog.ts: digital-*). Under
 // /mapa/ so nginx, the Cloudflare rule and the purge script already cover it.
@@ -244,7 +244,7 @@ const POPULAR_CITIES = ["madrid", "barcelona", "valencia", "sevilla", "bilbao", 
 
 function pageHtml(city) {
   const title = `Póster de mapa de ${city.name} personalizado | Mapagrama`;
-  const description = `Crea tu propio póster de mapa de ${city.name}, ${city.region} — ${city.blurb}. Elige colores, capas y texto en un editor en vivo. Impreso y enviado desde España, desde 29€.`;
+  const description = `Crea tu propio póster de mapa de ${city.name}, ${city.region} — ${city.blurb}. Elige colores, capas y texto en un editor en vivo. Hecho en Europa, desde 29€.`;
   const canonical = `${SITE_URL}/mapa/${city.slug}/`;
   // Deep-links the editor straight to this city instead of the Madrid
   // default — read by useGeolocation's readCityDeepLink() on mount.
@@ -1028,7 +1028,7 @@ function shippingReturnsPageHtml() {
           </div>
           <div class="seo-why-card">
             <strong>Dónde se produce</strong>
-            <p>En centros de producción dentro de la Unión Europea (España para la mayoría de tamaños y acabados).</p>
+            <p>En centros de producción de Europa. Gelato asigna el centro según el producto, el stock y la dirección de entrega.</p>
           </div>
           <div class="seo-why-card">
             <strong>Plazos y seguimiento</strong>
@@ -1093,7 +1093,7 @@ function shippingReturnsPageHtml() {
 // page can answer.
 function cityIndexPageHtml() {
   const title = "Mapas de ciudades personalizados en póster | Mapagrama";
-  const description = `Elige tu ciudad entre las ${CITIES.length} de España con página propia, o cualquier pueblo o dirección, y diséñala en un póster de mapa personalizado. Impreso y enviado desde España, desde 29 €.`;
+  const description = `Elige tu ciudad entre las ${CITIES.length} de España con página propia, o cualquier pueblo o dirección, y diséñala en un póster de mapa personalizado. Hecho en Europa, desde 29 €.`;
   const canonical = `${SITE_URL}${CITY_INDEX_PATH}`;
   const byName = (a, b) => a.name.localeCompare(b.name, "es");
   const regions = [...new Set(CITIES.map((c) => c.region))]

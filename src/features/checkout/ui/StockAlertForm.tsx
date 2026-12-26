@@ -5,7 +5,7 @@ import { createStockAlert } from "../infrastructure/checkoutApi";
 
 interface StockAlertFormProps {
   variantId: string;
-  /** "marco dorado de 30×40 cm" */
+  /** "marco blanco de 30×40 cm" */
   productName: string;
 }
 

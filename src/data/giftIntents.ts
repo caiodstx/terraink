@@ -34,7 +34,7 @@ export const GIFT_INTENTS: GiftIntent[] = [
     title: "Un regalo original para tu pareja",
     metaTitle: "Regalo original para tu pareja: póster de mapa personalizado | Mapagrama",
     description:
-      "Si ya tiene de todo, un póster de mapa de un lugar que significa algo para los dos es un regalo de pareja original, personal y con producción en España.",
+      "Si ya tiene de todo, un póster de mapa de un lugar que significa algo para los dos es un regalo de pareja original, personal y hecho en Europa.",
     pitch:
       "No hace falta que sea una fecha señalada — un mapa de la ciudad donde os conocisteis, de vuestro barrio, o del viaje que nunca olvidaréis es un regalo de pareja que no se le va a ocurrir a nadie más porque lo diseñas tú, no lo eliges de un catálogo.",
     mockupSlug: "madrid",
@@ -45,7 +45,7 @@ export const GIFT_INTENTS: GiftIntent[] = [
     title: "El regalo perfecto para una mudanza o casa nueva",
     metaTitle: "Regalo de mudanza o casa nueva: póster de mapa personalizado | Mapagrama",
     description:
-      "Da la bienvenida a su nueva casa con un póster del mapa de su nuevo barrio o ciudad — un regalo de mudanza personal, útil para decorar, y con producción en España.",
+      "Da la bienvenida a su nueva casa con un póster del mapa de su nuevo barrio o ciudad — un regalo de mudanza personal, útil para decorar y hecho en Europa.",
     pitch:
       "Empezar en un barrio o ciudad nuevos da vértigo — un póster con el mapa de su nueva casa, personalizado con los colores que quieras, es un regalo de mudanza que además decora la pared que todavía tienen vacía.",
     mockupSlug: "gijon",

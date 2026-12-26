@@ -42,7 +42,7 @@ export interface FrameProfile {
   image: string;
   /** Thickness of the frame in that photo, inner lip included. */
   bandPx: number;
-  /** The same on the real product: Gelato's 12 mm (wood) or 10 mm (aluminium) plus the lip. */
+  /** The same on the real product: Gelato's 12 mm plus the lip. */
   bandCm: number;
   /** Painted under the photo, whose pieces leave hairline gaps when scaled. */
   color: string;
@@ -50,6 +50,7 @@ export interface FrameProfile {
 
 export const FRAME_PROFILE: Record<FrameColor, FrameProfile> = {
   "natural-wood": { image: "/assets/frames/natural-wood-trim.webp", bandPx: 35, bandCm: 1.45, color: "#a97c4e" },
-  black: { image: "/assets/frames/black-trim.webp", bandPx: 44, bandCm: 1.35, color: "#262626" },
-  gold: { image: "/assets/frames/gold-trim.webp", bandPx: 32, bandCm: 1.2, color: "#b98f48" },
+  black: { image: "/assets/frames/black-trim.webp", bandPx: 44, bandCm: 1.45, color: "#262626" },
+  // Gelato has no photo we can use: this is the natural one, lightened.
+  white: { image: "/assets/frames/white-trim.webp", bandPx: 35, bandCm: 1.45, color: "#ebe8e2" },
 };

@@ -6,20 +6,20 @@ import FrameColorCard from "../src/features/checkout/ui/FrameColorCard";
 import { isSoldOut } from "../src/features/checkout/domain/variantResolver";
 
 const card = (soldOut: boolean) =>
-  renderToStaticMarkup(createElement(FrameColorCard, { frameColor: "gold", isSelected: false, soldOut, onClick: () => {} }));
+  renderToStaticMarkup(createElement(FrameColorCard, { frameColor: "white", isSelected: false, soldOut, onClick: () => {} }));
 
 test("a sold-out frame carries the label and can still be picked to ask for an alert", () => {
   expect(card(true)).toContain("Agotado");
-  expect(card(true)).toContain('aria-label="Dorado, agotado"');
+  expect(card(true)).toContain('aria-label="Blanco, agotado"');
   expect(card(true)).not.toContain("disabled");
   expect(card(false)).not.toContain("Agotado");
 });
 
 test("stock is read per size, and an older API means in stock", () => {
   const variant = (id: string, soldOut?: boolean) => ({ id, label: id, priceCents: 5900, currency: "eur", soldOut });
-  const variants = [variant("framed-30x40-gold", true), variant("framed-50x70-gold", false), variant("framed-30x40-black")];
-  expect(isSoldOut(variants, "framed-30x40-gold")).toBe(true);
-  expect(isSoldOut(variants, "framed-50x70-gold")).toBe(false);
+  const variants = [variant("framed-30x40-white", true), variant("framed-50x70-white", false), variant("framed-30x40-black")];
+  expect(isSoldOut(variants, "framed-30x40-white")).toBe(true);
+  expect(isSoldOut(variants, "framed-50x70-white")).toBe(false);
   expect(isSoldOut(variants, "framed-30x40-black")).toBe(false);
   expect(isSoldOut(variants, null)).toBe(false);
 });

@@ -5,6 +5,6 @@ export interface Review {
 }
 
 // Real customer reviews only — never placeholder/fabricated testimonials.
-// ReviewsSection.tsx renders nothing below 2 entries, and PRODUCT_SCHEMA's
-// aggregateRating only appears from 3 entries (LandingPage.tsx).
+// ReviewsSection.tsx renders nothing below 2 entries. The Product in index.html
+// has no aggregateRating: add it there once there are at least 3.
 export const REVIEWS: Review[] = [];

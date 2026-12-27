@@ -244,7 +244,8 @@ const POPULAR_CITIES = ["madrid", "barcelona", "valencia", "sevilla", "bilbao", 
 
 function pageHtml(city) {
   const title = `Póster de mapa de ${city.name} personalizado | Mapagrama`;
-  const description = `Crea tu propio póster de mapa de ${city.name}, ${city.region} — ${city.blurb}. Elige colores, capas y texto en un editor en vivo. Hecho en Europa, desde 29€.`;
+  // The price goes first: search results cut descriptions at about 160 characters.
+  const description = `Póster de mapa de ${city.name} desde 29 €: ${city.blurb}.`;
   const canonical = `${SITE_URL}/mapa/${city.slug}/`;
   // Deep-links the editor straight to this city instead of the Madrid
   // default — read by useGeolocation's readCityDeepLink() on mount.
@@ -359,8 +360,8 @@ function pageHtml(city) {
         <p>
           Convierte ${city.name}, ${city.region}, en un póster de mapa
           personalizado — ${city.blurb}. Elige colores, capas y texto en un
-          editor en vivo, y recibe tu mapa impreso en casa. Producción en
-          España.
+          editor en vivo, y recibe tu mapa impreso en casa. Hecho en
+          Europa.
         </p>
         <a href="${editorUrl}" class="seo-hero-cta">Diseñar mi póster de ${city.name}</a>
         <p class="seo-hero-note">Desde 29 € · Envío a España incluido · Ves el póster antes de pagar</p>
@@ -1093,7 +1094,7 @@ function shippingReturnsPageHtml() {
 // page can answer.
 function cityIndexPageHtml() {
   const title = "Mapas de ciudades personalizados en póster | Mapagrama";
-  const description = `Elige tu ciudad entre las ${CITIES.length} de España con página propia, o cualquier pueblo o dirección, y diséñala en un póster de mapa personalizado. Hecho en Europa, desde 29 €.`;
+  const description = `Elige tu ciudad entre las ${CITIES.length} de España con página propia, o cualquier pueblo o dirección, y diséñala en un póster personalizado. Hecho en Europa, desde 29 €.`;
   const canonical = `${SITE_URL}${CITY_INDEX_PATH}`;
   const byName = (a, b) => a.name.localeCompare(b.name, "es");
   const regions = [...new Set(CITIES.map((c) => c.region))]

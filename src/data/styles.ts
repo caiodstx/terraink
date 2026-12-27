@@ -38,7 +38,7 @@ export const STYLES: StyleIntent[] = [
     title: "Póster de mapa estilo Realista",
     metaTitle: "Póster de mapa estilo Realista (mar azul y parques verdes) | Mapagrama",
     description:
-      "Los colores de un mapa de verdad: el mar y los ríos en azul, los parques y el monte en verde y las playas en arena, sobre papel claro. Personalízalo con tu ciudad.",
+      "Los colores de un mapa de verdad: mar y ríos en azul, parques y monte en verde y playas en arena, sobre papel claro. Personalízalo con tu ciudad.",
     pitch:
       "El mar es azul, los parques son verdes y la playa tiene color de arena, como en los mapas de siempre pero con el trazo limpio de Mapagrama. Luce sobre todo en ciudades con costa, río o monte, y en círculo, con la dedicatoria debajo, queda especialmente bonito.",
     teaser: "Mar azul, parques verdes y playas de arena.",
@@ -54,7 +54,7 @@ export const STYLES: StyleIntent[] = [
     title: "Póster de mapa estilo Midnight Blue",
     metaTitle: "Póster de mapa estilo Midnight Blue | Mapagrama",
     description:
-      "El estilo insignia de Mapagrama: fondo azul noche profundo y callejero en dorado, el aspecto de atlas de lujo que ves en nuestros ejemplos. Personalízalo con tu ciudad.",
+      "El estilo insignia de Mapagrama: fondo azul noche y callejero en dorado, con aspecto de atlas de lujo. Personalízalo con tu ciudad.",
     pitch:
       "Azul noche profundo, calles en dorado, tipografía elegante bajo las coordenadas — es el estilo que más pedimos, y el que aparece en casi todos nuestros ejemplos. Funciona en cualquier ciudad, de capital a pueblo, y queda igual de bien en un salón que en una oficina.",
     teaser: "El azul noche y dorado que define Mapagrama.",
@@ -68,7 +68,7 @@ export const STYLES: StyleIntent[] = [
     title: "Póster de mapa estilo Terracota",
     metaTitle: "Póster de mapa estilo Terracota | Mapagrama",
     description:
-      "Calidez mediterránea: tonos de barro cocido y naranja quemado sobre crema. Ideal para ciudades costeras o para quien prefiera algo más cálido que el clásico azul noche.",
+      "Calidez mediterránea: tonos de barro cocido y naranja quemado sobre crema. Ideal para ciudades costeras o si buscas algo más cálido que el azul noche.",
     pitch:
       "Naranja quemado y arcilla sobre un fondo crema, como una tarde de verano en el Mediterráneo. Le sienta especialmente bien a ciudades costeras, pero funciona en cualquier lugar que quieras recordar con calidez en vez de con el azul noche clásico.",
     teaser: "Calidez mediterránea para tu ciudad.",

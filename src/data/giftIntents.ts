@@ -23,7 +23,7 @@ export const GIFT_INTENTS: GiftIntent[] = [
     title: "El regalo de aniversario que no se repite",
     metaTitle: "Regalo de aniversario original: póster de mapa personalizado | Mapagrama",
     description:
-      "Un póster de mapa personalizado, del lugar donde os conocisteis, os casasteis o vivisteis juntos, es un regalo de aniversario que de verdad significa algo — no otro objeto genérico.",
+      "Un póster de mapa del lugar donde os conocisteis, os casasteis o vivisteis juntos: un regalo de aniversario que de verdad significa algo. Desde 29 €.",
     pitch:
       "Dónde os disteis el primer beso, dónde os casasteis, la ciudad en la que empezasteis vuestra vida juntos. Elige el lugar, los colores y el texto, y conviértelo en un póster que cuenta vuestra historia — no un regalo genérico de aniversario.",
     mockupSlug: "barcelona",
@@ -67,7 +67,7 @@ export const GIFT_INTENTS: GiftIntent[] = [
     title: "Un regalo de Reyes que se queda en la pared",
     metaTitle: "Regalo de Reyes original: póster de mapa personalizado | Mapagrama",
     description:
-      "El mapa de la ciudad que más significa para quien lo recibe: un regalo de Reyes personal que diseñas en unos minutos. Envío exprés o archivo digital si vas justo de tiempo.",
+      "El mapa de la ciudad que más significa para quien lo recibe: un regalo de Reyes que diseñas en minutos. Con envío exprés o archivo digital si vas justo.",
     pitch:
       "La ciudad donde creció, el pueblo de los veranos o el barrio de su primera casa. Diseñas el mapa en unos minutos y, antes de pagar, ves la fecha estimada de entrega con envío normal y con exprés. Si no llega a tiempo, el archivo digital te llega al momento.",
     mockupSlug: "barcelona",

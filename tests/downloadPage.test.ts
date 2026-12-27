@@ -35,9 +35,22 @@ test("every city page offers the file, links to the download page and is in the 
     const html = read(`/mapa/${city.slug}/`);
     expect(html).toContain(`href="${PAGE}"`);
     expect(html).toContain(`descargar el mapa de ${city.name}`);
+    expect(html).not.toMatch(/Producción en\s+España/);
     jsonLd(html);
   }
   expect(readFileSync("public/sitemap.xml", "utf8")).toContain(`<loc>https://mapagrama.com${PAGE}</loc>`);
+});
+
+test("no page in the sitemap has a description that search results cut", () => {
+  const paths = [...readFileSync("public/sitemap.xml", "utf8").matchAll(/<loc>https:\/\/mapagrama\.com(\/.+?)<\/loc>/g)].map((m) => m[1]);
+  expect(paths.length).toBeGreaterThan(CITIES.length);
+  const tooLong = paths.filter((path) => read(path).match(/name="description" content="(.*?)"/)![1].length > 160);
+  expect(tooLong).toEqual([]);
+});
+
+test("the landing describes the product once, in index.html", () => {
+  expect(readFileSync("index.html", "utf8").match(/"@type": "Product"/g)).toHaveLength(1);
+  expect(readFileSync("src/features/landing/ui/LandingPage.tsx", "utf8")).not.toMatch(/"@type": "Product"/);
 });
 
 test("the Christmas page offers the file to whoever is out of time", () => {

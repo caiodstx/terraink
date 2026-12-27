@@ -14,7 +14,6 @@ import { reyesBanner } from "../domain/reyesBanner";
 import { preloadEditorOnIntent } from "@/editorPreload";
 import { CITIES } from "@/data/cities";
 import { GIFT_INTENTS } from "@/data/giftIntents";
-import { REVIEWS } from "@/data/reviews";
 import { STYLES, styleEditorPath, styleImage } from "@/data/styles";
 import {
   exampleAvifSrcSet,
@@ -93,38 +92,6 @@ const FAQ_ITEMS: FaqItem[] = [
       "Con tarjeta u otros métodos a través de Stripe Checkout, de forma segura. El pedido se confirma solo cuando se confirma el pago.",
   },
 ];
-
-const PRODUCT_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: "Póster de mapa personalizado",
-  description:
-    "Póster de mapa de cualquier ciudad, personalizable en colores, capas y texto, impreso bajo demanda en papel mate de 200 g/m² y hecho en Europa.",
-  image: "https://mapagrama.com/assets/banner.jpg",
-  brand: { "@type": "Brand", name: "Mapagrama" },
-  offers: {
-    "@type": "AggregateOffer",
-    priceCurrency: "EUR",
-    lowPrice: "29",
-    highPrice: "89",
-    offerCount: "4",
-    availability: "https://schema.org/InStock",
-    url: "https://mapagrama.com/crear",
-  },
-  // Only from 3 real reviews — Google requires aggregateRating to reflect
-  // genuine data, and ReviewsSection.tsx itself won't render below 2.
-  ...(REVIEWS.length >= 3
-    ? {
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: (
-            REVIEWS.reduce((sum, r) => sum + r.rating, 0) / REVIEWS.length
-          ).toFixed(1),
-          reviewCount: String(REVIEWS.length),
-        },
-      }
-    : {}),
-};
 
 const FAQ_SCHEMA = {
   "@context": "https://schema.org",
@@ -487,10 +454,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_SCHEMA) }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}

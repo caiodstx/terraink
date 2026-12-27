@@ -56,6 +56,10 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
   - `alerts:check` avisa una vez por cada pedido pagado que a los 15
     minutos no está en Gelato (o, si es digital, sin enviar), además de
     los fallos repetidos de webhooks.
+  - `alerts:check` también avisa cuando un cliente no puede subir su póster
+    porque falla R2 (evento `design_upload_failed`, con el motivo), como
+    mucho una vez por hora. El 19/12/2026 pasó cuatro veces sin que quedara
+    rastro.
   - Un diseño de más de 29 días no se vende: R2 borra `pending/` a los 30.
   - Correo de compra a medias: uno por cliente cada 30 días y ninguno si
     compró en ese plazo.

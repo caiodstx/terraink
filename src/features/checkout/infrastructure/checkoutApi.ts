@@ -41,6 +41,11 @@ const UPLOAD_TIMEOUT_MS = 5 * 60_000;
 const CONNECTION_LOST_ERROR =
   "La conexión se ha cortado al subir tu póster. No has pagado nada y tu diseño sigue aquí: comprueba tu conexión y vuelve a intentarlo.";
 
+const SERVER_DOWN_ERROR =
+  "Ahora mismo no podemos guardar tu póster. No has pagado nada y tu diseño sigue aquí: espera unos minutos y vuelve a intentarlo.";
+
+const RETRY_PAUSE_MS = 3000;
+
 /** Tries twice: drawing the poster again takes the customer far longer. */
 export async function uploadDesign(blob: Blob): Promise<UploadDesignResult> {
   const send = () =>
@@ -50,20 +55,26 @@ export async function uploadDesign(blob: Blob): Promise<UploadDesignResult> {
       { headers: { "Content-Type": "image/png" } },
       UPLOAD_TIMEOUT_MS,
     );
+  const sendAgain = async () => {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSE_MS));
+    return send();
+  };
   let res: Response;
   try {
     // fetch throws a TypeError when the connection drops, and an AbortError
     // at the time limit: after 5 minutes there is no second try.
     res = await send().catch((err) => {
-      if (err instanceof TypeError) return send();
+      if (err instanceof TypeError) return sendAgain();
       throw err;
     });
-    if (res.status >= 500) res = await send();
+    if (res.status >= 500) res = await sendAgain();
   } catch (err) {
     throw Object.assign(new Error(CONNECTION_LOST_ERROR), { cause: err });
   }
   if (!res.ok) {
-    throw new Error(`No se pudo subir el diseño (${res.status}).`);
+    const reason = `No se pudo subir el diseño (${res.status}).`;
+    if (res.status >= 500) throw Object.assign(new Error(SERVER_DOWN_ERROR), { cause: reason });
+    throw new Error(reason);
   }
   return res.json();
 }

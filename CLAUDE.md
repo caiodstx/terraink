@@ -64,6 +64,11 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
   - Correo de compra a medias: uno por cliente cada 30 días y ninguno si
     compró en ese plazo.
   - Subidas: solo PNG, y con límite por visitante en nginx.
+  - Diseño guardado por correo (`/saved-designs`): un solo correo, sin
+    guardar la dirección ni incluir nada escrito por el visitante, y 40 al
+    día como mucho, porque los pedidos usan la misma cuota de Resend. El
+    enlace `/crear?diseno=<id>` lo puede escribir cualquiera: `savedDesign.ts`
+    limpia los iconos y colores antes de usarlos. No quitar esa limpieza.
   - Este repo es público: ni IP, ni usuario, ni claves del NAS aquí.
 - **DNS/dominio:** `mapagrama.com` migrado a Cloudflare (nameservers
   `jack`/`lily.ns.cloudflare.com`) el 2026-07-21. Registrador sigue siendo

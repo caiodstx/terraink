@@ -1177,6 +1177,22 @@ p.buy-modal-stock-alert {
   text-decoration: underline;
 }
 
+/* "Guardar el diseño por correo", at the end of the options */
+
+.buy-modal-save-toggle {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(31, 24, 18, 0.85);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .buy-modal-second-city-search {
   position: relative;
 }

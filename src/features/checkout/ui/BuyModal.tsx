@@ -16,6 +16,7 @@ import { SECOND_CITY_DISCOUNT_PERCENT, secondCityPrice } from "../domain/secondC
 import DeliveryEstimate from "./DeliveryEstimate";
 import DigitalAlternative from "./DigitalAlternative";
 import FrameColorCard from "./FrameColorCard";
+import SaveDesignForm from "./SaveDesignForm";
 import StockAlertForm from "./StockAlertForm";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
 import PosterLightbox from "./PosterLightbox";
@@ -496,6 +497,8 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
           {isLoading ? <p className="buy-modal-status">Cargando precios…</p> : null}
           {catalogError ? <p className="buy-modal-error">{catalogError}</p> : null}
           {purchaseError ? <p className="buy-modal-error" role="alert">{purchaseError}</p> : null}
+
+          <SaveDesignForm thumbnailUrl={thumbnailUrl} />
         </div>
       </div>
       {lightboxOpen ? (

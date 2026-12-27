@@ -1,3 +1,4 @@
+import { readAsDataUrl } from "@/shared/utils/readAsDataUrl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
@@ -36,15 +37,6 @@ import {
 } from "@/features/theme/domain/types";
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
 import { normalizeHexColor } from "@/shared/utils/color";
-
-function readFileAsDataUrl(file: File) {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result ?? ""));
-    reader.onerror = () => reject(new Error("No se pudo leer el icono."));
-    reader.readAsDataURL(file);
-  });
-}
 
 function isSvgFile(file: File) {
   return (
@@ -215,7 +207,7 @@ export default function MarkersSection() {
 
   const handleUploadIcon = useCallback(
     async (file: File) => {
-      const dataUrl = await readFileAsDataUrl(file);
+      const dataUrl = await readAsDataUrl(file);
       const icon = createUploadedMarkerIcon({
         label: getUploadLabel(file.name),
         dataUrl,

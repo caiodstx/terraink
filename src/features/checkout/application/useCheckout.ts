@@ -33,6 +33,7 @@ export function useCheckout() {
       setError(null);
       // So /pedido/cancelado can bring them back to this exact design.
       saveDesign(state);
+      let step: "render" | "upload" | "payment" = "render";
       try {
         const sellsFile = variant.kind === "digital" || Boolean(digital.digitalAddon);
         const blob = await exportPoster("png", {
@@ -46,6 +47,7 @@ export function useCheckout() {
           );
         }
 
+        step = "upload";
         const { designId, format } = await uploadDesign(blob);
         trackEvent("poster_purchase_exported", {
           variant_id: variant.id,
@@ -72,6 +74,7 @@ export function useCheckout() {
         let secondItem: { designId: string; format: string; variantId: string } | undefined;
         if (secondCity) {
           const { form } = state;
+          step = "render";
           const secondBlob = await exportSecondCityPoster(secondCity, {
             style: mapStyle,
             theme: effectiveTheme,
@@ -85,6 +88,7 @@ export function useCheckout() {
             dedicationText: form.dedicationText.trim(),
             includeCredits: form.includeCredits,
           });
+          step = "upload";
           const uploaded = await uploadDesign(secondBlob);
           secondItem = { designId: uploaded.designId, format: uploaded.format, variantId: variant.id };
           trackEvent("second_city_upsell_purchased", {
@@ -99,6 +103,7 @@ export function useCheckout() {
           trackEvent("digital_addon_purchase_started", { variant_id: variant.id });
         }
 
+        step = "payment";
         const { url } = await createCheckoutSession(
           { designId, format, variantId: variant.id },
           secondItem,
@@ -109,7 +114,10 @@ export function useCheckout() {
       } catch (err) {
         const message =
           err instanceof Error ? err.message : "No se pudo iniciar la compra.";
-        trackEvent("purchase_failed", { reason: message });
+        const cause = (err as { cause?: unknown } | null)?.cause;
+        trackEvent("purchase_failed", { reason: cause ? String(cause) : message });
+        // Our own events table gets the names from Zaraz but not the properties.
+        trackEvent(`purchase_failed_${step}`);
         setError(message);
         setIsProcessing(false);
       }

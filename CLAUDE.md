@@ -492,6 +492,10 @@ oscuro, callejero dorado, bloque tipográfico con ciudad/país/coordenadas).
         adicional). Esta única Action cubre automáticamente cualquier
         evento nuevo que se añada en el futuro con solo llamar a
         `trackEvent()`, sin volver a tocar el dashboard.
+        **Ojo (2026-12-27):** las propiedades no llegan; `props` guarda solo
+        `{"__includeClient":true}` y el detalle está en Umami Cloud. Por eso
+        un fallo de compra envía también su paso en el nombre:
+        `purchase_failed_render`, `_upload` o `_payment`.
       - **Verificado en producción** con una visita real (móvil,
         incógnito): `landing_view` → `app_open` → `buy_modal_opened` →
         `poster_purchase_exported` registrados correctamente en la tabla

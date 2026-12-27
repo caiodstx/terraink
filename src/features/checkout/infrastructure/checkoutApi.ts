@@ -38,13 +38,30 @@ export interface UploadDesignResult {
 /** A 300 dpi poster can take a minute or more on a slow phone connection. */
 const UPLOAD_TIMEOUT_MS = 5 * 60_000;
 
+const CONNECTION_LOST_ERROR =
+  "La conexión se ha cortado al subir tu póster. No has pagado nada y tu diseño sigue aquí: comprueba tu conexión y vuelve a intentarlo.";
+
+/** Tries twice: drawing the poster again takes the customer far longer. */
 export async function uploadDesign(blob: Blob): Promise<UploadDesignResult> {
-  const res = await fetchAdapter.post(
-    `${API_BASE_URL}/designs`,
-    blob,
-    { headers: { "Content-Type": "image/png" } },
-    UPLOAD_TIMEOUT_MS,
-  );
+  const send = () =>
+    fetchAdapter.post(
+      `${API_BASE_URL}/designs`,
+      blob,
+      { headers: { "Content-Type": "image/png" } },
+      UPLOAD_TIMEOUT_MS,
+    );
+  let res: Response;
+  try {
+    // fetch throws a TypeError when the connection drops, and an AbortError
+    // at the time limit: after 5 minutes there is no second try.
+    res = await send().catch((err) => {
+      if (err instanceof TypeError) return send();
+      throw err;
+    });
+    if (res.status >= 500) res = await send();
+  } catch (err) {
+    throw Object.assign(new Error(CONNECTION_LOST_ERROR), { cause: err });
+  }
   if (!res.ok) {
     throw new Error(`No se pudo subir el diseño (${res.status}).`);
   }

@@ -312,11 +312,15 @@ export function posterReducer(
         customMarkerIcons: [...state.customMarkerIcons, action.icon],
       };
 
-    case "SET_CUSTOM_MARKER_ICONS":
+    // This browser's own icons, read on load. A design opened from an email
+    // may have brought others.
+    case "SET_CUSTOM_MARKER_ICONS": {
+      const own = new Set(action.icons.map((icon) => icon.id));
       return {
         ...state,
-        customMarkerIcons: action.icons,
+        customMarkerIcons: [...action.icons, ...state.customMarkerIcons.filter((icon) => !own.has(icon.id))],
       };
+    }
 
     case "REMOVE_CUSTOM_MARKER_ICON": {
       const fallbackIconId = featuredMarkerIcons[0]?.id ?? state.markers[0]?.iconId ?? "pin";

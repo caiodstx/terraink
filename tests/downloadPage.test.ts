@@ -71,6 +71,16 @@ test("the Reyes page gives the ways to make the 6th and is in the sitemap", () =
   expect(readFileSync("public/sitemap.xml", "utf8")).toContain("<loc>https://mapagrama.com/regalo-reyes/</loc>");
 });
 
+test("the San Valentín page says how to make the 14th and is in the sitemap", () => {
+  const html = read("/regalo-san-valentin/");
+  expect(html).toContain("¿Llega para el 14 de febrero?");
+  expect(html).toContain(`href="${PAGE}"`);
+  expect(html.match(/<title>(.*?)<\/title>/)![1].length).toBeLessThanOrEqual(65);
+  jsonLd(html);
+  expect(read("/regalo-boda/")).not.toContain("¿Llega para el 14 de febrero?");
+  expect(readFileSync("public/sitemap.xml", "utf8")).toContain("<loc>https://mapagrama.com/regalo-san-valentin/</loc>");
+});
+
 test("the printable card is kept out of search", () => {
   const html = read("/regalo-en-camino/");
   expect(html).toContain('content="noindex, follow"');

@@ -482,6 +482,30 @@ function reyesSection() {
 `;
 }
 
+// Only on /regalo-san-valentin/. True every year: no dates of a given year.
+function valentineSection() {
+  return `
+      <section class="seo-why">
+        <h2>¿Llega para el 14 de febrero?</h2>
+        <p class="seo-why-lead">Lo imprimimos bajo pedido, así que depende del día en que lo pidas. Lo sabes antes de pagar.</p>
+        <div class="seo-why-grid">
+          <div class="seo-why-card">
+            <strong>Mira la fecha antes de pagar</strong>
+            <p>Al elegir tamaño y marco ves la fecha estimada de entrega con el envío normal, que va incluido, y con el exprés por 4,95 €, cuando está disponible.</p>
+          </div>
+          <div class="seo-why-card">
+            <strong>También enmarcado</strong>
+            <p>El de 30×40 cm cuesta 59 €, con marco de madera natural, negro o blanco y el envío a España incluido.</p>
+          </div>
+          <div class="seo-why-card">
+            <strong>Si vas justo, el archivo</strong>
+            <p>El archivo digital te llega por correo al pagar, desde 12 €. Lo imprimes en casa o en una copistería. <a href="${DOWNLOAD_PATH}">Cómo funciona el mapa para imprimir</a></p>
+          </div>
+        </div>
+      </section>
+`;
+}
+
 function giftPageHtml(gift) {
   const canonical = `${SITE_URL}/${gift.slug}/`;
   const ogImage = `${SITE_URL}/assets/examples/mockups/${gift.mockupSlug}.jpg`;
@@ -574,7 +598,7 @@ function giftPageHtml(gift) {
       <div class="seo-preview">
         ${previewPicture(`mockups/${gift.mockupSlug}`, gift.title)}
       </div>
-${gift.slug === "regalo-navidad" ? christmasLateSection() : ""}${gift.slug === "regalo-reyes" ? reyesSection() : ""}
+${gift.slug === "regalo-navidad" ? christmasLateSection() : ""}${gift.slug === "regalo-reyes" ? reyesSection() : ""}${gift.slug === "regalo-san-valentin" ? valentineSection() : ""}
       <section class="seo-why">
         <h2>Por qué Mapagrama</h2>
         <div class="seo-why-grid">

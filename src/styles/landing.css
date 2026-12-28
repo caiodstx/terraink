@@ -1118,13 +1118,13 @@ html:has(.landing-page) #root {
   border-top: 1px solid var(--lp-line-strong);
 }
 
-.lp-review-stars {
+.lp-review .review-quote-stars {
   color: var(--lp-brass-dark);
   font-size: 14px;
   letter-spacing: 0.12em;
 }
 
-.lp-review-stars-off {
+.lp-review .review-quote-stars-off {
   color: var(--lp-line-strong);
 }
 
@@ -1138,6 +1138,12 @@ html:has(.landing-page) #root {
 
 .lp-review figcaption {
   margin-top: 12px;
+  color: var(--lp-ink-2);
+  font-size: 13px;
+}
+
+.lp-reviews-note {
+  margin-top: 40px;
   color: var(--lp-ink-2);
   font-size: 13px;
 }

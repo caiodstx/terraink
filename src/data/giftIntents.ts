@@ -75,6 +75,18 @@ export const GIFT_INTENTS: GiftIntent[] = [
     onLanding: false,
   },
   {
+    slug: "regalo-san-valentin",
+    title: "El mapa del lugar donde empezó todo",
+    metaTitle: "Regalo de San Valentín: mapa donde os conocisteis | Mapagrama",
+    description:
+      "El mapa del lugar donde os conocisteis, con vuestros nombres y la fecha: un regalo de San Valentín que diseñas en minutos. Desde 29 €, envío incluido.",
+    pitch:
+      "Para San Valentín, regala el mapa de donde os conocisteis: el bar de la primera cita, la facultad o el pueblo de aquel verano. Marca el punto exacto, escribe vuestros nombres y la fecha, y mira el póster terminado antes de pagar.",
+    mockupSlug: "barcelona",
+    teaser: "El lugar donde os conocisteis, para el 14 de febrero.",
+    onLanding: false,
+  },
+  {
     slug: "regalo-boda",
     title: "Un regalo de boda que acaba colgado en casa",
     metaTitle: "Regalo de boda original: póster de mapa personalizado | Mapagrama",

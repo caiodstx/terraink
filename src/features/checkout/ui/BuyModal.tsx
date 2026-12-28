@@ -17,6 +17,7 @@ import DeliveryEstimate from "./DeliveryEstimate";
 import DigitalAlternative from "./DigitalAlternative";
 import FrameColorCard from "./FrameColorCard";
 import SaveDesignForm from "./SaveDesignForm";
+import LatestReview from "@/features/reviews/ui/LatestReview";
 import StockAlertForm from "./StockAlertForm";
 import PosterFramePreview, { type PreviewViewMode } from "./PosterFramePreview";
 import PosterLightbox from "./PosterLightbox";
@@ -498,6 +499,7 @@ export default function BuyModal({ open, onClose }: BuyModalProps) {
           {catalogError ? <p className="buy-modal-error">{catalogError}</p> : null}
           {purchaseError ? <p className="buy-modal-error" role="alert">{purchaseError}</p> : null}
 
+          <LatestReview />
           <SaveDesignForm thumbnailUrl={thumbnailUrl} />
         </div>
       </div>

@@ -902,7 +902,10 @@ antes de pasar a la siguiente.
 - [x] **Sección de reseñas:** `src/data/reviews.ts` (fuente única,
       `REVIEWS: Review[]`, vacío por defecto — nunca testimonios
       inventados) + `ReviewsSection.tsx`, no renderiza nada con <2
-      entradas. `aggregateRating` en `PRODUCT_SCHEMA` solo desde 3.
+      entradas; la ventana de compra enseña la más reciente
+      (`LatestReview.tsx`). La API manda cada reseña a contacto@: copiar a
+      `reviews.ts` las que tengan permiso, la más nueva primero y también
+      las malas. `aggregateRating` en `PRODUCT_SCHEMA` solo desde 3.
       **Ahora mismo no hay reseñas reales cargadas** (tienda con 2 días de
       vida) — la sección existe pero no se ve hasta que se añadan datos
       reales a `reviews.ts`.
